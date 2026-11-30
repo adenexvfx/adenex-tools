@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -74,7 +74,7 @@
     footer a { color: #484f58; }
   </style>
 </head>
-<body class="lang-ru">
+<body class="lang-en">
   <header>
     <div class="breadcrumb">
       <a href="../">Adenex</a>
@@ -82,8 +82,8 @@
       <span style="color:#e6edf3">S2MapBridge</span>
     </div>
     <div class="lang-switcher">
-      <button class="lang-btn" onclick="setLang('en')">EN</button>
-      <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('ru')">RU</button>
     </div>
   </header>
   <main>
@@ -158,7 +158,7 @@
           <div class="accordion-body">
             <ul>
               <li><span class="lang-ru">Unreal Engine <strong>5.8</strong> или новее</span><span class="lang-en">Unreal Engine <strong>5.8</strong> or later</span></li>
-              <li><span class="lang-ru"><strong>PyToolkit</strong> плагин версии <strong>2.3</strong> и выше (включает adenexlib_core 16+)</span><span class="lang-en"><strong>PyToolkit</strong> plugin version <strong>2.3</strong> or later (includes adenexlib_core 16+)</span></li>
+              <li><span class="lang-ru"><strong>PyToolkit</strong> плагин версии <strong>2.4</strong> и выше (включает adenexlib_core 20+)</span><span class="lang-en"><strong>PyToolkit</strong> plugin version <strong>2.4</strong> or later (includes adenexlib_core 20+)</span></li>
               <li><span class="lang-ru">Установленная игра (<strong>Counter-Strike 2</strong>, <strong>Half-Life: Alyx</strong> или <strong>Dota 2</strong>)</span><span class="lang-en">The game installed (<strong>Counter-Strike 2</strong>, <strong>Half-Life: Alyx</strong> or <strong>Dota 2</strong>)</span></li>
               <li><span class="lang-ru">Утилита <strong>Source2Viewer CLI</strong> для декомпиляции файлов карты</span><span class="lang-en"><strong>Source2Viewer CLI</strong> utility for decompiling map files</span></li>
               <li><span class="lang-ru">Свободное место на диске (первый запуск может импортировать несколько тысяч текстур)</span><span class="lang-en">Free disk space (the first run may import thousands of textures)</span></li>
@@ -178,8 +178,8 @@
 
             <h6><span class="lang-ru">1. Установка PyToolkit</span><span class="lang-en">1. Install PyToolkit</span></h6>
             <p>
-              <span class="lang-ru"><a href="https://disk.yandex.ru/d/pvyVziqBe9yCIw"><strong>Скачайте</strong></a> и распакуйте плагин <strong>PyToolkit</strong> (версия 2.3 и выше) в папку <code>Plugins</code> движка или вашего проекта.</span>
-              <span class="lang-en"><a href="https://disk.yandex.ru/d/pvyVziqBe9yCIw"><strong>Download</strong></a> and unzip <strong>PyToolkit</strong> (version 2.3 or later) into the <code>Plugins</code> folder of your engine or project.</span>
+              <span class="lang-ru"><a href="https://disk.yandex.ru/d/pvyVziqBe9yCIw"><strong>Скачайте</strong></a> и распакуйте плагин <strong>PyToolkit</strong> (версия 2.4 и выше) в папку <code>Plugins</code> движка или вашего проекта.</span>
+              <span class="lang-en"><a href="https://disk.yandex.ru/d/pvyVziqBe9yCIw"><strong>Download</strong></a> and unzip <strong>PyToolkit</strong> (version 2.4 or later) into the <code>Plugins</code> folder of your engine or project.</span>
             </p>
 
             <h6><span class="lang-ru">2. Установка S2MapBridge</span><span class="lang-en">2. Install S2MapBridge</span></h6>
@@ -233,7 +233,7 @@
               <li><strong>Decompiler Executable</strong> — <span class="lang-ru">путь к <code>Source2Viewer-CLI.exe</code>.</span><span class="lang-en">path to <code>Source2Viewer-CLI.exe</code>.</span></li>
               <li><strong>Game Folder</strong> — <span class="lang-ru">корневая папка установленной игры (например <code>D:\Steam\steamapps\common\Counter-Strike Global Offensive</code>).</span><span class="lang-en">root installation folder of the game (e.g. <code>D:\Steam\steamapps\common\Counter-Strike Global Offensive</code>).</span></li>
               <li><strong>Game Decompiled Folder</strong> — <span class="lang-ru">папка, куда будут сохраняться декомпилированные файлы.</span><span class="lang-en">folder where decompiled files will be stored.</span></li>
-              <li><strong>Extended Log</strong> — <span class="lang-ru">включить расширенный вывод логов (полезно при отладке).</span><span class="lang-en">enable verbose per-asset logging (useful for troubleshooting).</span></li>
+              <li><strong>Extended Log</strong> — <span class="lang-ru">включить расширенный вывод логов (полезно при отладке).</span><span class="lang-en">enable verbose logging (useful for troubleshooting).</span></li>
               <li><strong>Developer</strong> — <span class="lang-ru">показывает кнопки запуска фаз по отдельности (Phase 1 / Phase 2 / Phase 3).</span><span class="lang-en">shows individual phase buttons (Phase 1 / Phase 2 / Phase 3).</span></li>
               <li><strong>Fallback Output Content Path</strong> — <span class="lang-ru">путь в Content Browser, куда попадают ассеты, которые не удалось сопоставить с картой.</span><span class="lang-en">content path used for assets that cannot be matched to the map JSON.</span></li>
             </ul>

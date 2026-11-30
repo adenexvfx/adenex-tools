@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UEditingTools S2 — документация плагина</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --panel-2: #1c2128;
+      --line: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #f0883e;
+      --accent-2: #58a6ff;
+      --ok: #3fb950;
+      --warn: #d29922;
+      --danger: #f85149;
+      --code: #0b0f14;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--accent-2); }
+    code, pre, .badge, .toc a { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    code { background: #21262d; border-radius: 5px; padding: 2px 6px; }
+    pre {
+      overflow-x: auto;
+      padding: 16px;
+      background: var(--code);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: #c9d1d9;
+    }
+    .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+    header { padding: 64px 0 36px; border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 700; }
+    h1 { margin: 8px 0 10px; font-size: clamp(32px, 5vw, 58px); line-height: 1.08; }
+    h2 { margin-top: 54px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 30px; }
+    h3 { margin-top: 32px; color: #f0f6fc; font-size: 21px; }
+    h4 { margin-bottom: 8px; color: var(--accent); }
+    p { color: #c9d1d9; }
+    .lead { max-width: 850px; font-size: 19px; color: #c9d1d9; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+    .badge { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; color: var(--muted); font-size: 12px; }
+    .badge.accent { border-color: #9e6a03; color: #e3b341; }
+    .badge.ok { border-color: #238636; color: #3fb950; }
+    .notice { margin: 22px 0; padding: 16px 18px; border-left: 4px solid var(--accent); background: #211a12; border-radius: 6px; }
+    .notice.warn { border-left-color: var(--warn); background: #211b0e; }
+    .notice.danger { border-left-color: var(--danger); background: #211113; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .card { padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; }
+    .card h3 { margin-top: 0; }
+    .toc { position: sticky; top: 0; z-index: 2; padding: 12px 0; background: rgba(13,17,23,.95); border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); }
+    .toc-inner { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+    .toc a { color: var(--muted); text-decoration: none; font-size: 13px; }
+    .toc a:hover { color: var(--text); }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; background: var(--panel); }
+    th, td { padding: 11px 13px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--panel-2); color: #f0f6fc; }
+    td { color: #c9d1d9; }
+    ul, ol { color: #c9d1d9; }
+    li { margin: 5px 0; }
+    .ok-text { color: var(--ok); }
+    .warn-text { color: var(--warn); }
+    .danger-text { color: var(--danger); }
+    details { margin: 12px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+    summary { cursor: pointer; padding: 13px 16px; color: #f0f6fc; font-weight: 700; }
+    details > div { padding: 0 16px 16px; }
+    footer { margin-top: 64px; padding: 28px 0 48px; color: var(--muted); border-top: 1px solid var(--line); }
+    @media (max-width: 700px) { .wrap { width: min(100% - 22px, 1180px); } header { padding-top: 38px; } h2 { font-size: 25px; } table { display: block; overflow-x: auto; } }
+  </style>
+</head>
+<body>
+  <header id="top">
+    <div class="wrap">
+      <div class="eyebrow">Тестовая документация · переход Widget → Plugin</div>
+      <h1>UEditingTools S2</h1>
+      <p class="lead">Плагин для Unreal Engine, который импортирует записи Source 2 / CS2 в Level Sequence, создаёт анимации, камеры, оружие, гранаты и эффекты, а также предоставляет инструменты AutoPOV, Manual POV, Camera и Sequencer.</p>
+      <div class="meta">
+        <span class="badge accent">Plugin</span>
+        <span class="badge">UEditingTools_S2</span>
+        <span class="badge">VersionName 1.5.2</span>
+        <span class="badge">Engine 5.8.0</span>
+        <span class="badge ok">Русский · тестовая версия</span>
+      </div>
+      <div class="notice warn"><strong>Статус версии.</strong> В <code>.uplugin</code> указано <code>1.5.2</code>, а верхняя запись <code>CHANGELOG.md</code> содержит <code>1.6.0</code>. Перед публикацией документации синхронизируйте номер версии.</div>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <div class="wrap toc-inner">
+      <a href="#overview">Обзор</a><a href="#requirements">Требования</a><a href="#install">Установка</a><a href="#import">Импорт</a><a href="#autopov">AutoPOV</a><a href="#manualpov">Manual POV</a><a href="#camera">Camera</a><a href="#sequencer">Sequencer</a><a href="#assets">Assets</a><a href="#troubleshooting">Проблемы</a><a href="#migration">Миграция</a><a href="#changelog">Changelog</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="overview">
+      <h2>1. Обзор</h2>
+      <p>UEditingTools S2 — editor-only плагин. Он открывает отдельную панель в Unreal Editor и связывает C++-парсеры с Python-импортерами.</p>
+      <div class="grid">
+        <div class="card"><h3>DMX</h3><p>Импортирует записи <code>.dmx</code>, экспортированные из Source Filmmaker, с использованием внешнего CS2 Demo Parser.</p></div>
+        <div class="card"><h3>AGR2</h3><p>Импортирует нативные записи <code>.agr2</code> через C++-модуль <code>AGR2Core</code>.</p></div>
+        <div class="card"><h3>POV</h3><p>Создаёт first-person camera, руки, перчатки, оружие и Sequencer-анимации.</p></div>
+        <div class="card"><h3>Sequencer</h3><p>Создаёт Time Remap sequence и расставляет BPM markers.</p></div>
+      </div>
+      <h3>Панель плагина</h3>
+      <ol>
+        <li><strong>Import</strong> — загрузка DMX/AGR2 и импорт объектов.</li>
+        <li><strong>CustomPOV</strong> — AutoPOV и Manual POV.</li>
+        <li><strong>Camera</strong> — смещения трансформации и focal length.</li>
+        <li><strong>Sequencer</strong> — Time Remap и BPM Helper.</li>
+      </ol>
+    </section>
+
+    <section id="requirements">
+      <h2>2. Требования</h2>
+      <div class="grid">
+        <div class="card"><h3>Обязательное</h3><ul><li>Unreal Engine 5.8 или совместимая сборка.</li><li>UEditingTools_S2.</li><li>PyToolkit с <code>adenexlib_core</code>.</li><li>PythonScriptPlugin.</li><li>PythonFoundationPackages.</li></ul></div>
+        <div class="card"><h3>Для DMX</h3><ul><li>CS2 Demo Parser <code>.exe</code>.</li><li>Counter-Strike 2.</li><li>DMX-файл из Source Filmmaker.</li><li>CSV-файлы, создаваемые parser рядом с parser executable.</li></ul></div>
+        <div class="card"><h3>Для AGR2</h3><ul><li>Запись <code>.agr2</code>.</li><li>Совместимые CS2 skeletons и DataTables проекта.</li><li>Модели из CS2 content.</li></ul></div>
+      </div>
+      <div class="notice danger"><strong>Важно.</strong> Плагин не поставляет CS2-модели, skeletons, DataTables, WeaponSystem и Time Remap assets. Они должны находиться в проекте пользователя.</div>
+    </section>
+
+    <section id="install">
+      <h2>3. Установка</h2>
+      <h3>3.1. Установка плагина в проект</h3>
+      <ol>
+        <li>Закройте Unreal Editor.</li>
+        <li>Скопируйте папку <code>UEditingTools_S2</code> в папку проекта <code>Plugins</code>.</li>
+        <li>Откройте проект.</li>
+        <li>Включите <code>UEditingTools_S2</code>, <code>PythonScriptPlugin</code>, <code>PythonFoundationPackages</code>, <code>PyToolkit</code>.</li>
+        <li>Перезапустите Unreal Editor.</li>
+      </ol>
+      <h3>3.2. Запуск</h3>
+      <ol><li>Откройте меню <code>Window → Unreal Editing Tools S2</code>, если пункт доступен.</li><li>Или нажмите кнопку <code>UET S2</code> в группе PyToolkit.</li><li>Откроется вкладка <code>UEditingTools S2</code>.</li></ol>
+      <div class="notice">В плагинной версии не нужно искать Editor Utility Widget, папку <code>Content/Widgets</code> или asset <code>S2_UEditingTools</code>.</div>
+      <h3>3.3. Проверка запуска</h3>
+      <p>Успешный запуск означает, что появилась вкладка с четырьмя разделами. Ошибки Python и отсутствующие assets смотрите в <strong>Output Log</strong>.</p>
+    </section>
+
+    <section id="import">
+      <h2>4. Импорт записей</h2>
+      <h3>4.1. Общий flow</h3>
+      <ol><li>Откройте <strong>Import</strong>.</li><li>Выберите <strong>Source File</strong>.</li><li>Плагин определит режим по расширению: <code>.dmx</code> или <code>.agr2</code>.</li><li>Нажмите <strong>Load File</strong>.</li><li>Проверьте статистику и список объектов.</li><li>Отметьте нужные группы или отдельные модели.</li><li>Нажмите <strong>Import File</strong>.</li></ol>
+      <h3>4.2. Форматы</h3>
+      <table><thead><tr><th>Формат</th><th>Парсер</th><th>Дополнительные условия</th><th>Результат</th></tr></thead><tbody>
+        <tr><td><code>.dmx</code></td><td><code>DMXCore</code></td><td>Demo Parser, <code>.dem</code>, CSV</td><td>AnimSequence, actors, camera, events, FX</td></tr>
+        <tr><td><code>.agr2</code></td><td><code>AGR2Core</code></td><td>AGR2 recording, skeleton/DataTables</td><td>AnimSequence, actors, camera, events, FX</td></tr>
+      </tbody></table>
+      <h3>4.3. Файлы и импортные параметры</h3>
+      <table><thead><tr><th>Поле</th><th>Назначение</th></tr></thead><tbody>
+        <tr><td>Source File</td><td>Путь к <code>.dmx</code> или <code>.agr2</code>.</td></tr>
+        <tr><td>Path to Demo File</td><td>Путь к <code>.dem</code>. Используется DMX-режимом и AutoPOV.</td></tr>
+        <tr><td>Import Path</td><td>Папка <code>/Game/...</code> для создаваемых assets.</td></tr>
+        <tr><td>Sequence Name</td><td>Имя создаваемого Level Sequence.</td></tr>
+        <tr><td>Working Directory</td><td>Рабочая папка для промежуточных данных DMX.</td></tr>
+        <tr><td>CS2 Parser Path</td><td>Путь к <code>cs2parser.exe</code>. Нужен для DMX.</td></tr>
+        <tr><td>Verbose Logging</td><td>Расширенный вывод в Output Log.</td></tr>
+      </tbody></table>
+      <h3>4.4. Model list</h3>
+      <p>После загрузки доступны поиск, фильтр и иерархический список. Фильтры: <code>All</code>, <code>Players</code>, <code>Weapons</code>, <code>Grenades</code>, <code>Static</code>. Выбор заменяет старые checkbox <code>Import Players</code>, <code>Import Weapons</code>, <code>Import Nades</code>, <code>Import Cameras</code>, <code>Import Static Models</code>.</p>
+      <h3>4.5. Model settings</h3>
+      <ul><li><strong>Receives Decals</strong> — разрешить decals на импортированных моделях.</li><li><strong>Bounds Scale</strong> — масштаб bounds для предотвращения преждевременного culling.</li><li><strong>Models Scale</strong> — масштаб импортируемых моделей.</li></ul>
+      <h3>4.6. Effects</h3>
+      <ul><li><strong>Use Weapon System</strong> — использовать WeaponSystem, если asset найден.</li><li><strong>Weapon System Particle Style</strong> — Niagara или Cascade.</li><li><strong>Import Particles For Grenades</strong> — импортировать grenade FX.</li><li><strong>Grenades Particle Style</strong> — Niagara или Cascade.</li></ul>
+      <div class="notice warn"><strong>Save Level отсутствует.</strong> Старый Widget позволял автоматически сохранять уровень после импорта. В текущем плагине такого параметра нет — сохраняйте уровень вручную.</div>
+    </section>
+
+    <section id="autopov">
+      <h2>5. AutoPOV</h2>
+      <p>AutoPOV строит first-person sequence на основе данных demo и выбранного игрока.</p>
+      <h3>5.1. Подготовка</h3>
+      <ol><li>Откройте <strong>CustomPOV → Auto (from parsed demo)</strong>.</li><li>Выберите <strong>Demo File</strong>.</li><li>Проверьте <strong>Start Tick</strong> и <strong>End Tick</strong>.</li><li>Нажмите <strong>Parse Demo</strong>.</li><li>Выберите игрока.</li></ol>
+      <p>Для AGR2 диапазон ticks может заполниться автоматически из статистики AGR2. Значения можно изменить вручную.</p>
+      <h3>5.2. Equipment</h3>
+      <p>Плагин определяет руки, перчатки и оружие игрока. Таблица позволяет заменить найденные assets перед генерацией POV.</p>
+      <h3>5.3. Создание POV</h3>
+      <ol><li>Откройте существующий Level Sequence в Sequencer.</li><li>Нажмите <strong>Import Camera and create POV</strong>.</li><li>Плагин создаст camera track, viewmodels, visibility tracks и animation tracks.</li></ol>
+      <h3>5.4. AutoPOV settings</h3>
+      <table><thead><tr><th>Параметр</th><th>Описание</th></tr></thead><tbody>
+        <tr><td>Create Camera</td><td>Создать POV camera и camera track.</td></tr><tr><td>Create Custom POV</td><td>Создать руки, перчатки, оружие и их анимации.</td></tr><tr><td>Animation Style</td><td><code>Classic</code> или <code>AnimGraph2</code>.</td></tr><tr><td>Enable Recoil</td><td>Добавить recoil в camera data.</td></tr><tr><td>Recoil Recovery Multiplier</td><td>Множитель восстановления recoil.</td></tr><tr><td>Recoil Magnitude Multiplier</td><td>Множитель силы recoil.</td></tr><tr><td>Allow Fire Anim Overlap</td><td>Разрешить перекрытие fire-анимаций.</td></tr><tr><td>Weapon System Particles Style</td><td>Стиль эффектов WeaponSystem.</td></tr>
+      </tbody></table>
+      <h3>5.5. Сохранение и загрузка</h3>
+      <p><strong>Save POV files</strong> сохраняет session/equipment в ZIP. <strong>Load POV files</strong> загружает ранее сохранённые JSON-файлы для повторного запуска.</p>
+    </section>
+
+    <section id="manualpov">
+      <h2>6. Manual POV</h2>
+      <p>Manual POV создаёт viewmodel вручную, без автоматического определения loadout по demo.</p>
+      <h3>6.1. Вкладка Spawn viewmodel</h3>
+      <ol><li>Выберите camera actor.</li><li>Выберите animation mode: <code>Classic</code> или <code>AnimGraph2</code>.</li><li>При необходимости включите <strong>Use WeaponSystem</strong>.</li><li>Выберите оружие. Можно выбрать несколько.</li><li>Выберите gloves.</li><li>Выберите player skin.</li><li>Нажмите <strong>Spawn</strong>.</li></ol>
+      <h3>6.2. Вкладка Animations</h3>
+      <p>Выберите spawned actors для sleeves, gloves/arms и weapon. Время и frame можно менять прямо из панели.</p>
+      <table><thead><tr><th>Кнопка</th><th>Действие</th></tr></thead><tbody><tr><td>Idle</td><td>Добавляет idle animation.</td></tr><tr><td>Draw</td><td>Добавляет draw animation.</td></tr><tr><td>Fire</td><td>Добавляет fire animation. Поле <code>Shots</code> задаёт количество выстрелов.</td></tr><tr><td>Reload</td><td>Добавляет reload animation.</td></tr><tr><td>Look at</td><td>Добавляет inspect animation.</td></tr></tbody></table>
+      <div class="notice">Перед ручным spawn должен быть открыт Level Sequence в Sequencer и выбранная camera должна существовать в уровне.</div>
+    </section>
+
+    <section id="camera">
+      <h2>7. Camera</h2>
+      <p>Раздел Camera изменяет существующий camera track в открытом Level Sequence.</p>
+      <h3>7.1. Camera</h3><p>Выберите actor из уровня. Список включает camera actors, включая CineCamera.</p>
+      <h3>7.2. Offset</h3>
+      <ul><li><strong>Roll</strong>, <strong>Pitch</strong>, <strong>Yaw</strong> — добавляются ко всем rotation keys.</li><li><strong>X</strong>, <strong>Y</strong>, <strong>Z</strong> — добавляются ко всем location keys.</li></ul>
+      <h3>7.3. Change FOV</h3>
+      <p>Поля называются Normal FOV и Zoom FOV, но код передаёт их как focal length. Вводите значения как focal length, а не как градусы, если не подтверждено обратное поведением конкретного camera asset.</p>
+      <h3>7.4. FOV Info</h3>
+      <p>Показывает sensor width, sensor height, calculated horizontal FOV и calculated vertical FOV. Значения read-only. Текущая реализация рассчитывает оба отображаемых FOV через normal focal length.</p>
+      <h3>7.5. Применение</h3><p>Нажмите <strong>Start</strong>. Плагин запускает Python-скрипт, который изменяет ключи transform и focal length в Sequencer.</p>
+    </section>
+
+    <section id="sequencer">
+      <h2>8. Sequencer Helpers</h2>
+      <h3>8.1. Time Remap</h3>
+      <p>Создаёт вспомогательный Level Sequence, управляющий временем основного sequence через Time Remap Blueprint.</p>
+      <table><thead><tr><th>Поле</th><th>Назначение</th></tr></thead><tbody><tr><td>TR Object</td><td>Blueprint actor с логикой time remap.</td></tr><tr><td>TR Time Controller</td><td>Asset, управляющий временем, например <code>24fps_TimeController</code>.</td></tr><tr><td>TR Sequencer Path</td><td>Папка назначения, например <code>/Game/Sequences</code>.</td></tr><tr><td>TR Sequence Prefix</td><td>Префикс имени, например <code>TR_</code>.</td></tr></tbody></table>
+      <p><strong>Create sequence</strong> создаёт или открывает TR sequence, добавляет Event Track, Actor Reference Track, Playback Time track и открывает результат.</p>
+      <div class="notice warn">Дефолтный путь в коде — <code>/TR_sequence</code>. Перед использованием задайте корректный путь внутри <code>/Game/</code>.</div>
+      <h3>8.2. BPM Helper</h3>
+      <ol><li>Откройте Level Sequence.</li><li>Укажите BPM.</li><li>Укажите Time Signature.</li><li>Выберите цвета main/secondary beats.</li><li>Включите или выключите <strong>Mark Only Main Beats</strong>.</li><li>Нажмите <strong>Set marks</strong>.</li></ol>
+      <p>Основные и вторичные beats добавляются как Sequencer marked frames. Номер main beat используется как label.</p>
+      <div class="notice warn">Масштаб frame number реализован через фиксированный множитель <code>800</code>. Поведение нужно проверить в целевой версии Unreal перед публикацией стабильной инструкции.</div>
+    </section>
+
+    <section id="assets">
+      <h2>9. Обязательные project assets</h2>
+      <p>Пути ниже зашиты в Python/C++ коде. Если структура проекта отличается, импорт отдельных функций завершится ошибкой или пропустит объект.</p>
+      <table><thead><tr><th>Asset path</th><th>Использование</th><th>Статус</th></tr></thead><tbody>
+        <tr><td><code>/Game/CS2/data/DT_ItemsDataCS2</code></td><td>Модели, оружие, gloves, animation metadata.</td><td class="danger-text">Критично</td></tr>
+        <tr><td><code>/Game/FX/DT_FXPath</code></td><td>Grenade FX mapping.</td><td class="warn-text">Нужно для grenade FX</td></tr>
+        <tr><td><code>/Game/Blueprints/WeaponSystem/WeaponSystem</code></td><td>Cascade WeaponSystem.</td><td>Опционально</td></tr>
+        <tr><td><code>/Game/Blueprints/WeaponSystem/WeaponSystem_Niagara</code></td><td>Niagara WeaponSystem.</td><td>Опционально</td></tr>
+        <tr><td><code>/Game/_kitmvm/Blueprints/Editing/Camera_v4.Camera_v4_C</code></td><td>Camera controller для POV.</td><td class="warn-text">Нужно для соответствующего POV flow</td></tr>
+        <tr><td><code>/Game/_kitmvm/Blueprints/Editing/TimeRemapping2</code></td><td>TR Object.</td><td>Нужно для Time Remap</td></tr>
+        <tr><td><code>/Game/_kitmvm/Blueprints/Editing/24fps_TimeController</code></td><td>TR Time Controller.</td><td>Нужно для Time Remap</td></tr>
+      </tbody></table>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>10. Решение проблем</h2>
+      <details open><summary>Вкладка плагина не появляется</summary><div><ul><li>Проверьте, что включён <code>UEditingTools_S2</code>.</li><li>Проверьте PyToolkit.</li><li>Перезапустите Unreal Editor.</li><li>Проверьте Output Log на ошибку загрузки модуля.</li></ul></div></details>
+      <details><summary>DMX не загружается</summary><div><ul><li>Проверьте путь к <code>.dmx</code>.</li><li>Проверьте путь к <code>.dem</code>.</li><li>Проверьте <code>cs2parser.exe</code>.</li><li>Убедитесь, что parser создаёт CSV рядом с executable.</li><li>Проверьте <code>/Game/CS2/data/DT_ItemsDataCS2</code>.</li></ul></div></details>
+      <details><summary>AGR2 загружается, но assets не создаются</summary><div><ul><li>Проверьте skeleton/DataTable paths.</li><li>Проверьте наличие bone names в записи.</li><li>Проверьте warnings AGR2 в Output Log.</li><li>Проверьте корректность destination path: только <code>/Game/...</code>.</li></ul></div></details>
+      <details><summary>Модели исчезают под некоторыми углами</summary><div><p>Увеличьте <strong>Bounds Scale</strong>. Слишком маленькие bounds вызывают culling. Большое значение может снизить производительность.</p></div></details>
+      <details><summary>AutoPOV не показывает игроков</summary><div><ul><li>Сначала нажмите <strong>Parse Demo</strong>.</li><li>Проверьте Start/End Tick.</li><li>Проверьте, что parser создал <code>all_cameras.csv</code> и <code>active_weapons.csv</code>.</li><li>Проверьте player matching в Output Log.</li></ul></div></details>
+      <details><summary>POV создаётся без effects</summary><div><p>Проверьте WeaponSystem assets и <code>/Game/FX/DT_FXPath</code>. При отсутствии asset код пропускает соответствующий FX.</p></div></details>
+      <details><summary>Time Remap не создаётся</summary><div><p>Задайте TR Sequencer Path внутри <code>/Game/</code>. Проверьте TR Object и TR Time Controller.</p></div></details>
+    </section>
+
+    <section id="migration">
+      <h2>11. Миграция Widget → Plugin</h2>
+      <table><thead><tr><th>Widget v4.5</th><th>Plugin</th></tr></thead><tbody>
+        <tr><td>Run Editor Utility Widget</td><td>Открыть вкладку <code>UEditingTools S2</code> через PyToolkit toolbar</td></tr>
+        <tr><td>Копирование папок из архива в Content</td><td>Установка папки в <code>Project/Plugins</code></td></tr>
+        <tr><td>Главный DMX flow</td><td>Unified Import: DMX + AGR2</td></tr>
+        <tr><td>Import checkbox</td><td>Model list, search, groups, filters</td></tr>
+        <tr><td>Save Level</td><td>Ручное сохранение; автоматический параметр удалён</td></tr>
+        <tr><td>Normal/Zoom FOV</td><td>Focal length overrides, несмотря на старое имя UI</td></tr>
+        <tr><td>POV из виджета</td><td>AutoPOV + Manual POV в отдельной вкладке</td></tr>
+      </tbody></table>
+      <h3>Рекомендуемый порядок перехода</h3>
+      <ol><li>Сохраните старый Widget-проект как legacy setup.</li><li>Установите плагин в копию проекта.</li><li>Проверьте DataTables и Blueprint paths.</li><li>Сначала проверьте DMX import на короткой записи.</li><li>Затем проверьте AGR2 import.</li><li>Проверьте AutoPOV и Manual POV.</li><li>Сравните результат камеры и animation timing со старым Widget.</li><li>После smoke test переключите production workflow на Plugin.</li></ol>
+      <div class="notice">Старый Widget и новый Plugin используют похожие названия, но не являются взаимозаменяемыми пакетами. Не смешивайте старые Content assets и plugin Python scripts без проверки.</div>
+    </section>
+
+    <section id="changelog">
+      <h2>12. Changelog и статус документации</h2>
+      <h3>Текущий код</h3>
+      <ul><li>В `.uplugin`: VersionName <code>1.5.2</code>.</li><li>В plugin changelog верхняя запись: <code>1.6.0</code>.</li><li>AGR2 reader принимает версии v6–v9.</li><li>AGR2 UI, camera import и full import уже подключены к editor tab.</li></ul>
+      <h3>Что нельзя переносить из старой страницы без изменений</h3>
+      <ul><li>Widget v4.5 как название продукта.</li><li>UE 5.6 как единственную проверенную версию.</li><li>Запуск через Content Browser.</li><li>Копирование архива Content.</li><li>Save Level.</li><li>Набор старых Import checkbox.</li><li>FOV как прямой ввод углов.</li><li>Green/White как гарантированные цвета BPM.</li></ul>
+      <h3>Перед публикацией</h3>
+      <ol><li>Синхронизировать номер версии плагина.</li><li>Проверить реальные версии UE и PyToolkit на чистом проекте.</li><li>Проверить DMX и AGR2 на тестовых записях.</li><li>Проверить BPM marker scale.</li><li>Уточнить единицы focal length.</li><li>Добавить screenshots текущей Slate-панели.</li></ol>
+    </section>
+
+    <section>
+      <h2>Источники проверки</h2>
+      <ul><li><code>UEditingTools_S2.uplugin</code> — metadata, dependencies, modules.</li><li><code>SUETS2EditorTab.cpp/.h</code> — UI и workflows.</li><li><code>UImportSettings.h</code> — import/POV settings.</li><li><code>USequencerSettings.h</code> — Time Remap/BPM settings.</li><li><code>UAGR2ParserLibrary.h</code> и <code>UDMXParserLibrary.h</code> — parser APIs.</li><li><code>Content/Python/agr2</code>, <code>Content/Python/dmx</code> — import pipelines.</li></ul>
+    </section>
+  </main>
+
+  <footer><div class="wrap">UEditingTools S2 · тестовая русская документация · переход с Widget на Plugin · <a href="#top">Наверх</a></div></footer>
+</body>
+</html>

@@ -18,7 +18,13 @@
     .release-version { font-size: 18px; font-weight: 600; color: #e6edf3; }
     .release-date { font-size: 13px; color: #484f58; }
     .release-body { color: #8b949e; font-size: 14px; line-height: 1.8; padding-left: 16px; border-left: 2px solid #30363d; }
-    .release-body li { margin-bottom: 4px; }
+    .release-body li { margin-bottom: 6px; list-style: none; position: relative; padding-left: 74px; }
+    .tag { position: absolute; left: 0; top: 4px; display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 0; border-radius: 4px; width: 64px; text-align: center; }
+    .tag-added { background: #0d2b12; border: 1px solid #238636; color: #3fb950; }
+    .tag-fixed { background: #0d1b36; border: 1px solid #1f6feb; color: #58a6ff; }
+    .tag-changed { background: #2b1d00; border: 1px solid #9e6a03; color: #d29922; }
+    .tag-removed { background: #2b0a0a; border: 1px solid #6e1a1a; color: #f85149; }
+    .tag-improved { background: #0d1f2b; border: 1px solid #1c7a6b; color: #39c5ab; }
     footer { text-align: center; color: #484f58; font-size: 13px; padding: 40px 20px; }
   </style>
 </head>
@@ -34,11 +40,26 @@
     <h1>S2 Skins Manager — Changelog</h1>
     <div class="release">
       <div class="release-header">
+        <span class="release-version">v4.0</span>
+        <span class="release-date">2026-11-15</span>
+      </div>
+      <ul class="release-body">
+        <li><span class="tag tag-changed">Changed</span>Rewrote all three shaders from scratch: weapons, new gloves, and old gloves.</li>
+        <li><span class="tag tag-fixed">Fixed</span>Corrected the appearance of affected skins. Normal maps for new gloves now render correctly; S2V previously decompiled them using incorrect compression.</li>
+        <li><span class="tag tag-added">Added</span>Many previously missing shader parameters.</li>
+        <li><span class="tag tag-added">Added</span><strong>Seed</strong> to Main Settings.</li>
+        <li><span class="tag tag-improved">Improved</span>Updated the editor UI.</li>
+        <li><span class="tag tag-added">Added</span>Save and Bake options for each skin. <strong>Save</strong> creates a Material Instance whose parameters can be changed later. <strong>Bake</strong> generates ready-to-use textures at a selectable resolution; a Material Instance using baked textures is approximately 10 times more performant than a dynamic saved one.</li>
+        <li><span class="tag tag-added">Added</span>Unused skin variants that are unavailable in-game are now imported into the widget and accessible for every weapon.</li>
+      </ul>
+    </div>
+    <div class="release">
+      <div class="release-header">
         <span class="release-version">v3.21</span>
         <span class="release-date"></span>
       </div>
       <ul class="release-body">
-        <li>Initial public release</li>
+        <li><span class="tag tag-added">Added</span>Initial public release.</li>
       </ul>
     </div>
   </main>

@@ -18,6 +18,8 @@
     .release-version { font-size: 18px; font-weight: 600; color: #e6edf3; }
     .release-date { font-size: 13px; color: #484f58; }
     .release-body { color: #8b949e; font-size: 14px; line-height: 1.8; padding-left: 16px; border-left: 2px solid #30363d; }
+    .release-body a { color: #58a6ff; text-decoration: underline; }
+    .release-body a:hover { color: #79c0ff; }
     .release-body li { margin-bottom: 6px; list-style: none; position: relative; padding-left: 74px; }
     .tag { position: absolute; left: 0; top: 4px; display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 0; border-radius: 4px; width: 64px; text-align: center; }
     .tag-added   { background: #0d2b12; border: 1px solid #238636; color: #3fb950; }
@@ -39,7 +41,21 @@
     <h1>Weapon System — Changelog</h1>
     <div class="release">
       <div class="release-header">
+        <span class="release-version">v2.0</span>
+        <span class="release-date">2026-11-30</span>
+      </div>
+      <ul class="release-body">
+        <li><span class="tag tag-added">Added</span>Support for <a href="../ueditingtools-source2/">UEditingTools_S2</a>.</li>
+        <li><span class="tag tag-changed">Changed</span>Cascade and Niagara blueprints are now combined in one asset. Choose either particle type separately for Muzzle Flash and Impacts.</li>
+        <li><span class="tag tag-changed">Changed</span>The Bake widget has been adapted to work with the updated asset.</li>
+        <li><span class="tag tag-changed">Changed</span>The rest of the behavior and setup remain the same.</li>
+      </ul>
+    </div>
+
+    <div class="release">
+      <div class="release-header">
         <span class="release-version">v1.61</span>
+        <span class="release-date">2026-06-30</span>
       </div>
       <ul class="release-body">
         <li><span class="tag tag-fixed">Fixed</span>WeaponSystem Niagara: Changed the muzzle flash spawn pooling method from <code>Auto Release</code> to <code>None</code>. Fixes an issue where the muzzle flash sometimes wouldn't spawn (UE 5.8 bug).</li>
@@ -49,9 +65,10 @@
     <div class="release">
       <div class="release-header">
         <span class="release-version">v1.6</span>
+        <span class="release-date">2026-06-18</span>
       </div>
       <ul class="release-body">
-        <li><span class="tag tag-added">Added</span>Added support for <strong>AFX Live Link plugin</strong>.</li>
+        <li><span class="tag tag-added">Added</span>Support for <strong>AFX Live Link plugin</strong>.</li>
         <li><span class="tag tag-changed">Changed</span>The ricochet and penetration logic has been rewritten.</li>
         <li><span class="tag tag-changed">Changed</span>The bool <code>Is 3rd Person</code> has been removed and replaced with the <code>Mode</code> dropdown (First Person / 3rd Person / AFX Plugin).</li>
         <li><span class="tag tag-changed">Changed</span>The tracer and shell casing logic has been reworked.</li>
@@ -63,6 +80,7 @@
     <div class="release">
       <div class="release-header">
         <span class="release-version">v1.5</span>
+        <span class="release-date">2026-03-05</span>
       </div>
       <ul class="release-body">
         <li><span class="tag tag-added">Added</span>Niagara version (particles + bake widget for Niagara included).</li>
@@ -74,6 +92,7 @@
     <div class="release">
       <div class="release-header">
         <span class="release-version">v1.4</span>
+        <span class="release-date">2026-02-19</span>
       </div>
       <ul class="release-body">
         <li><span class="tag tag-added">Added</span>Wallbang support.</li>

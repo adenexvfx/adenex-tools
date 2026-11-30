@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   GoldSrcMapBridge — Adenex
+  </title>
+  <style>
+   * {
+       margin: 0;
+       padding: 0;
+       box-sizing: border-box
+   }
+
+   body {
+       background: #0d1117;
+       color: #c9d1d9;
+       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
+   }
+
+   header {
+       background: #161b22;
+       border-bottom: 1px solid #30363d;
+       padding: 16px 40px;
+       display: flex;
+       align-items: center;
+       justify-content: space-between
+   }
+
+   .breadcrumb {
+       display: flex;
+       gap: 10px;
+       align-items: center;
+       font-size: 14px
+   }
+
+   .breadcrumb a {
+       color: #58a6ff;
+       text-decoration: none
+   }
+
+   .breadcrumb span {
+       color: #484f58
+   }
+
+   .breadcrumb span:last-child {
+       color: #e6edf3
+   }
+
+   .lang-switcher {
+       display: flex;
+       gap: 4px
+   }
+
+   .lang-btn {
+       background: none;
+       border: 1px solid #30363d;
+       color: #8b949e;
+       padding: 4px 12px;
+       border-radius: 6px;
+       cursor: pointer;
+       font-size: 13px
+   }
+
+   .lang-btn.active {
+       background: #1f6feb;
+       border-color: #1f6feb;
+       color: white
+   }
+
+   main {
+       max-width: 860px;
+       margin: auto;
+       padding: 48px 20px 80px
+   }
+
+   .hero-name {
+       font-size: 32px;
+       font-weight: 700;
+       color: #e6edf3
+   }
+
+   .hero-meta {
+       display: flex;
+       gap: 10px;
+       margin-top: 10px;
+       flex-wrap: wrap;
+       align-items: center
+   }
+
+   .actions {
+       display: flex;
+       gap: 10px;
+       margin-top: 24px;
+       flex-wrap: wrap
+   }
+
+   .btn {
+       display: inline-block;
+       padding: 9px 20px;
+       border-radius: 6px;
+       font-size: 14px;
+       font-weight: 500;
+       text-decoration: none;
+       transition: all 0.15s
+   }
+
+   .btn-primary {
+       background: #238636;
+       border: 1px solid #2ea043;
+       color: #fff
+   }
+
+   .btn-primary:hover {
+       background: #2ea043
+   }
+
+   .btn-primary.is-disabled {
+       opacity: 0.5;
+       cursor: not-allowed;
+       pointer-events: none
+   }
+
+   .btn-secondary {
+       background: #21262d;
+       border: 1px solid #30363d;
+       color: #c9d1d9
+   }
+
+   .btn-secondary:hover {
+       border-color: #58a6ff;
+       color: #58a6ff
+   }
+
+   .badge-size {
+       background: #161b22;
+       border: 1px solid #30363d;
+       color: #6e7681
+   }
+
+   .badge {
+       font-size: 12px;
+       padding: 2px 10px;
+       border-radius: 12px;
+       font-weight: 500
+   }
+
+   .badge-type {
+       background: #1f2937;
+       border: 1px solid #374151;
+       color: #9ca3af
+   }
+
+   .badge-version {
+       background: #0d2b12;
+       border: 1px solid #238636;
+       color: #3fb950;
+       font-family: monospace;
+       font-weight: 400;
+       font-variant-numeric: tabular-nums
+   }
+
+   .hero-desc {
+       margin-top: 20px;
+       color: #8b949e;
+       font-size: 15px;
+       line-height: 1.75;
+       max-width: 680px
+   }
+
+   .hero-img,
+   .section-img {
+       border-radius: 8px;
+       overflow: hidden;
+       border: 1px solid #30363d
+   }
+
+   .hero-img {
+       margin-top: 28px
+   }
+
+   .hero-img.vertical {
+       max-width: 600px;
+       margin-left: auto;
+       margin-right: auto
+   }
+
+   .hero-img img,
+   .section-img img {
+       width: 100%;
+       display: block
+   }
+
+   .section {
+       margin-top: 48px
+   }
+
+   .accordion {
+       border: 1px solid #30363d;
+       border-radius: 8px;
+       overflow: hidden
+   }
+
+   .accordion-item {
+       border-bottom: 1px solid #30363d
+   }
+
+   .accordion-item:last-child {
+       border: 0
+   }
+
+   .accordion-header {
+       width: 100%;
+       background: #161b22;
+       border: 0;
+       color: #e6edf3;
+       text-align: left;
+       padding: 16px 20px;
+       font-size: 15px;
+       cursor: pointer;
+       display: flex;
+       justify-content: space-between
+   }
+
+   .accordion-header:hover {
+       background: #1c2128
+   }
+
+   .chevron {
+       color: #484f58;
+       transition: transform .2s
+   }
+
+   .accordion-header.open .chevron {
+       transform: rotate(90deg)
+   }
+
+   .accordion-body {
+       display: none;
+       padding: 20px 24px;
+       background: #0d1117;
+       font-size: 15px;
+       line-height: 1.8;
+       color: #8b949e
+   }
+
+   .accordion-body.open {
+       display: block
+   }
+
+   .accordion-body ul,
+   .accordion-body ol {
+       padding-left: 20px
+   }
+
+   .accordion-body li {
+       margin-bottom: 6px
+   }
+
+   .accordion-body p {
+       margin-bottom: 12px
+   }
+
+   .accordion-body p:last-child {
+       margin-bottom: 0
+   }
+
+   .accordion-body h6 {
+       margin: 22px 0 10px;
+       padding-bottom: 6px;
+       border-bottom: 1px solid #21262d;
+       color: #c9d1d9;
+       font-size: 12px;
+       font-weight: 600;
+       letter-spacing: 0.07em;
+       text-transform: uppercase
+   }
+
+   .accordion-body h6:first-child {
+       margin-top: 0
+   }
+
+   .accordion-body hr {
+       margin: 20px 0;
+       border: 0;
+       border-top: 1px solid #30363d
+   }
+
+   .accordion-body strong {
+       color: #c9d1d9
+   }
+
+   .accordion-body code,
+   .accordion-body pre {
+       background: #161b22;
+       border: 1px solid #30363d;
+       border-radius: 4px;
+       color: #79c0ff;
+       font-family: monospace
+   }
+
+   .accordion-body code {
+       padding: 1px 6px;
+       margin-right: 0.2em;
+       font-size: 13px
+   }
+
+   .accordion-body pre {
+       padding: 12px;
+       overflow: auto;
+       white-space: pre-wrap
+   }
+
+   .section-img {
+       margin: 0 0 16px;
+       max-width: 680px
+   }
+
+   .installation-img {
+       margin-left: auto;
+       margin-right: auto
+   }
+
+   .section-img.vertical {
+       max-width: 450px;
+       margin-left: auto;
+       margin-right: auto
+   }
+
+   .hero-img img,
+   .section-img img {
+       cursor: zoom-in
+   }
+
+   .lightbox {
+       display: none;
+       position: fixed;
+       inset: 0;
+       z-index: 1000;
+       align-items: center;
+       justify-content: center;
+       background: rgba(0, 0, 0, 0.85);
+       cursor: zoom-out
+   }
+
+   .lightbox.open {
+       display: flex
+   }
+
+   .lightbox img {
+       max-width: 92vw;
+       max-height: 92vh;
+       border-radius: 6px;
+       object-fit: contain;
+       box-shadow: 0 8px 48px rgba(0, 0, 0, 0.7)
+   }
+
+   .section-img.placeholder {
+       background: #11161f
+   }
+
+   .section-img.placeholder img {
+       min-height: 180px;
+       object-fit: cover
+   }
+
+   body.lang-en .lang-ru { display: none; }
+   body.lang-ru .lang-en { display: none; }
+
+   footer {
+       text-align: center;
+       color: #484f58;
+       font-size: 13px;
+       padding: 40px 20px
+   }
+
+   footer a {
+       color: #484f58
+   }
+
+   @media(max-width:600px) {
+       header {
+           padding: 14px 18px
+       }
+
+       main {
+           padding-top: 32px
+       }
+
+       .hero-name {
+           font-size: 27px
+       }
+   }
+  </style>
+ </head>
+ <body class="lang-en">
+  <header>
+   <div class="breadcrumb">
+    <a href="../">
+     Adenex
+    </a>
+    <span>
+     /
+    </span>
+    <span>
+     GoldSrcMapBridge
+    </span>
+   </div>
+   <div class="lang-switcher">
+    <button class="lang-btn active" onclick="setLang('en')">
+     EN
+    </button>
+    <button class="lang-btn" onclick="setLang('ru')">
+     RU
+    </button>
+   </div>
+  </header>
+  <main>
+   <div class="hero-name">
+    GoldSrcMapBridge
+   </div>
+   <div class="hero-meta">
+    <span class="badge badge-type">Unreal Engine Plugin</span>
+   <span class="badge badge-version" id="version-badge">v1.0.0</span>
+   <span class="badge badge-size" id="file-size-badge">14.6 MB</span>
+   </div>
+   <div class="hero-desc">
+    <span class="lang-en">
+     Editor plugin that imports GoldSrc BSP v30 maps into Unreal Engine 5.8+
+    </span>
+    <span class="lang-ru">
+     Плагин редактора для импорта карт GoldSrc BSP v30 в Unreal Engine 5.8+
+    </span>
+   </div>
+   <div class="actions">
+    <a class="btn btn-primary" id="download-btn" href="">
+     <span class="lang-en" id="dl-label-en">Download</span>
+     <span class="lang-ru" id="dl-label-ru">Скачать</span>
+    </a>
+    <a class="btn btn-secondary" id="changelog-btn" href="changelog.html">
+     <span class="lang-en">Changelog</span>
+     <span class="lang-ru">Список изменений</span>
+    </a>
+   </div>
+   <div class="hero-img">
+    <img alt="GoldSrcMapBridge Map tab" src="img/map-tab.png"/>
+   </div>
+   <div class="section">
+    <div class="accordion">
+     <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+       <span class="lang-en">
+        Features
+       </span>
+       <span class="lang-ru">
+        Возможности
+       </span>
+       <span class="chevron">
+        ▶
+       </span>
+      </button>
+      <div class="accordion-body">
+       <ul>
+        <li>
+         <span class="lang-en">
+          Parses GoldSrc BSP version 30 and builds Unreal static meshes.
+         </span>
+         <span class="lang-ru">
+          Разбирает GoldSrc BSP версии 30 и создаёт Static Mesh.
+         </span>
+        </li>
+        <li>
+         <span class="lang-en">
+          Imports embedded BSP textures and searches game folders for WAD textures, <code>.mdl</code>/<code>.spr</code> assets.
+         </span>
+         <span class="lang-ru">
+          Импортирует встроенные текстуры BSP и ищет в папках игры текстуры WAD, <code>.mdl</code>/<code>.spr</code>.
+         </span>
+        </li>
+        <li>
+         <span class="lang-en">
+          Creates mesh assets, material instances, a level, brush entities, point/spot/directional lights, sprites, decals and supported model entities.
+         </span>
+         <span class="lang-ru">
+          Создаёт меши, материалы, уровень, источники света, спрайты, декали.
+         </span>
+        </li>
+        <li>
+         <span class="lang-en">
+          Settings control map scale, mesh merging by texture, sky mesh skipping, trigger volume skipping and extended logging.
+         </span>
+         <span class="lang-ru">
+          Настройки управляют масштабом карты, объединением мешей по текстуре, пропуском sky-мешей и trigger-областей, а также расширенным логированием.
+         </span>
+        </li>
+        <li>
+         <span class="lang-en">
+          Misc tools can move stucked lights out of static geometry and convert selected lights to Point, Spot or Rect Light while preserving supported properties.
+         </span>
+         <span class="lang-ru">
+          Инструменты Misc перемещают источники света, застрявшие в геометрии и конвертируют выбранные источники в Point, Spot или Rect Light с сохранением поддерживаемых параметров.
+         </span>
+        </li>
+       </ul>
+      </div>
+     </div>
+     <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+       <span class="lang-en">
+        Requirements
+       </span>
+       <span class="lang-ru">
+        Требования
+       </span>
+       <span class="chevron">
+        ▶
+       </span>
+      </button>
+      <div class="accordion-body">
+       <ul>
+        <li>
+         <span class="lang-en">
+          Unreal Engine 5.8 or later.
+         </span>
+         <span class="lang-ru">
+          Unreal Engine 5.8 или новее.
+         </span>
+        </li>
+        <li>
+         <span class="lang-en">
+          PythonScriptPlugin and PyToolkit plugins.
+         </span>
+         <span class="lang-ru">
+          Плагины PythonScriptPlugin и PyToolkit.
+         </span>
+        </li>
+        <li>
+         <span class="lang-en">
+          Game/mod folder containing WAD and model/sprite game files.
+         </span>
+         <span class="lang-ru">
+          Папка игры/мода с WAD и файлами моделей/спрайтов из игры.
+         </span>
+        </li>
+        <li>
+         <span class="lang-en">
+          Microsoft Visual C++ 2010 x64 runtime.
+         </span>
+         <span class="lang-ru">
+          Microsoft Visual C++ 2010 x64 runtime.
+         </span>
+        </li>
+       </ul>
+      </div>
+     </div>
+     <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+       <span class="lang-en">Installation</span>
+       <span class="lang-ru">Установка</span>
+       <span class="chevron">▶</span>
+      </button>
+      <div class="accordion-body">
+       <div class="section-img installation-img"><img src="../pytoolkit/img/install.png" alt="PyToolkit installation guide"/></div>
+       <h6><span class="lang-en">1. Install PyToolkit</span><span class="lang-ru">1. Установите PyToolkit</span></h6>
+       <p><span class="lang-en">Download and unzip <a href="../pytoolkit/"><strong>PyToolkit</strong></a> (version 2.2 or later) into the <code>Plugins</code> folder of your engine or project.</span><span class="lang-ru">Скачайте и распакуйте <a href="../pytoolkit/"><strong>PyToolkit</strong></a> (версия 2.2 или новее) в папку <code>Plugins</code> движка или проекта.</span></p>
+       <h6><span class="lang-en">2. Install GoldSrcMapBridge</span><span class="lang-ru">2. Установите GoldSrcMapBridge</span></h6>
+       <p><span class="lang-en">Unzip <strong>GoldSrcMapBridge</strong> into your Unreal Engine project's <code>Plugins</code> folder, for example <code>D:\YourProject\Plugins\</code> (or the engine's Plugins folder).</span><span class="lang-ru">Распакуйте <strong>GoldSrcMapBridge</strong> в папку <code>Plugins</code> проекта, например <code>D:\YourProject\Plugins\</code> (или движка).</span></p>
+       <h6><span class="lang-en">3. Enable plugins</span><span class="lang-ru">3. Включите плагины</span></h6>
+       <p><span class="lang-en">Launch Unreal Engine and enable these plugins in <strong>Edit → Plugins</strong>:</span><span class="lang-ru">Запустите Unreal Engine и включите следующие плагины в меню <strong>Edit → Plugins</strong>:</span></p>
+       <ul><li>Python Editor Script Plugin</li><li>PyToolkit</li><li>GoldSrcMapBridge</li></ul>
+       <p><span class="lang-en">Restart the editor.</span><span class="lang-ru">Перезапустите редактор.</span></p>
+       <h6><span class="lang-en">4. Open the UI</span><span class="lang-ru">4. Откройте интерфейс</span></h6>
+       <p><span class="lang-en">After restarting the editor, open <strong>Tools</strong> in the main menu and select <strong>GoldSrc Map Bridge</strong> in the <strong>Map Tools</strong> section, or click the <strong>MAP GS</strong> button on the top toolbar. The plugin panel opens.</span><span class="lang-ru">После перезапуска редактора откройте меню <strong>Tools</strong> и выберите <strong>GoldSrc Map Bridge</strong> в разделе <strong>Map Tools</strong> или нажмите кнопку <strong>MAP GS</strong> на верхней панели инструментов. Откроется панель плагина.</span></p>
+       <div class="section-img installation-img"><img src="img/launch.png" alt="GoldSrc Map Bridge opened from the Unreal Editor menu"/></div>
+      </div>
+     </div>
+     <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+       <span class="lang-en">Settings</span>
+       <span class="lang-ru">Настройки</span>
+       <span class="chevron">▶</span>
+      </button>
+      <div class="accordion-body">
+       <div class="section-img"><img src="img/settings-tab.png" alt="GoldSrcMapBridge Settings tab"/></div>
+       <p><span class="lang-en">These controls are on the plugin's <strong>Settings</strong> tab.</span><span class="lang-ru">Эти параметры находятся на вкладке <strong>Settings</strong> плагина.</span></p>
+       <ul>
+        <li><strong>Game Folder</strong> — <span class="lang-en">game or mod folder. The importer searches this folder and its subfolders for texture files and game assets. Required before import.</span><span class="lang-ru">папка игры или мода. Плагин ищет в ней и подпапках текстуры и игровые ресурсы. Параметр обязателен для импорта.</span></li>
+        <li><strong>Extended Log</strong> — <span class="lang-en">enable verbose logging (useful for troubleshooting).</span><span class="lang-ru">включить расширенный вывод логов (полезно при отладке).</span></li>
+        <li><strong>Advanced → Map Scale</strong> — <span class="lang-en">scale applied to GoldSrc positions and geometry. Default: <code>2.3</code> cm per GoldSrc unit.</span><span class="lang-ru">масштаб координат и геометрии GoldSrc. По умолчанию: <code>2.3</code> см на единицу GoldSrc.</span></li>
+       </ul>
+      </div>
+     </div>
+     <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)"><span class="lang-en">Importing a map</span><span class="lang-ru">Импорт карты</span><span class="chevron">▶</span></button>
+      <div class="accordion-body">
+       <div class="section-img"><img src="img/map-tab.png" alt="GoldSrcMapBridge Map tab with BSP file and Advanced options"/></div>
+       <h6><span class="lang-en">Map tab fields and options</span><span class="lang-ru">Поля и параметры вкладки Map</span></h6>
+       <ul><li><strong>BSP File</strong> — <span class="lang-en">path to the <code>.bsp</code> map file. Enter a path or use <code>...</code> to browse.</span><span class="lang-ru">путь к файлу карты <code>.bsp</code> . Введите путь или нажмите <code>...</code> для выбора.</span></li></ul>
+       <h6><span class="lang-en">Advanced options</span><span class="lang-ru">Параметры Advanced</span></h6>
+       <ul>
+        <li><strong>Merge Meshes By Texture</strong> — <span class="lang-en">combines world meshes when their material slot match. Brush entity meshes stay separate.</span><span class="lang-ru">объединяет меши карты при совпадении слотов материалов. Brush меши остаются отдельными.</span></li>
+        <li><strong>Skip Sky Meshes</strong> — <span class="lang-en">skips world meshes and brush models with a material slot named <code>sky</code>.</span><span class="lang-ru">пропускает меши карты и brush-модели со слотом материала <code>sky</code>.</span></li>
+        <li><strong>Skip Trigger Volumes</strong> — <span class="lang-en">skips <code>func_bomb_target</code>, <code>func_buyzone</code>, <code>func_hostage_rescue</code>, <code>func_escapezone</code>, <code>func_vip_safetyzone</code>, <code>trigger_multiple</code>, <code>trigger_hurt</code>, and <code>func_ladder</code>. It also skips <code>func_wall</code> when <code>rendermode=2</code>.</span><span class="lang-ru">пропускает <code>func_bomb_target</code>, <code>func_buyzone</code>, <code>func_hostage_rescue</code>, <code>func_escapezone</code>, <code>func_vip_safetyzone</code>, <code>trigger_multiple</code>, <code>trigger_hurt</code> и <code>func_ladder</code>. Также пропускает <code>func_wall</code>, если <code>rendermode=2</code>.</span></li>
+       </ul>
+       <hr/>
+       <h6><span class="lang-en">Import process</span><span class="lang-ru">Процесс импорта</span></h6>
+       <p><span class="lang-en">Select a game/mod folder on the <strong>Settings</strong> tab. On the <strong>Map</strong> tab, choose an existing BSP file using <code>...</code> or enter its path. Adjust Advanced options if needed, then click <strong>Import</strong> at the bottom of the panel. The button is enabled when the BSP file exists and Game Folder is set.</span><span class="lang-ru">На вкладке <strong>Settings</strong> укажите папку игры или мода. На вкладке <strong>Map</strong> выберите существующий BSP-файл через <code>...</code> или введите путь. При необходимости измените параметры Advanced и нажмите <strong>Import</strong> внизу панели. Кнопка активна, когда BSP-файл существует и Game Folder задан.</span></p>
+      </div>
+     </div>
+     <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+       <span class="lang-en">
+        Master materials
+       </span>
+       <span class="lang-ru">
+        Мастер-материалы
+       </span>
+       <span class="chevron">
+        ▶
+       </span>
+      </button>
+      <div class="accordion-body">
+       <p>
+        <span class="lang-en">
+         Plugin Content contain importer master assets at these paths:
+        </span>
+        <span class="lang-ru">
+         В Content плагина находятся мастер-ресурсы по путям:
+        </span>
+       </p>
+       <ul>
+        <li>
+         <code>
+          /GoldSrcMapBridge/Materials/M_GoldSrcSurface
+         </code>
+        </li>
+        <li>
+         <code>
+          /GoldSrcMapBridge/Materials/M_GoldSrcMasked
+         </code>
+        </li>
+        <li>
+         <code>
+          /GoldSrcMapBridge/Materials/M_GoldSrcTranslucent
+         </code>
+        </li>
+        <li>
+         <code>
+          /GoldSrcMapBridge/Materials/M_GoldSrcAdditive
+         </code>
+        </li>
+        <li>
+         <code>
+          /GoldSrcMapBridge/Materials/M_GoldSrcDecal
+         </code>
+        </li>
+        <li>
+         <code>
+          /GoldSrcMapBridge/Materials/M_GoldSrcDecalStain
+         </code>
+        </li>
+       </ul>
+      </div>
+     </div>
+     <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+       <span class="lang-en">
+        Output and behavior
+       </span>
+       <span class="lang-ru">
+        Результат и поведение
+       </span>
+       <span class="chevron">
+        ▶
+       </span>
+      </button>
+      <div class="accordion-body">
+       <div class="section-img installation-img">
+        <img alt="Imported GoldSrc map and assets in Unreal Editor" src="img/imported-map.png"/>
+       </div>
+       <ul>
+        <li>
+         <span class="lang-en">
+          Map geometry: <code>/Game/GoldSrc/Geometry/&lt;map&gt;/</code>. Level asset: <code>/Game/Maps/&lt;map&gt;</code>.
+         </span>
+         <span class="lang-ru">Геометрия карты: <code>/Game/GoldSrc/Geometry/&lt;map&gt;/</code>. Уровень: <code>/Game/Maps/&lt;map&gt;</code>.
+         </span>
+        </li>
+        <li>
+         <span class="lang-en">Textures and materials are stored under <code>/Game/GoldSrc/Textures/</code> and <code>/Game/GoldSrc/Materials/</code>; models, sprites and decals use corresponding <code>/Game/GoldSrc/</code> folders.</span>
+         <span class="lang-ru">Текстуры и материалы сохраняются в <code>/Game/GoldSrc/Textures/</code> и <code>/Game/GoldSrc/Materials/</code>; модели, спрайты и декали — в соответствующих папках <code>/Game/GoldSrc/</code>.
+         </span>
+        </li>
+       </ul>
+      </div>
+     </div>
+     <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+       <span class="lang-en">
+        Limits
+       </span>
+       <span class="lang-ru">
+        Ограничения
+       </span>
+       <span class="chevron">
+        ▶
+       </span>
+      </button>
+      <div class="accordion-body">
+       <ul>
+        <li>
+         <span class="lang-en">
+          GoldSrc BSP v30 only. Baked lightmaps are not imported, used dynamic Lumen instead. 
+         </span>
+         <span class="lang-ru">
+          Поддерживается только GoldSrc BSP v30. Запечённые lightmap не импортируются, вместо этого используется динамический Lumen.
+         </span>
+        </li>
+        <li>
+         <span class="lang-en">
+          External 
+          <code>
+           .mdl
+          </code>
+          models become static meshes; animation sequences are not imported.
+         </span>
+         <span class="lang-ru">
+          Модели 
+          <code>
+           .mdl
+          </code>
+          преобразуются в Static Mesh; анимации не импортируются.
+         </span>
+        </li>
+        <li>
+         <span class="lang-en">
+          <code>
+           infodecal entity
+          </code>
+          support uses Decal Actor projection. Decal Actors does not use BSP face texture axes. Their rotation, mirroring or size can be inaccurate.
+         </span>
+         <span class="lang-ru">
+          <code>
+           infodecal entity
+          </code>
+          использует Decal Actor. Декали не учитывают грани BSP мешей. Их поворот, зеркальность или размер могут быть неточными.
+         </span>
+        </li>
+       </ul>
+      </div>
+     </div>
+     <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+       <span class="lang-en">
+        Misc tab: light tools
+       </span>
+       <span class="lang-ru">
+        Вкладка Misc: инструменты света
+       </span>
+       <span class="chevron">
+        ▶
+       </span>
+      </button>
+      <div class="accordion-body">
+       <div class="section-img placeholder">
+        <img alt="GoldSrcMapBridge Misc tab with light tools" src="img/misc-tab.png"/>
+       </div>
+       <p>
+        <span class="lang-en">
+         <strong>
+          Fix Stucked Lights
+         </strong>
+         scans Point, Spot and Rect lights and moves lights embedded in map meshes to nearest surface. Conversion buttons convert selected lights to Point, Spot or Rect Light and preserve supported light properties.
+        </span>
+        <span class="lang-ru">
+         <strong>
+          Fix Stucked Lights
+         </strong>
+         проверяет Point, Spot и Rect Light и перемещает источники света из мешей карты к ближайшей поверхности. Кнопки конвертации преобразуют выбранные источники в Point, Spot или Rect Light с сохранением поддерживаемых параметров.
+        </span>
+       </p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+  <footer>
+   <span class="lang-en">
+    GoldSrcMapBridge · Adenex
+   </span>
+   <span class="lang-ru">
+    GoldSrcMapBridge · Adenex
+   </span>
+  </footer>
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+   <img id="lightbox-img" src="" alt=""/>
+  </div>
+  <script>
+   fetch('../updates/goldsrcmapbridge.json')
+    .then(response => {
+     if (!response.ok) throw new Error('Could not load GoldSrcMapBridge update metadata');
+     return response.json();
+    })
+    .then(data => {
+     if (data.version) document.getElementById('version-badge').textContent = 'v' + data.version;
+     const downloadButton = document.getElementById('download-btn');
+     if (data.download_url) downloadButton.href = data.download_url;
+     if (data.changelog_url) document.getElementById('changelog-btn').href = new URL(data.changelog_url, document.baseURI).href;
+     if (data.file_size) document.getElementById('file-size-badge').textContent = data.file_size;
+     if (data.download_source) {
+      document.getElementById('dl-label-en').textContent = 'Download (' + data.download_source + ')';
+      document.getElementById('dl-label-ru').textContent = 'Скачать (' + data.download_source + ')';
+     }
+    })
+    .catch(() => {});
+
+   function setLang(lang) {
+    if (lang !== 'en' && lang !== 'ru') return;
+    document.body.className = 'lang-' + lang;
+    document.querySelectorAll('.lang-btn').forEach(button => {
+     button.classList.toggle('active', button.textContent.trim().toLowerCase() === lang);
+    });
+   }
+
+   function toggleAccordion(button) {
+    button.classList.toggle('open');
+    button.nextElementSibling.classList.toggle('open');
+   }
+
+   function openLightbox(image) {
+    const lightbox = document.getElementById('lightbox');
+    document.getElementById('lightbox-img').src = image.src;
+    lightbox.classList.add('open');
+   }
+
+   function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+   }
+
+   document.querySelectorAll('.hero-img img, .section-img img').forEach(image => {
+    const container = image.closest('.hero-img, .section-img');
+    const setOrientation = () => {
+     if (image.naturalHeight > image.naturalWidth) container.classList.add('vertical');
+    };
+    if (image.complete) setOrientation();
+    else image.addEventListener('load', setOrientation, { once: true });
+    image.addEventListener('click', () => openLightbox(image));
+   });
+  </script>
+ </body>
+</html>
