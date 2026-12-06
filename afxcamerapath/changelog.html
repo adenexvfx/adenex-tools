@@ -4,27 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AFXCameraPath Changelog — Adenex</title>
+    <link rel="stylesheet" href="../shared/docs.css" />
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    header { background: #161b22; border-bottom: 1px solid #30363d; padding: 20px 40px; display: flex; align-items: center; gap: 16px; }
-    header a { color: #58a6ff; text-decoration: none; font-size: 14px; }
+    body { background: var(--docs-bg); color: var(--docs-text); font-family: var(--docs-font-sans); }
+    header { background: var(--docs-panel); border-bottom: 1px solid var(--docs-border); padding: 20px 40px; display: flex; align-items: center; gap: 16px; }
+    header a { color: var(--docs-accent); text-decoration: none; font-size: 14px; }
     header a:hover { text-decoration: underline; }
-    header span { color: #484f58; }
+    header span { color: var(--docs-subtle); }
     main { max-width: 800px; margin: 48px auto; padding: 0 20px; }
-    h1 { font-size: 24px; color: #e6edf3; margin-bottom: 32px; }
+    h1 { font-size: 24px; color: var(--docs-heading); margin-bottom: 32px; }
     .release { margin-bottom: 40px; }
     .release-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
-    .release-version { font-size: 18px; font-weight: 600; color: #e6edf3; }
-    .release-date { font-size: 13px; color: #484f58; }
-    .release-body { color: #8b949e; font-size: 14px; line-height: 1.8; padding-left: 16px; border-left: 2px solid #30363d; }
+    .release-version { font-size: 18px; font-weight: 600; color: var(--docs-heading); }
+    .release-date { font-size: 13px; color: var(--docs-subtle); }
+    .release-body { color: var(--docs-muted); font-size: 14px; line-height: 1.8; padding-left: 16px; border-left: 2px solid var(--docs-border); }
     .release-body li { margin-bottom: 6px; list-style: none; position: relative; padding-left: 74px; }
     .tag { position: absolute; left: 0; top: 4px; display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 0; border-radius: 4px; width: 64px; text-align: center; }
-    .tag-added   { background: #0d2b12; border: 1px solid #238636; color: #3fb950; }
-    .tag-fixed   { background: #0d1b36; border: 1px solid #1f6feb; color: #58a6ff; }
-    .tag-changed { background: #2b1d00; border: 1px solid #9e6a03; color: #d29922; }
-    .tag-removed { background: #2b0a0a; border: 1px solid #6e1a1a; color: #f85149; }
-    footer { text-align: center; color: #484f58; font-size: 13px; padding: 40px 20px; }
+    .tag-added   { background: var(--docs-success-bg); border: 1px solid var(--docs-success-border); color: var(--docs-success); }
+    .tag-fixed   { background: var(--docs-color-0d1b36); border: 1px solid var(--docs-accent-strong); color: var(--docs-accent); }
+    .tag-changed { background: var(--docs-color-2b1d00); border: 1px solid var(--docs-color-9e6a03); color: var(--docs-warning); }
+    .tag-removed { background: var(--docs-color-2b0a0a); border: 1px solid var(--docs-color-6e1a1a); color: var(--docs-danger); }
+    footer { text-align: center; color: var(--docs-subtle); font-size: 13px; padding: 40px 20px; }
   </style>
 </head>
 <body>
@@ -33,7 +34,9 @@
     <span>/</span>
     <a href="./">AFXCameraPath</a>
     <span>/</span>
-    <span style="color:#e6edf3">Changelog</span>
+    <span style="color:var(--docs-color-e6edf3)">Changelog</span>
+  
+    <label class="theme-switch theme-switch-standalone" for="docs-theme-toggle" title="Toggle color theme"><input id="docs-theme-toggle" data-doc-theme-toggle type="checkbox" role="switch" aria-label="Light theme / Светлая тема" /><span class="theme-switch-track" aria-hidden="true"></span><span>Light</span></label>
   </header>
   <main>
     <h1>AFXCameraPath — Changelog</h1>
@@ -120,6 +123,7 @@
     </div>
 
   </main>
-  <footer>adenexvfx &mdash; <a href="../" style="color:#484f58">adenexvfx.github.io/adenex-tools</a></footer>
+  <footer>adenexvfx &mdash; <a href="../" style="color:var(--docs-color-484f58)">adenexvfx.github.io/adenex-tools</a></footer>
+  <script src="../shared/docs.js"></script>
 </body>
 </html>

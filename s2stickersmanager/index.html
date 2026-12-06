@@ -4,101 +4,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>S2 Stickers Manager &#8212; Adenex</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    header { background: #161b22; border-bottom: 1px solid #30363d; padding: 16px 40px; display: flex; align-items: center; justify-content: space-between; }
-    .breadcrumb { display: flex; align-items: center; gap: 10px; font-size: 14px; }
-    .breadcrumb a { color: #58a6ff; text-decoration: none; }
-    .breadcrumb a:hover { text-decoration: underline; }
-    .breadcrumb span { color: #484f58; }
-    .lang-switcher { display: flex; gap: 4px; }
-    .lang-btn { background: none; border: 1px solid #30363d; color: #8b949e; padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; transition: all 0.15s; }
-    .lang-btn.active { background: #1f6feb; border-color: #1f6feb; color: #fff; }
-    .lang-btn:hover:not(.active) { border-color: #58a6ff; color: #58a6ff; }
-    main { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
-    .hero-name { font-size: 32px; font-weight: 700; color: #e6edf3; }
-    .hero-meta { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
-    .badge { font-size: 12px; padding: 2px 10px; border-radius: 12px; font-weight: 500; }
-    .badge-type { background: #1f2937; border: 1px solid #374151; color: #9ca3af; }
-    .badge-version { background: #0d2b12; border: 1px solid #238636; color: #3fb950; font-family: monospace; }
-    .hero-desc { margin-top: 20px; color: #8b949e; font-size: 15px; line-height: 1.75; max-width: 640px; }
-    .hero-desc a { color: #58a6ff; }
-    .actions { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
-    .btn { padding: 9px 20px; border-radius: 6px; font-size: 14px; font-weight: 500; text-decoration: none; display: inline-block; transition: all 0.15s; }
-    .btn-primary { background: #238636; color: #fff; border: 1px solid #2ea043; }
-    .btn-primary:hover { background: #2ea043; }
-    .btn-secondary { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; }
-    .btn-secondary:hover { border-color: #58a6ff; color: #58a6ff; }
-    .hero-img { margin-top: 28px; border-radius: 8px; overflow: hidden; border: 1px solid #21262d; }
-    .hero-img img { width: 100%; display: block; }
-    .section { margin-top: 48px; }
-    .group-label { font-size: 11px; font-weight: 600; color: #484f58; text-transform: uppercase; letter-spacing: 0.12em; padding: 28px 0 10px; }
-    .accordion { border: 1px solid #30363d; border-radius: 8px; overflow: hidden; }
-    .accordion + .group-label { padding-top: 32px; }
-    .accordion-item { border-bottom: 1px solid #30363d; }
-    .accordion-item:last-child { border-bottom: none; }
-    .accordion-header { width: 100%; background: #161b22; border: none; color: #e6edf3; text-align: left; padding: 16px 20px; font-size: 15px; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background 0.15s; }
-    .accordion-header:hover { background: #1c2128; }
-    .accordion-header .chevron { color: #484f58; font-size: 12px; transition: transform 0.2s; }
-    .accordion-header.open .chevron { transform: rotate(90deg); }
-    .accordion-body { display: none; padding: 20px 24px; background: #0d1117; font-size: 15px; line-height: 1.8; color: #8b949e; }
-    .accordion-body.open { display: block; }
-    .accordion-body ol, .accordion-body ul { padding-left: 20px; }
-    .accordion-body li { margin-bottom: 6px; }
-    .accordion-body ul ul, .accordion-body ol ol { margin-top: 4px; }
-    .accordion-body p { margin-bottom: 12px; }
-    .accordion-body p:last-child { margin-bottom: 0; }
-    .accordion-body strong { color: #c9d1d9; }
-    .accordion-body a { color: #58a6ff; }
-    .accordion-body code { background: #161b22; border: 1px solid #30363d; padding: 1px 6px; border-radius: 4px; font-size: 13px; color: #79c0ff; font-family: monospace; }
-    .accordion-body pre { background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 16px; font-size: 13px; color: #79c0ff; font-family: monospace; overflow-x: auto; margin-bottom: 12px; white-space: pre-wrap; }
-    .accordion-body hr { border: none; border-top: 1px solid #30363d; margin: 20px 0; }
-    .accordion-body h6 { font-size: 12px; font-weight: 600; color: #c9d1d9; text-transform: uppercase; letter-spacing: 0.07em; margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #21262d; }
-    .accordion-body h6:first-child { margin-top: 0; }
-    .accordion-body h6 strong { font-weight: 600; color: #c9d1d9; }
-    .section-img { margin: 0 0 16px; border-radius: 6px; overflow: hidden; border: 1px solid #21262d; }
-    .section-img img { width: 100%; display: block; }
-    body.lang-en .lang-ru { display: none; }
-    body.lang-ru .lang-en { display: none; }
-    .badge-size { background: #161b22; border: 1px solid #30363d; color: #6e7681; }
-    .section-img img { cursor: zoom-in; }
-    .section-img.vertical { max-width: 450px; margin-left: auto; margin-right: auto; }
-    .section-img.vertical img { width: 100%; }
-    .hero-img.vertical { max-width: 600px; margin-left: auto; margin-right: auto; }
-    .hero-img.vertical img { width: 100%; }
-    .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1000; align-items: center; justify-content: center; cursor: zoom-out; }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 92vw; max-height: 92vh; border-radius: 6px; object-fit: contain; box-shadow: 0 8px 48px rgba(0,0,0,0.7); }
-    footer { text-align: center; color: #484f58; font-size: 13px; padding: 40px 20px; }
-    footer a { color: #484f58; }
-  </style>
+    <link rel="stylesheet" href="../shared/docs.css" />
 </head>
-<body class="lang-en">
+<body class="lang-en" data-update-slug="s2stickersmanager">
   <header>
     <div class="breadcrumb">
       <a href="../">Adenex</a>
       <span>/</span>
-      <span style="color:#e6edf3">S2 Stickers Manager</span>
+      <span>S2 Stickers Manager</span>
     </div>
     <div class="lang-switcher">
-      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      
+        <label class="theme-switch" for="docs-theme-toggle" title="Toggle color theme"><input id="docs-theme-toggle" data-doc-theme-toggle type="checkbox" role="switch" aria-label="Light theme / Светлая тема" /><span class="theme-switch-track" aria-hidden="true"></span><span class="lang-en" data-lang="en">Light</span><span class="lang-ru" data-lang="ru">Светлая</span></label>
+        <button class="lang-btn active" onclick="setLang('en')">EN</button>
       <button class="lang-btn" onclick="setLang('ru')">RU</button>
     </div>
   </header>
   <main>
     <div class="hero-name">S2 Stickers Manager</div>
     <div class="hero-meta">
-      <span class="badge badge-type"><span class="lang-ru">Виджет</span><span class="lang-en">Widget</span></span>
-      <span class="badge badge-version">v2.1</span>
-      <span class="badge badge-size" id="file-size-badge" style="display:none"></span>
+      <span class="badge badge-type"><span class="lang-ru">Editor Utility Widget</span><span class="lang-en">Editor Utility Widget</span></span>
+      <span class="badge badge-version" data-update-version>v2.1</span>
+      <span class="badge badge-size" id="file-size-badge" data-update-size>5 MB</span>
     </div>
     <div class="hero-desc">
       <span class="lang-ru">Виджет для просмотра, редактирования и импорта стикеров и граффити из CS2 для Unreal Engine. Полный контроль над материалами, износом, цветами и визуальными эффектами.</span>
       <span class="lang-en">A widget for viewing, editing, and importing stickers and graffiti from Counter-Strike 2 into Unreal Engine. The widget allows you to configure and create assets with full control over materials, wear, colors, and visual effects.</span>
     </div>
     <div class="actions">
-      <a class="btn btn-primary" id="download-btn" href=""><span class="lang-ru" id="dl-label-ru">Скачать</span><span class="lang-en" id="dl-label-en">Download</span></a>
+      <a class="btn btn-primary" id="download-btn" href="https://boosty.to/adenex/posts/5f53b95f-c48d-4389-b22e-77b2dc0549b0" data-update-download><span class="lang-ru" id="dl-label-ru">Скачать<span data-update-source> (Boosty)</span></span><span class="lang-en" id="dl-label-en">Download<span data-update-source> (Boosty)</span></span></a>
       <a class="btn btn-secondary" href="changelog.html">Changelog</a>
     </div>
     <div class="hero-img">
@@ -108,7 +42,7 @@
       <div class="accordion">
         <div class="accordion-item">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span class="lang-ru">Основные возможности</span><span class="lang-en">Key Features</span>
+            <span class="lang-en">Key Features</span><span class="lang-ru">Основные возможности</span>
             <span class="chevron">&#9654;</span>
           </button>
           <div class="accordion-body">
@@ -135,7 +69,7 @@
         </div>
         <div class="accordion-item">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span class="lang-ru">Требования</span><span class="lang-en">Requirements</span>
+            <span class="lang-en">Requirements</span><span class="lang-ru">Требования</span>
             <span class="chevron">&#9654;</span>
           </button>
           <div class="accordion-body">
@@ -155,7 +89,7 @@
         </div>
         <div class="accordion-item">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span class="lang-ru">Установка</span><span class="lang-en">Installation</span>
+            <span class="lang-en">Installation</span><span class="lang-ru">Установка</span>
             <span class="chevron">&#9654;</span>
           </button>
           <div class="accordion-body">
@@ -175,12 +109,12 @@
             <div class="section-img"><img src="img/image-29.png" alt=""></div>
             <ol>
              	<li>Скачайте архив с виджетом</li>
-             	<li>Распакуйте содержимое архива. Откройте в скачанном архиве папку <strong>Content</strong> и скопируйте все её файлы в папку <strong>Content</strong> вашего проекта.</li>
-             	<li>В <strong>Content Browser</strong> найдите папку <strong>Widgets</strong>. Кликните по виджету <strong>S2_StickersManager</strong> правой кнопкой мыши и выберите <strong>Run Editor Utility Widget</strong>.</li>
+             	<li>Распакуйте содержимое архива. Откройте в скачанном архиве папку <strong>Content</strong> и скопируйте все её файлы в папку <strong>Content</strong> вашего проекта.</li>
+             	<li>В <strong>Content Browser</strong> найдите папку <strong>Widgets</strong>. Кликните по виджету <strong>S2_StickersManager</strong> правой кнопкой мыши и выберите <strong>Run Editor Utility Widget</strong>.</li>
             </ol>
             Виджет готов к работе.
             <div class="section-img"><img src="img/image.png" alt=""></div>
-            При первом запуске будет предложено заполнить поля с настройками и импортировать все найденные скины.
+            При первом запуске будет предложено заполнить поля с настройками и импортировать все найденные стикеры и граффити.
             <ul>
              	<li>
             <p><strong>Decompiler Executable</strong><br />Путь к декомпилеру <a href="https://github.com/ValveResourceFormat/ValveResourceFormat/releases"><strong>Source2Viewer CLI</strong></a> (обычно называется <span data-view-component="true" class="Truncate-text text-bold">cli-windows-x64.zip</span>).</p>
@@ -189,7 +123,7 @@
             <p><strong>Game Folder</strong><br />Путь к установленной CS2 (например: D:/SteamLibrary/steamapps/common/Counter-Strike Global Offensive).</p>
             </li>
              	<li>
-            <p><strong>Decompiled Folder</strong><br />Любая папка, куда будут складываться  декомпилированные файлы из игры (главное, чтобы на диске хватало места).</p>
+            <p><strong>Decompiled Folder</strong><br />Любая папка, куда будут складываться декомпилированные файлы из игры (главное, чтобы на диске хватало места).</p>
             </li>
             </ul>
             После импорта всех стикеров можно будет выбрать любой стикер из нужной капсулы, а также воспользоваться полем поиска
@@ -225,7 +159,7 @@
         </div>
         <div class="accordion-item">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span class="lang-ru">Распространённые проблемы</span><span class="lang-en">Common Issues</span>
+            <span class="lang-en">Common Issues</span><span class="lang-ru">Распространённые проблемы</span>
             <span class="chevron">&#9654;</span>
           </button>
           <div class="accordion-body">
@@ -248,7 +182,7 @@
       <div class="accordion">
         <div class="accordion-item">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span class="lang-ru">Общая структура интерфейса</span><span class="lang-en">Overall Interface Structure</span>
+            <span class="lang-en">Overall Interface Structure</span><span class="lang-ru">Общая структура интерфейса</span>
             <span class="chevron">&#9654;</span>
           </button>
           <div class="accordion-body">
@@ -282,7 +216,7 @@
         </div>
         <div class="accordion-item">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span class="lang-ru">Вкладка "Main"</span><span class="lang-en">Tab "Main"</span>
+            <span class="lang-en">Tab "Main"</span><span class="lang-ru">Вкладка "Main"</span>
             <span class="chevron">&#9654;</span>
           </button>
           <div class="accordion-body">
@@ -387,7 +321,7 @@
         </div>
         <div class="accordion-item">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span class="lang-ru">Вкладка "Shading"</span><span class="lang-en">Tab "Shading"</span>
+            <span class="lang-en">Tab "Shading"</span><span class="lang-ru">Вкладка "Shading"</span>
             <span class="chevron">&#9654;</span>
           </button>
           <div class="accordion-body">
@@ -484,7 +418,7 @@
         </div>
         <div class="accordion-item">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span class="lang-ru">Вкладка "Textures"</span><span class="lang-en">Tab "Textures"</span>
+            <span class="lang-en">Tab "Textures"</span><span class="lang-ru">Вкладка "Textures"</span>
             <span class="chevron">&#9654;</span>
           </button>
           <div class="accordion-body">
@@ -518,22 +452,6 @@
   </div>
   <footer>adenexvfx &mdash; <a href="../">adenexvfx.github.io/adenex-tools</a></footer>
   <script>
-    fetch('../updates/s2stickersmanager.json')
-      .then(r => r.json())
-      .then(data => {
-        const btn = document.getElementById('download-btn');
-        if (data.download_url) btn.href = data.download_url;
-        if (data.download_source) {
-          document.getElementById('dl-label-ru').textContent = 'Скачать (' + data.download_source + ')';
-          document.getElementById('dl-label-en').textContent = 'Download (' + data.download_source + ')';
-        }
-        if (data.file_size) {
-          const badge = document.getElementById('file-size-badge');
-          badge.textContent = data.file_size;
-          badge.style.display = '';
-        }
-      })
-      .catch(() => {});
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     document.querySelectorAll('.hero-img img').forEach(img => {
@@ -541,7 +459,7 @@
         if (img.naturalHeight > img.naturalWidth) {
           const container = img.closest('.hero-img');
           container.classList.add('vertical');
-          if (img.naturalWidth < 600) container.style.maxWidth = img.naturalWidth + 'px';
+          container.classList.add("intrinsic-size");
         }
       };
       if (img.complete) check();
@@ -569,11 +487,7 @@
       });
       try { localStorage.setItem('lang', lang); } catch(e) {}
     }
-    (function() {
-      var lang = 'ru';
-      try { lang = localStorage.getItem('lang') || 'ru'; } catch(e) {}
-      setLang(lang);
-    })();
+    (function () { setLang("en"); })();
     function toggleAccordion(btn) {
       const body = btn.nextElementSibling;
       const isOpen = body.classList.contains('open');
@@ -581,5 +495,6 @@
       btn.classList.toggle('open', !isOpen);
     }
   </script>
+  <script src="../shared/docs.js"></script>
 </body>
 </html>

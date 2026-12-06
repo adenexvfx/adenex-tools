@@ -1,555 +1,781 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UEditingTools for Source2 &#8212; Adenex</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    header { background: #161b22; border-bottom: 1px solid #30363d; padding: 16px 40px; display: flex; align-items: center; justify-content: space-between; }
-    .breadcrumb { display: flex; align-items: center; gap: 10px; font-size: 14px; }
-    .breadcrumb a { color: #58a6ff; text-decoration: none; }
-    .breadcrumb a:hover { text-decoration: underline; }
-    .breadcrumb span { color: #484f58; }
-    .lang-switcher { display: flex; gap: 4px; }
-    .lang-btn { background: none; border: 1px solid #30363d; color: #8b949e; padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; transition: all 0.15s; }
-    .lang-btn.active { background: #1f6feb; border-color: #1f6feb; color: #fff; }
-    .lang-btn:hover:not(.active) { border-color: #58a6ff; color: #58a6ff; }
-    main { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
-    .hero-name { font-size: 32px; font-weight: 700; color: #e6edf3; }
-    .hero-meta { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
-    .badge { font-size: 12px; padding: 2px 10px; border-radius: 12px; font-weight: 500; }
-    .badge-type { background: #1f2937; border: 1px solid #374151; color: #9ca3af; }
-    .badge-version { background: #0d2b12; border: 1px solid #238636; color: #3fb950; font-family: monospace; }
-    .hero-desc { margin-top: 20px; color: #8b949e; font-size: 15px; line-height: 1.75; max-width: 640px; }
-    .hero-desc a { color: #58a6ff; }
-    .actions { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
-    .btn { padding: 9px 20px; border-radius: 6px; font-size: 14px; font-weight: 500; text-decoration: none; display: inline-block; transition: all 0.15s; }
-    .btn-primary { background: #238636; color: #fff; border: 1px solid #2ea043; }
-    .btn-primary:hover { background: #2ea043; }
-    .btn-secondary { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; }
-    .btn-secondary:hover { border-color: #58a6ff; color: #58a6ff; }
-    .hero-img { margin-top: 28px; border-radius: 8px; overflow: hidden; border: 1px solid #21262d; }
-    .hero-img img { width: 100%; display: block; }
-    .section { margin-top: 48px; }
-    .group-label { font-size: 11px; font-weight: 600; color: #484f58; text-transform: uppercase; letter-spacing: 0.12em; padding: 28px 0 10px; }
-    .accordion { border: 1px solid #30363d; border-radius: 8px; overflow: hidden; }
-    .accordion + .group-label { padding-top: 32px; }
-    .accordion-item { border-bottom: 1px solid #30363d; }
-    .accordion-item:last-child { border-bottom: none; }
-    .accordion-header { width: 100%; background: #161b22; border: none; color: #e6edf3; text-align: left; padding: 16px 20px; font-size: 15px; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background 0.15s; }
-    .accordion-header:hover { background: #1c2128; }
-    .accordion-header .chevron { color: #484f58; font-size: 12px; transition: transform 0.2s; }
-    .accordion-header.open .chevron { transform: rotate(90deg); }
-    .accordion-body { display: none; padding: 20px 24px; background: #0d1117; font-size: 15px; line-height: 1.8; color: #8b949e; }
-    .accordion-body.open { display: block; }
-    .accordion-body ol, .accordion-body ul { padding-left: 20px; }
-    .accordion-body li { margin-bottom: 6px; }
-    .accordion-body ul ul, .accordion-body ol ol { margin-top: 4px; }
-    .accordion-body p { margin-bottom: 12px; }
-    .accordion-body p:last-child { margin-bottom: 0; }
-    .accordion-body strong { color: #c9d1d9; }
-    .accordion-body a { color: #58a6ff; }
-    .accordion-body code { background: #161b22; border: 1px solid #30363d; padding: 1px 6px; border-radius: 4px; font-size: 13px; color: #79c0ff; font-family: monospace; }
-    .accordion-body pre { background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 16px; font-size: 13px; color: #79c0ff; font-family: monospace; overflow-x: auto; margin-bottom: 12px; white-space: pre-wrap; }
-    .accordion-body hr { border: none; border-top: 1px solid #30363d; margin: 20px 0; }
-    .accordion-body h6 { font-size: 12px; font-weight: 600; color: #c9d1d9; text-transform: uppercase; letter-spacing: 0.07em; margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #21262d; }
-    .accordion-body h6:first-child { margin-top: 0; }
-    .accordion-body h6 strong { font-weight: 600; color: #c9d1d9; }
-    .section-img { margin: 0 0 16px; border-radius: 6px; overflow: hidden; border: 1px solid #21262d; }
-    .section-img img { width: 100%; display: block; }
-    body.lang-en .lang-ru { display: none; }
-    body.lang-ru .lang-en { display: none; }
-    .badge-size { background: #161b22; border: 1px solid #30363d; color: #6e7681; }
-    .section-img img { cursor: zoom-in; }
-    .section-img.vertical { max-width: 450px; margin-left: auto; margin-right: auto; }
-    .section-img.vertical img { width: 100%; }
-    .hero-img.vertical { max-width: 600px; margin-left: auto; margin-right: auto; }
-    .hero-img.vertical img { width: 100%; }
-    .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1000; align-items: center; justify-content: center; cursor: zoom-out; }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 92vw; max-height: 92vh; border-radius: 6px; object-fit: contain; box-shadow: 0 8px 48px rgba(0,0,0,0.7); }
-    .img-row { display: flex; gap: 12px; margin: 0 0 16px; }
-    .img-row .section-img { flex: 1; margin: 0; }
-    @media (max-width: 540px) { .img-row { flex-direction: column; } }
-    footer { text-align: center; color: #484f58; font-size: 13px; padding: 40px 20px; }
-    footer a { color: #484f58; }
-  </style>
-</head>
-<body class="lang-en">
-  <header>
-    <div class="breadcrumb">
-      <a href="../">Adenex</a>
-      <span>/</span>
-      <span style="color:#e6edf3">UEditingTools for Source2</span>
-    </div>
-    <div class="lang-switcher">
-      <button class="lang-btn active" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" onclick="setLang('ru')">RU</button>
-    </div>
-  </header>
-  <main>
-    <div class="hero-name">UEditingTools for Source2</div>
-    <div class="hero-meta">
-      <span class="badge badge-type"><span class="lang-ru">Виджет</span><span class="lang-en">Widget</span></span>
-      <span class="badge badge-version">v4.5</span>
-      <span class="badge badge-size" id="file-size-badge" style="display:none"></span>
-    </div>
-    <div class="hero-desc">
-      <span class="lang-ru">Виджет для Unreal Engine 5.6+ для создания кинематографического контента из CS2-демок. Читает DMX-файлы из Source Filmmaker и автоматически создаёт Level Sequence с камерами, анимированными персонажами, оружием, гранатами и эффектами.</span>
-      <span class="lang-en">A widget for importing .DMX animations and creating POVs in Unreal Engine. Reads DMX files from Source Filmmaker and automatically creates a Level Sequence with cameras, animated characters, weapons, grenades, and effects.</span>
-    </div>
-    <div class="actions">
-      <a class="btn btn-primary" id="download-btn" href=""><span class="lang-ru" id="dl-label-ru">Скачать</span><span class="lang-en" id="dl-label-en">Download</span></a>
-      <a class="btn btn-secondary" href="changelog.html">Changelog</a>
-    </div>
-    <div class="hero-img">
-      <img src="img/image-5.png" alt="UEditingTools for Source2">
-    </div>
-    <div class="section">
-      <div class="accordion">
-        <div class="accordion-item">
-          <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span class="lang-ru">Основные возможности</span><span class="lang-en">Key Features</span>
-            <span class="chevron">&#9654;</span>
-          </button>
-          <div class="accordion-body">
-            <div class="lang-ru">
-            <ul>
-             	<li><strong>Парсинг и загрузка демо
-            </strong>Читает DMX-файлы (экспорт из Source Filmmaker (SFM)) с данными CS2-демок: позиции игроков, кости скелета, тики, события. Конвертирует всё в структуры, понятные UE5.</li>
-             	<li><strong>Полный импорт сцены
-            </strong>Автоматически создаёт Level Sequence с камерами, анимированными персонажами, оружием, гранатами, статичными моделями и Niagara/Cascade эффектами — по данным из демки.</li>
-             	<li><strong>POV-режим (от первого лица)</strong>
-            Генерирует камеру и рукава/перчатки и оружие конкретного игрока.</li>
-            </ul>
-            </div>
-            <div class="lang-en">
-            <ul>
-              <li><strong>Demo parsing and import</strong><br />Reads DMX files (exported from Source Filmmaker (SFM)) containing CS2 demo data: player positions, skeletal bones, ticks, and events. Converts everything into UE5-compatible structures.</li>
-              <li><strong>Full scene import</strong><br />Automatically creates a Level Sequence with cameras, animated characters, weapons, grenades, static meshes, and Niagara/Cascade effects—based on demo data.</li>
-              <li><strong>POV mode (first-person)</strong><br />Generates a camera along with the selected player's arms/gloves and weapon.</li>
-            </ul>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span class="lang-ru">Требования</span><span class="lang-en">Requirements</span>
-            <span class="chevron">&#9654;</span>
-          </button>
-          <div class="accordion-body">
-            <div class="lang-ru">
-            <ul>
-             	<li>Unreal Engine 5.6 или новее</li>
-             	<li>Плагин <a href="https://disk.yandex.ru/d/pvyVziqBe9yCIw">PyToolkit</a></li>
-             	<li>Установленная Counter-Strike 2</li>
-             	<li><a href="https://disk.yandex.ru/d/Sq43Ee_XhHsFFg">Парсер демок</a></li>
-            </ul>
-            </div>
-            <div class="lang-en">
-            <ul>
-              <li>Unreal Engine 5.6 or newer</li>
-              <li>Plugin <a href="https://disk.yandex.ru/d/pvyVziqBe9yCIw">PyToolkit</a></li>
-              <li>Installed Counter-Strike 2</li>
-              <li><a href="https://disk.yandex.ru/d/Sq43Ee_XhHsFFg">Demo Parser</a></li>
-            </ul>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span class="lang-ru">Установка</span><span class="lang-en">Installation</span>
-            <span class="chevron">&#9654;</span>
-          </button>
-          <div class="accordion-body">
-            <div class="lang-ru">
-            <div class="section-img"><img src="img/image-27.png" alt=""></div>
-            <a href="https://disk.yandex.ru/d/pvyVziqBe9yCIw"><strong>Скачайте</strong> </a>и распакуйте плагин <strong>PyToolkit </strong>(версии 2.4 или выше) в папку <strong>Plugins</strong> в корневой директории Unreal Engine <code>(C:\Program Files\Epic Games\UE_5.6\Engine\Plugins)</code>.
-
-            Запустите Unreal Engine, включите плагины (<em>Edit &gt; Plugins</em>):
-            <ul>
-             	<li>Editor Scripting Utilities</li>
-             	<li>Python Editor Script Plugin</li>
-             	<li>Sequencer Scripting</li>
-             	<li>Http Blueprint</li>
-             	<li>PyToolkit</li>
-            </ul>
-            Перезапустите движок
-            <div class="section-img"><img src="img/image1.png" alt=""></div>
-            Скачать архив с виджетом. Открыть папку с проектом и перейти в подпапку &quot;Content&quot; (например: D:\YourUE5Project\Content). Скопировать все подпапки из папки &quot;Content&quot; в архиве и вставить их в папку &quot;Content&quot; в проекте
-            <div class="section-img"><img src="img/image3.png" alt=""></div>
-            Запустить Unreal Engine. Найти папку "Widgets" в <span>Content Browser, нажать правой кнопкой по виджету "UET_Main" и выбрать <em>Run Editor Utility Widget</em></span>
-            </div>
-            <div class="lang-en">
-            <div class="section-img"><img src="img/image-27.png" alt=""></div>
-            <p><a href="https://disk.yandex.ru/d/pvyVziqBe9yCIw"><strong>Download</strong></a> and extract the <strong>PyToolkit</strong> plugin (version 2.4 or higher) into the <strong>Plugins</strong> folder in the root directory of Unreal Engine <code>(C:\Program Files\Epic Games\UE_5.6\Engine\Plugins)</code>.</p>
-            <p>Launch Unreal Engine and enable the following plugins (via <strong>Edit &gt; Plugins</strong>):</p>
-            <ul>
-              <li>Editor Scripting Utilities</li>
-              <li>Python Editor Script Plugin</li>
-              <li>Sequencer Scripting</li>
-              <li>HTTP Blueprint</li>
-              <li>PyToolkit</li>
-            </ul>
-            <p>Then restart the engine.</p>
-            <div class="section-img"><img src="img/image1.png" alt=""></div>
-            <p>Download the archive with the widget. Open your project folder and navigate to the subfolder &quot;Content&quot; (for example: D:\YourUE5Project\Content). Copy all subfolders from the &quot;Content&quot; folder in the archive and paste them into the &quot;Content&quot; folder in your project.</p>
-            <div class="section-img"><img src="img/image3.png" alt=""></div>
-            <p>Launch Unreal Engine. In the Content Browser, locate the &quot;Widgets&quot; folder, right-click the &quot;S2_UEditingTools&quot; widget, and select <em>Run Editor Utility Widget</em>.</p>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span class="lang-ru">Настройка</span><span class="lang-en">Settings</span>
-            <span class="chevron">&#9654;</span>
-          </button>
-          <div class="accordion-body">
-            <div class="lang-ru">
-            <div class="section-img"><img src="img/image-5.png" alt=""></div>
-            <h6><strong>General Settings</strong></h6>
-            <ul>
-             	<li><strong>Working Directory</strong> — папка внутри UE проекта, куда будут импортироваться все данные демо.</li>
-             	<li><strong>CS2 Demo Parser Path</strong> — путь к <code>.exe</code> файлу демо парсера CS2. <strong><a href="https://disk.yandex.ru/d/Sq43Ee_XhHsFFg">Скачать можно тут</a></strong>.</li>
-             	<li><strong>Save Level</strong> — автоматически сохранять уровень после импорта.</li>
-             	<li><strong>Verbose Logging</strong> — включить расширенный вывод логов.</li>
-            </ul>
-
-            <hr />
-
-            <h6><strong>Models Settings</strong></h6>
-            <ul>
-             	<li><strong>Receives Decals</strong> — разрешить отображение декалей на импортированных моделях.</li>
-             	<li><strong>Bounds Scale</strong> — масштаб границ коллизии моделей. Если значение слишком маленькое, модели могут внезапно исчезать при определённых углах камеры, потому что движок считает их вне кадра. Увеличение этого значения решает проблему, но незначительно снижает производительность.</li>
-             	<li><strong>Models Scale</strong> — масштаб импортируемых моделей.</li>
-            </ul>
-
-            <hr />
-
-            <h6><strong>Misc Settings</strong></h6>
-            <ul>
-             	<li><strong>Use Weapon System (If Available)</strong> — использовать WeaponSystem блюпринт (если присутствует в проекте) для генерации эффектов выстрелов, крови и декалей от них на стенах.</li>
-             	<li><strong>Import Particles For Grenades</strong> — импортировать эффекты частиц для гранат.</li>
-             	<li><strong>Grenades Particles Style</strong> — тип системы частиц для гранат: Niagara или Cascade (устаревший).</li>
-            </ul>
-
-            <hr />
-
-            <h6><strong>Import Settings</strong></h6>
-            <ul>
-             	<li><strong>Import Cameras</strong> — импортировать данные камер из демо.</li>
-             	<li><strong>Import Players</strong> — импортировать анимацию игроков.</li>
-             	<li><strong>Import Weapons</strong> — импортировать анимацию оружия.</li>
-             	<li><strong>Import Nades</strong> — импортировать гранаты.</li>
-             	<li><strong>Import Static Models</strong> — импортировать статичные модели.</li>
-            </ul>
-
-            <hr />
-
-            <strong>Buttons Color</strong> — цвет кнопок интерфейса виджета.
-            </div>
-            <div class="lang-en">
-            <div class="section-img"><img src="img/image-5.png" alt=""></div>
-            <h6><strong>General Settings</strong></h6>
-            <ul>
-              <li><strong>Working Directory</strong> — the folder within your UE project where all demo data will be imported.</li>
-              <li><strong>CS2 Demo Parser Path</strong> — the path to the CS2 demo parser <code>.exe</code> file. <strong><a href="https://disk.yandex.ru/d/Sq43Ee_XhHsFFg">Download it here</a></strong>.</li>
-              <li><strong>Save Level</strong> — automatically saves the level after import.</li>
-              <li><strong>Verbose Logging</strong> — enables detailed log output.</li>
-            </ul>
-            <hr />
-            <h6><strong>Model Settings</strong></h6>
-            <ul>
-              <li><strong>Receives Decals</strong> — allows decals to be displayed on imported models.</li>
-              <li><strong>Bounds Scale</strong> — adjusts the collision bounds scale of models. If the value is too low, models may disappear at certain camera angles because the engine treats them as out of view. Increasing this value fixes the issue but may slightly impact performance.</li>
-              <li><strong>Models Scale</strong> — sets the scale of imported models.</li>
-            </ul>
-            <hr />
-            <h6><strong>Misc Settings</strong></h6>
-            <ul>
-              <li><strong>Use Weapon System (If Available)</strong> — uses the WeaponSystem Blueprint (if present in the project) to generate shot effects, blood, and related decals on surfaces.</li>
-              <li><strong>Import Particles For Grenades</strong> — imports particle effects for grenades.</li>
-              <li><strong>Grenades Particles Style</strong> — selects the particle system type for grenades: Niagara or Cascade (legacy).</li>
-            </ul>
-            <hr />
-            <h6><strong>Import Settings</strong></h6>
-            <ul>
-              <li><strong>Import Cameras</strong> — imports camera data from the demo.</li>
-              <li><strong>Import Players</strong> — imports player animations.</li>
-              <li><strong>Import Weapons</strong> — imports weapon animations.</li>
-              <li><strong>Import Nades</strong> — imports grenades.</li>
-              <li><strong>Import Static Models</strong> — imports static models.</li>
-            </ul>
-            <hr />
-            <strong>Buttons Color</strong> — sets the color of the widget interface buttons.
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-header" onclick="toggleAccordion(this)">
-            Custom POV
-            <span class="chevron">&#9654;</span>
-          </button>
-          <div class="accordion-body">
-            <div class="img-row">
-              <div class="section-img"><img src="img/image-11.png" alt=""></div>
-              <div class="section-img"><img src="img/image-12.png" alt=""></div>
-            </div>
-            <div class="lang-ru">
-            Вкладка для создания POV (вид от первого лица) в сиквенсере. При открытии предлагает выбрать один из двух режимов работы.
-            <h6>Auto (from parsed demo)</h6>
-            <ul>
-             	<li>Автоматический режим. Использует данные из предварительно загруженного демо: скрипт самостоятельно определяет снаряжение выбранного игрока — рукава, перчатки и все оружия, которые тот использовал. Пользователь может скорректировать замены через таблицу, после чего одной кнопкой <strong>Import Camera and create POV</strong> импортируется камера и создаётся полноценная POV в сиквенсере. Результат можно сохранить кнопкой <strong>Save POV files</strong> для повторного использования.</li>
-            </ul>
-
-            <hr />
-
-            <h6>Manual</h6>
-            Ручной режим, разбитый на два шага.
-            <ol>
-             	<li><strong>Шаг 1 — Spawn viewmodel</strong> (вкладка слева):
-            Пользователь выбирает камеру из сцены, задаёт масштаб bounds и стиль анимации (Classic или AnimGraph2). После нажатия <strong>Next</strong> можно будет выбрать нужную модель игрока, перчатки и оружие.</li>
-             	<li><strong>Шаг 2 — Animations</strong> (вкладка справа):
-            Пользователь выбирает рукава, перчатки и оружие из списка. Кнопки внизу спавнят нужную анимацию для всех выбранных ассетов прямо в сиквенсер на текущий кадр:
-            <ul>
-             	<li><strong>Idle</strong><span> </span>— анимация покоя</li>
-             	<li><strong>Draw</strong><span> </span>— вытаскивание оружия</li>
-             	<li><strong>Fire</strong><span> </span>— выстрел (с настройкой количества патронов)</li>
-             	<li><strong>Reload</strong><span> </span>— перезарядка</li>
-             	<li><strong>Look at</strong><span> </span>— осмотр оружия</li>
-            </ul>
-            </li>
-            </ol>
-            <ul>
-             	<li style="list-style-type: none;"></li>
-            </ul>
-            </div>
-            <div class="lang-en">
-            A tab for creating POV (first-person view) in the Sequencer. When opened, it prompts you to choose one of two operating modes.
-            <h6>Auto (from parsed demo)</h6>
-            <ul>
-              <li>Automatic mode. Uses data from a previously imported demo: the script automatically determines the selected player's loadout—arms, gloves, and all weapons they used. The user can adjust replacements via a table, then click <strong>Import Camera and create POV</strong> to import the camera and generate a complete POV in the Sequencer. The result can be saved with <strong>Save POV files</strong> for reuse.</li>
-            </ul>
-            <hr />
-            <h6>Manual</h6>
-            Manual mode, divided into two steps.
-            <ol>
-              <li><strong>Step 1 — Spawn viewmodel</strong> (left tab):<br />Select a camera from the scene, set the bounds scale, and choose an animation style (Classic or AnimGraph2). After clicking <strong>Next</strong>, you can select the desired player model, gloves, and weapon.</li>
-              <li><strong>Step 2 — Animations</strong> (right tab):<br />Select arms, gloves, and a weapon from the list. The buttons below spawn the corresponding animation for all selected assets directly into the Sequencer at the current frame:
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UEditingTools S2 &#8212; Adenex</title>
+      <link rel="stylesheet" href="../shared/docs.css" />
+  </head>
+  <body class="lang-en" data-update-slug="ueditingtools-source2">
+    <header>
+      <div class="breadcrumb">
+        <a href="../">Adenex</a>
+        <span>/</span>
+        <span>UEditingTools S2</span>
+      </div>
+      <div class="lang-switcher">
+        <label class="theme-switch" for="docs-theme-toggle" title="Toggle color theme"><input id="docs-theme-toggle" data-doc-theme-toggle type="checkbox" role="switch" aria-label="Light theme / Светлая тема" /><span class="theme-switch-track" aria-hidden="true"></span><span class="lang-en" data-lang="en">Light</span><span class="lang-ru" data-lang="ru">Светлая</span></label>
+        <button class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('ru')">RU</button>
+      </div>
+    </header>
+    <main>
+      <div class="hero-name">UEditingTools S2</div>
+      <div class="hero-meta">
+        <span class="badge badge-type"><span class="lang-ru">Плагин Unreal Engine</span><span class="lang-en">Unreal Engine Plugin</span></span>
+        <span class="badge badge-version" data-update-version>v1.0.0</span>
+        <span class="badge badge-size" id="file-size-badge" data-update-size>100 MB</span>
+      </div>
+      <div class="hero-desc">
+        <span class="lang-ru"
+          >Плагин Unreal Editor для импорта записей Counter-Strike 2 в Level Sequence. Поддерживает DMX и AGR2, создание AutoPOV и Manual POV,
+          редактирование камеры, а также инструменты Time Remap и BPM для Sequencer.</span
+        >
+        <span class="lang-en"
+          >An Unreal Editor plugin for importing Counter-Strike 2 recordings into Level Sequences. It supports DMX and AGR2, AutoPOV and Manual POV
+          creation, camera editing, and Time Remap and BPM tools for Sequencer.</span
+        >
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" id="download-btn" href="https://disk.yandex.ru/d/SKUzBBWIT7oOMQ" data-update-download><span class="lang-ru" id="dl-label-ru">Скачать<span data-update-source> (Yandex Disk)</span></span><span class="lang-en" id="dl-label-en">Download<span data-update-source> (Yandex Disk)</span></span></a>
+        <a class="btn btn-primary" id="download-btn-2" href="https://disk.yandex.ru/d/aGDETdgGObAnzA" data-update-download="content"><span class="lang-ru">Скачать Content Pack (<span data-update-version="content">v1.0</span>)<span data-update-source hidden></span></span><span class="lang-en">Download Content Pack (<span data-update-version="content">v1.0</span>)<span data-update-source hidden></span></span></a>
+        <a class="btn btn-secondary" href="changelog.html">Changelog</a>
+      </div>
+      <div class="hero-img">
+        <img src="img/overview.png" alt="Результат импорта сцены CS2" />
+      </div>
+      <div class="section">
+        <div class="accordion">
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              <span class="lang-en">Key Features</span><span class="lang-ru">Основные возможности</span>
+              <span class="chevron">&#9654;</span>
+            </button>
+            <div class="accordion-body">
+              <div class="lang-ru">
                 <ul>
-                  <li><strong>Idle</strong> — idle animation</li>
-                  <li><strong>Draw</strong> — weapon draw</li>
-                  <li><strong>Fire</strong> — firing (with ammo count setting)</li>
-                  <li><strong>Reload</strong> — reload</li>
-                  <li><strong>Look at</strong> — weapon inspect</li>
+                  <li><strong>Импорт записей.</strong> Загружает записи CS2 в форматах DMX и AGR2 с выбором нужных моделей, треков и параметров сцены.</li>
+                  <li><strong>Сборка сцены в Sequencer.</strong> Добавляет в Level Sequence анимации игроков, оружия, гранат и камеру, 
+                    а также расставляет ключи эффектов взрывов и выстрелов (если доступен ассет Weapon System).</li>
+                  <li><strong>Auto POV.</strong> Автоматически строит сцену от первого лица по данным выбранного игрока и его экипировке из <code>.dem</code> файлов.</li>
+                  <li><strong>Manual POV.</strong> Позволяет вручную создать viewmodel и добавить нужные анимации.</li>
+                  <li><strong>Инструменты монтажа и камеры.</strong> Настраивает смещения и фокусное расстояние камеры, создаёт Time Remap sequence для управления скоростью и расставляет BPM-маркеры на таймлайне.</li>
                 </ul>
-              </li>
-            </ol>
+                <p class="content-note">Для работы большинства инструментов плагина требуется отдельный пакет ассетов <strong>Content Pack <span data-update-version="content">v1.0</span></strong>.</p>
+              </div>
+              <div class="lang-en">
+                <ul>
+                  <li><strong>Import recordings.</strong> Loads CS2 recordings in DMX and AGR2 formats with selection of the required models, tracks, and scene settings.</li>
+                  <li><strong>Sequencer scene assembly.</strong> Adds player, weapon, grenade, and camera animations to a Level Sequence, and places keys for explosion and gunshot effects (if the Weapon System asset is available).</li>
+                  <li><strong>Auto POV.</strong> Automatically builds a first-person scene from a selected player's data and equipment in <code>.dem</code> files.</li>
+                  <li><strong>Manual POV.</strong> Lets you manually spawn a viewmodel and add the animations you need.</li>
+                  <li><strong>Editing and camera tools.</strong> Adjusts camera offsets and focal length, creates a Time Remap sequence for speed control, and places BPM markers on the timeline.</li>
+                </ul>
+                <p class="content-note">Most plugin tools require a separate <strong>Content Pack <span data-update-version="content">v1.0</span></strong> asset bundle.</p>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span class="lang-ru">Редактирование камер</span><span class="lang-en">Camera Editing</span>
-            <span class="chevron">&#9654;</span>
-          </button>
-          <div class="accordion-body">
-            <div class="lang-ru">
-            <div class="section-img"><img src="img/image-8.png" alt=""></div>
-            <ul>
-             	<li><strong>Camera</strong> — выбор камеры из уровня, к которой будут применяться настройки.</li>
-            </ul>
-
-            <hr />
-
-            <h6><strong>Offset</strong></h6>
-            <ul>
-             	<li><strong>Rotation</strong> — смещение поворота, которое будет добавлено ко всем ключам камеры в секвенсере (X / Y / Z в градусах).</li>
-             	<li><strong>Location</strong> — смещение позиции, которое будет добавлено ко всем ключам камеры в секвенсере (X / Y / Z).</li>
-            </ul>
-
-            <hr />
-
-            <h6><strong>Change FOV</strong></h6>
-            <ul>
-             	<li><strong>Normal FOV</strong> — угол обзора камеры в обычном режиме (без прицеливания).</li>
-             	<li><strong>Zoom FOV</strong> — угол обзора камеры в режиме прицеливания.</li>
-            </ul>
-
-            <hr />
-
-            <h6><strong>FOV Info</strong></h6>
-            информационный блок, отображающий итоговые значения после применения настроек FOV. Поля доступны только для чтения.
-            <ul>
-             	<li><strong>New Horizontal FOV</strong> — итоговый горизонтальный угол обзора.</li>
-             	<li><strong>New Vertical FOV</strong> — итоговый вертикальный угол обзора.</li>
-             	<li><strong>Sensor Width</strong> — ширина сенсора камеры.</li>
-             	<li><strong>Sensor Height</strong> — высота сенсора камеры.</li>
-            </ul>
-            </div>
-            <div class="lang-en">
-            <div class="section-img"><img src="img/image-8.png" alt=""></div>
-            <ul>
-              <li><strong>Camera</strong> — select a camera from the level to which the settings will be applied.</li>
-            </ul>
-            <hr />
-            <h6><strong>Offset</strong></h6>
-            <ul>
-              <li><strong>Rotation</strong> — rotation offset applied to all camera keys in the Sequencer (X / Y / Z in degrees).</li>
-              <li><strong>Location</strong> — position offset applied to all camera keys in the Sequencer (X / Y / Z).</li>
-            </ul>
-            <hr />
-            <h6><strong>Change FOV</strong></h6>
-            <ul>
-              <li><strong>Normal FOV</strong> — camera field of view in normal mode (not aiming).</li>
-              <li><strong>Zoom FOV</strong> — camera field of view in aiming mode.</li>
-            </ul>
-            <hr />
-            <h6><strong>FOV Info</strong></h6>
-            <p>Informational block displaying the final values after applying FOV settings. Fields are read-only.</p>
-            <ul>
-              <li><strong>New Horizontal FOV</strong> — resulting horizontal field of view.</li>
-              <li><strong>New Vertical FOV</strong> — resulting vertical field of view.</li>
-              <li><strong>Sensor Width</strong> — camera sensor width.</li>
-              <li><strong>Sensor Height</strong> — camera sensor height.</li>
-            </ul>
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              <span class="lang-en">Requirements</span><span class="lang-ru">Требования</span>
+              <span class="chevron">&#9654;</span>
+            </button>
+            <div class="accordion-body">
+              <div class="lang-ru">
+                <ul>
+                  <li>
+                    <strong>Unreal Engine 5.8</strong> и включённые плагины: UEditingTools_S2, <a href="../pytoolkit/">PyToolkit</a>.
+                  </li>
+                  <li>
+                    <strong>Пакет контента (Content Pack <span data-update-version="content">v1.0</span>):</strong> имеет размер около 5 ГБ и содержит общие для инструментов ассеты: скелеты и меши CS2, их текстуры,
+                    таблицы и Blueprint-ассеты. Он вынесен в отдельный архив и обновляется гораздо реже самого плагина. Кнопка для скачивания выше.
+                  </li>
+                  <li><strong>Для DMX:</strong> DMX файл из Source Filmmaker и парсер <code>.dem</code> файлов <a href="https://disk.yandex.ru/d/Sq43Ee_XhHsFFg">cs2parser.exe</a>.</li>
+                  <li><strong>Для AGR2:</strong> запись <code>.agr2</code>, сделанная с помощью <a href="../hlae-agr2/">форка HLAE</a>.</li>
+                  <li><strong>Для AutoPOV:</strong> <code>.dem</code> файл и <a href="https://disk.yandex.ru/d/Sq43Ee_XhHsFFg">cs2parser.exe</a>.</li>
+                </ul>
+                <p class="content-note">После установки пакета убедитесь, что его ассеты отображаются в <strong>Content Browser</strong>.</p>
+              </div>
+              <div class="lang-en">
+                <ul>
+                  <li><strong>Unreal Engine 5.8</strong> with the <code>UEditingTools_S2</code> and <a href="../pytoolkit/">PyToolkit</a> plugins enabled.</li>
+                  <li><strong>Content Pack <span data-update-version="content">v1.0</span>:</strong> approximately 5 GB. It contains shared assets used by the tools: CS2 skeletons and meshes, their textures, DataTables, and Blueprint assets. The pack is a separate archive and is updated much less often than the plugin. Use the download button above.</li>
+                  <li><strong>For DMX:</strong> a DMX file from Source Filmmaker, and <a href="https://disk.yandex.ru/d/Sq43Ee_XhHsFFg">cs2parser.exe</a> to parse <code>.dem</code> files.</li>
+                  <li><strong>For AGR2:</strong> an <code>.agr2</code> recording made with the <a href="../hlae-agr2/">HLAE fork</a>.</li>
+                  <li><strong>For AutoPOV:</strong> a <code>.dem</code> file and <a href="https://disk.yandex.ru/d/Sq43Ee_XhHsFFg">cs2parser.exe</a>.</li>
+                </ul>
+                <p class="content-note">After installing the pack, make sure its assets are visible in the <strong>Content Browser</strong>.</p>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-header" onclick="toggleAccordion(this)">
-            Sequencer
-            <span class="chevron">&#9654;</span>
-          </button>
-          <div class="accordion-body">
-            <div class="lang-ru">
-            <div class="section-img"><img src="img/image-9.png" alt=""></div>
-            Вкладка с инструментами для работы с сиквенсером. Содержит два подраздела.
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              <span class="lang-en">Installation and Launch</span><span class="lang-ru">Установка и запуск</span>
+              <span class="chevron">&#9654;</span>
+            </button>
+            <div class="accordion-body">
+              <div class="lang-ru">
+                <h6>1. Установите плагины</h6>
+                <ol>
+                  <li>Закройте Unreal Engine.</li>
+                  <li>Скачайте плагины UEditingTools_S2 и <a href="../pytoolkit/">PyToolkit</a>. Версия плагинов должна соответствовать версии Unreal Engine (например, для UE 5.8 не подходит плагин, собранный под 5.7).</li>
+                  <li>Распакуйте плагины в папку <code>Plugins</code> движка или вашего проекта:
+                    <ul>
+                      <li>в папку проекта (например, <code>D:\YourProject\Plugins\</code>): плагины будут работать только в этом конкретном проекте;</li>
+                      <li>в папку движка (например, <code>C:\Program Files\Epic Games\UE_5.8\Engine\Plugins\</code>): плагины станут доступны сразу во всех ваших проектах на этой версии Unreal Engine.</li>
+                    </ul>
+                  </li>
+                </ol>
+                <div class="section-img"><img src="img/install-plugins.png" alt="" /></div>
 
-            <hr />
+                <h6>2. Установите Content Pack</h6>
+                <ol>
+                  <li>Скачайте <a href="https://disk.yandex.ru/d/aGDETdgGObAnzA" data-update-download="content">Content Pack <span data-update-version="content">v1.0</span></a>.</li>
+                  <li>Скопируйте содержимое архива Content Pack <span data-update-version="content">v1.0</span> в папку <code>Content</code> вашего проекта (например, <code>D:\YourProject\Content\</code>).</li>
+                </ol>
+                <div class="section-img"><img src="img/install-folders.png" alt="" /></div>
 
-            <h6>Time Remap</h6>
-            Создаёт вспомогательную Level Sequence для управления скоростью воспроизведения основного сиквенса через Time Remap блюпринт.
+                <h6>3. Запуск</h6>
+                <ol>
+                  <li>
+                    Запустите Unreal Engine и включите плагины <strong>UEditingTools S2</strong> и <strong>PyToolkit</strong> в меню <code>Edit → Plugins</code>.
+                    Перезапустите Unreal Engine, когда движок попросит это сделать, чтобы изменения вступили в силу.
+                  </li>
+                  <li>
+                    После перезапуска редактора откройте меню <strong>Tools</strong> и выберите <strong>UEditingTools S2</strong> в разделе <strong>UEditingTools</strong> или нажмите кнопку <strong>UET S2</strong> на верхней панели инструментов. Откроется панель плагина.
+                  </li>
+                </ol>
+                <div class="section-img"><img src="img/plugin-launch.png" alt="" /></div>
+                <p class="content-note">
+                  Если вкладка не появилась, проверьте, что плагины включены, посмотрите ошибки в <strong>Output Log</strong> и убедитесь, что папки плагинов <code>UEditingTools_S2</code> и <code>PyToolkit</code> правильно скопированы в <code>Plugins</code>.
+                </p>
+              </div>
+              <div class="lang-en">
+                <h6>1. Install the plugins</h6>
+                <ol>
+                  <li>Close Unreal Engine.</li>
+                  <li>Download the UEditingTools_S2 and <a href="../pytoolkit/">PyToolkit</a> plugins. Make sure the plugins version matches your Unreal Engine version (a plugin built for UE 5.8 will not work with UE 5.7).</li>
+                  <li>Extract the plugins into the <code>Plugins</code> folder of the engine or your project:
+                    <ul>
+                      <li>into your project folder (e.g., <code>D:\YourProject\Plugins\</code>): the plugins will only work in this specific project;</li>
+                      <li>into the engine folder (e.g., <code>C:\Program Files\Epic Games\UE_5.8\Engine\Plugins\</code>): the plugins will immediately become available across all your projects on this version of Unreal Engine.</li>
+                    </ul>
+                  </li>
+                </ol>
+                <div class="section-img"><img src="img/install-plugins.png" alt="" /></div>
 
-            Настройки:
-            <ul>
-             	<li><strong>TR Object</strong><span> </span>— Blueprint актор с логикой тайм-ремапа</li>
-             	<li><strong>TR Time Controller</strong><span> </span>— объект, управляющий временем (например,<span> </span><code>24fps_TimeController</code>)</li>
-             	<li><strong>TR Sequencer Path</strong><span> </span>— путь, по которому будет создан TR-сиквенс</li>
-             	<li><strong>TR Sequence Prefix</strong><span> </span>— префикс имени для TR-сиквенса</li>
-            </ul>
-            Кнопка <strong>Create sequence</strong> создаёт новый сиквенс (или открывает существующий), настраивает Event Track, трек <code>Playback Time</code> — и открывает результат в редакторе.
+                <h6>2. Install the Content Pack</h6>
+                <ol>
+                  <li>Download <a href="https://disk.yandex.ru/d/aGDETdgGObAnzA" data-update-download="content">Content Pack <span data-update-version="content">v1.0</span></a>.</li>
+                  <li>Copy the contents of the Content Pack <span data-update-version="content">v1.0</span> archive into your project's <code>Content</code> folder (e.g., <code>D:\YourProject\Content\</code>).</li>
+                </ol>
+                <div class="section-img"><img src="img/install-folders.png" alt="" /></div>
 
-            <hr />
-
-            <h6>BPM Helper</h6>
-            Расставляет маркеры в сиквенсере по ритму музыки.
-
-            Принимает BPM и тактовый размер, вычисляет интервал между битами и расставляет цветные маркеры по всей длине сиквенса:
-            <ul>
-             	<li><strong>Зелёные</strong><span> </span>— главные биты (каждый N-й удар по тактовому размеру, подписаны номером такта)</li>
-             	<li><strong>Белые</strong><span> </span>— второстепенные биты (опционально)</li>
-            </ul>
-            Удобно для синхронизации time-remap секвенсера с музыкой.
+                <h6>3. Launch</h6>
+                <ol>
+                  <li>
+                    Launch Unreal Engine and enable the <strong>UEditingTools S2</strong> and <strong>PyToolkit</strong> plugins in <code>Edit → Plugins</code>.
+                    Restart Unreal Engine when prompted to apply the changes.
+                  </li>
+                  <li>
+                    After the editor restarts, open the <strong>Tools</strong> menu and select <strong>UEditingTools S2</strong> under the <strong>UEditingTools</strong> section, or click the <strong>UET S2</strong> button on the top toolbar. The plugin panel will open.
+                  </li>
+                </ol>
+                <div class="section-img"><img src="img/plugin-launch.png" alt="" /></div>
+                <p class="content-note">
+                  If the tab does not appear, verify that the plugins are enabled, check the <strong>Output Log</strong> for errors, and make sure the <code>UEditingTools_S2</code> and <code>PyToolkit</code> folders are properly placed inside <code>Plugins</code>.
+                </p>
+              </div>
             </div>
-            <div class="lang-en">
-            <div class="section-img"><img src="img/image-9.png" alt=""></div>
-            <p>A tab with tools for working in the Sequencer. Contains two sections.</p>
-            <hr />
-            <h6>Time Remap</h6>
-            <p>Creates a helper Level Sequence to control the playback speed of the main sequence using a Time Remap Blueprint.</p>
-            <p>Settings:</p>
-            <ul>
-              <li><strong>TR Object</strong> — Blueprint actor containing the time remap logic</li>
-              <li><strong>TR Time Controller</strong> — object that controls time (e.g., <code>24fps_TimeController</code>)</li>
-              <li><strong>TR Sequencer Path</strong> — path where the TR sequence will be created</li>
-              <li><strong>TR Sequence Prefix</strong> — name prefix for the TR sequence</li>
-            </ul>
-            <p>The <strong>Create sequence</strong> button creates a new sequence (or opens an existing one), sets up the Event Track and the <code>Playback Time</code> track, and opens the result in the editor.</p>
-            <hr />
-            <h6>BPM Helper</h6>
-            <p>Places markers in the Sequencer based on the rhythm of the music.</p>
-            <p>Takes BPM and time signature, calculates the interval between beats, and places colored markers across the entire sequence:</p>
-            <ul>
-              <li><strong>Green</strong> — main beats (every Nth beat according to the time signature, labeled with the bar number)</li>
-              <li><strong>White</strong> — secondary beats (optional)</li>
-            </ul>
-            <p>Useful for synchronizing Sequencer time remapping with music.</p>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              <span class="lang-en">Content Pack (<span data-update-version="content">v1.0</span>)</span><span class="lang-ru">Пакет контента (Content Pack <span data-update-version="content">v1.0</span>)</span>
+              <span class="chevron">&#9654;</span>
+            </button>
+            <div class="accordion-body">
+              <div class="lang-ru">
+                <p>Все пути ниже указаны относительно папки <strong>Content</strong> проекта, которая в Content Browser обозначается как <code>/Game/</code>. Плагин ищет ассеты по фиксированным путям, поэтому не переименовывайте корневые папки и таблицы данных.</p>
+                <h6>Структура основных папок в /Game/</h6>
+                <table class="content-pack-table">
+                  <thead>
+                    <tr><th>Путь в Content Browser</th><th>Что внутри и за что отвечает</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>/Game/CSGO2/data/</code></td>
+                      <td>Основные <strong>DataTables</strong> и структура <code>Structs/S_SkinsData</code>:
+                        <ul>
+                          <li><code>DT_CS2CharactersData</code>: агенты, модели рукавов от первого лица, стандартные перчатки и сапёрный набор (defuse kit).</li>
+                          <li><code>DT_CS2WeaponsData</code>: модели оружия от первого и третьего лица (Classic/AnimGraph2 и HD/Legacy), анимации (<code>draw</code>, <code>idle</code>, <code>shoot</code>, <code>reload</code>, <code>lookat</code>, <code>pullpin</code>), параметры отдачи и скорострельности.</li>
+                          <li><code>DT_CS2GlovesData</code>: кастомные перчатки для первого и третьего лица.</li>
+                          <li><code>DT_CS2AttachmentsData</code>: модули StatTrak и именные ярлыки (nametags).</li>
+                          <li><code>DT_CS2Keychains</code>: брелоки на оружие.</li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr><td><code>/Game/CSGO2/models/</code></td><td>Модели персонажей и оружия, скелеты, анимации и физические ассеты.<ul><li><code>characters/</code>: модели агентов.</li><li><code>weapons/</code>: модели от первого и третьего лица, руки и анимации.</li><li>Папка с анимациями содержит полный набор анимаций от первого и третьего лица (кроме additive-анимаций), а также набор анимаций от третьего лица из Half-Life: Alyx.</li><li><code>classic/</code>, <code>animgraph2/</code>, <code>_custom_pov/</code> и <code>_attachments/</code>: варианты оружия, ассеты Custom POV и аксессуары.</li></ul></td></tr>
+                    <tr><td><code>/Game/CSGO2/materials/</code></td><td>Материалы персонажей и оружия.</td></tr>
+                    <tr><td><code>/Game/CSGO2/textures/</code></td><td>Текстуры персонажей и оружия, общие материалы и графика интерфейса Panorama.</td></tr>
+                    <tr><td><code>/Game/CSGO2/textures/patches/</code></td><td>Здесь лежат текстуры патчей, небольших нашивок на форме агентов. Их можно применить к любому агенту, включив необходимые переключатели в Material Instance.</td></tr>
+                    <tr><td><code>/Game/Blueprints/</code></td><td>Blueprint-ассеты <code>BP_ViewModeController</code>, <code>BP_Viewmode_GlobalSwitcher</code>.</td></tr>
+                    <tr><td><code>/Game/FX/</code></td><td>Таблица <code>DT_FXPath</code> содержит системы Niagara и Cascade для взрывов и огня гранат, дыма и взрывов C4. Эффекты гранат доступны при импорте DMX и AGR2.</td></tr>
+                    <tr><td><code>/Game/MasterMaterial/</code></td><td>Основные материалы проекта, Material Functions и общие текстуры для материалов персонажей и оружия.</td></tr>
+                    <tr><td><code>/Game/PhysicalMaterials/</code></td><td>Physical Material-ассеты.</td></tr>
+                    <tr><td><code>/Game/_kitmvm/Blueprints/Editing/</code></td><td>Камера <code>Camera_v4</code> и шаблоны контроллеров времени для Time Remap, например <code>30fps_TimeController</code>. Шаблоны для других FPS создаются в этой папке автоматически.</td></tr>
+                  </tbody>
+                </table>
+                <h6>Анимация параметров материалов</h6>
+                <p>
+                  Параметры Material Instance некоторых моделей оружия можно анимировать прямо в Sequencer: например, чтобы менять отображение дисплея C4,
+                  индикатор Zeus или счётчик на StatTrak.
+                </p>
+                <ul>
+                  <li><strong>Дисплей C4.</strong> Режим экрана задают три параметра:</li>
+                  <li><code>Is Idle</code> = 1: экран выключен.</li>
+                  <li><code>Is Defusing</code> = 1: отображается обратный отсчёт разминирования.</li>
+                  <li><code>Is Ticking</code> = 1: по экрану установленной бомбы движется звёздочка.</li>
+                  <li>Если все три параметра равны 0, на экране появляются цифры установки и включается подсветка дисплея.</li>
+                  <li><strong>Zeus x27.</strong> Параметр <code>Taser Charge</code> меняет заполнение и цвет шкалы заряда на заднем дисплее.</li>
+                  <li><strong>StatTrak.</strong> Счётчик можно выставить на любое значение от 0 до 999&nbsp;999. Параметр <code>User unknwn</code> принимает 0 или 1: при значении 1 экран проигрывает анимацию <code>ERROR - USER - UNKNWN</code>, при 0 показывает цифры.</li>
+                </ul>
+                <p>
+                  В Material Instance оружия и персонажей есть параметры <code>Wetness</code> и <code>Frozen</code>. Первый добавляет мокрый блеск и капли
+                  дождя, второй покрывает модель льдом. Чтобы изменить эффект только для одной модели, откройте её Material Instance, включите
+                  переопределение нужного параметра галочкой слева от названия и задайте значение. Чтобы настроить эффект для всех моделей, измените этот параметр в Master Material.
+                </p>
+                <h6>Как заменять модели, анимации и эффекты</h6>
+                <ul>
+                  <li><strong>Анимации и отдача (AutoPOV / Manual POV):</strong> в <code>DT_CS2WeaponsData</code> можно заменить, удалить или добавить анимации стрельбы, перезарядки и осмотра, а также настроить отдачу (<code>recoil_*</code>) и скорострельность (<code>weapon_cycle_time</code>).</li>
+                  <li><strong>Эффекты гранат:</strong> откройте <code>/Game/FX/DT_FXPath</code> и замените Niagara- или Cascade-системы для нужных типов гранат.</li>
+                </ul>
+              </div>
+              <div class="lang-en">
+                <p>All paths below are relative to your project's <strong>Content</strong> folder, which appears as  <code>/Game/</code> in the Content Browser. The plugin looks up assets using fixed paths, so do not rename the root folders or DataTables.</p>
+                <h6>Main folder structure in /Game/</h6>
+                <table class="content-pack-table">
+                  <thead>
+                    <tr><th>Content Browser Path</th><th>Contents and Purpose</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>/Game/CSGO2/data/</code></td>
+                      <td>Core <strong>DataTables</strong> and the <code>Structs/S_SkinsData</code> struct:
+                        <ul>
+                          <li><code>DT_CS2CharactersData</code>: agents, first-person sleeve models, default gloves, and defuse kits.</li>
+                          <li><code>DT_CS2WeaponsData</code>: first- and third-person weapon meshes (Classic/AnimGraph2 and HD/Legacy variants), animations (<code>draw</code>, <code>idle</code>, <code>shoot</code>, <code>reload</code>, <code>lookat</code>, <code>pullpin</code>), recoil parameters, and fire cycle times.</li>
+                          <li><code>DT_CS2GlovesData</code>: custom first- and third-person gloves.</li>
+                          <li><code>DT_CS2AttachmentsData</code>: StatTrak modules and nametags.</li>
+                          <li><code>DT_CS2Keychains</code>: weapon keychains.</li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr><td><code>/Game/CSGO2/models/</code></td><td>Character and weapon models, skeletons, animations, and physics assets.<ul><li><code>characters/</code>: agent models.</li><li><code>weapons/</code>: first- and third-person models, hands, and animations.</li><li>The animation folder contains the full first- and third-person animation sets (except additive animations), plus a third-person animation set from Half-Life: Alyx.</li><li><code>classic/</code>, <code>animgraph2/</code>, <code>_custom_pov/</code>, and <code>_attachments/</code>: weapon variants, Custom POV assets, and attachments.</li></ul></td></tr>
+                    <tr><td><code>/Game/CSGO2/materials/</code></td><td>Character and weapon materials.</td></tr>
+                    <tr><td><code>/Game/CSGO2/textures/</code></td><td>Character and weapon textures, shared material textures, and Panorama interface graphics.</td></tr>
+                    <tr><td><code>/Game/CSGO2/textures/patches/</code></td><td>This folder contains patch textures: small badges worn on agent uniforms. They can be applied to any agent by enabling the corresponding switches in the Material Instance.</td></tr>
+                    <tr><td><code>/Game/Blueprints/</code></td><td>Blueprint assets <code>BP_ViewModeController</code>, <code>BP_Viewmode_GlobalSwitcher</code>.</td></tr>
+                    <tr><td><code>/Game/FX/</code></td><td>The <code>DT_FXPath</code> DataTable contains Niagara and Cascade systems for grenade fire and explosions, smoke, and C4 blasts. Grenade effects are available with both DMX and AGR2 imports.</td></tr>
+                    <tr><td><code>/Game/MasterMaterial/</code></td><td>Shared project master materials, Material Functions, and common textures used by character and weapon materials.</td></tr>
+                    <tr><td><code>/Game/PhysicalMaterials/</code></td><td>Physical Material assets.</td></tr>
+                    <tr><td><code>/Game/_kitmvm/Blueprints/Editing/</code></td><td>The <code>Camera_v4</code> Blueprint and Time Remap controller templates, such as <code>30fps_TimeController</code>. Templates for other frame rates are generated here automatically.</td></tr>
+                  </tbody>
+                </table>
+                <h6>Animating Material Parameters</h6>
+                <p>
+                  You can animate Material Instance parameters for some weapon models directly in Sequencer: for example, to change the C4 display,
+                  Zeus indicator, or StatTrak counter.
+                </p>
+                <ul>
+                  <li><strong>C4 display</strong>. Located at <code>/Game/CSGO2/materials/weapons/models/c4/materials/MI_weapon_c4_screen</code>.<br>Three parameters control the display:</li>
+                  <ul><li><code>Is Idle</code> = 1: the display is off.</li>
+                  <li><code>Is Defusing</code> = 1: the defuse countdown appears.</li>
+                  <li><code>Is Ticking</code> = 1: a star moves across the display of a planted bomb.</li></ul>
+                  Set all three to 0 to show the planting digits and enable emissive.
+                  <li><strong>Zeus x27</strong>. Located at <code>/Game/CSGO2/materials/weapons/models/taser/materials/MI_taser_chargemeter</code>.<br>The <code>Taser Charge</code> parameter changes the fill level and color of the charge bar on the rear display.</li>
+                  <li><strong>StatTrak</strong>. Located at:
+                    <ul>
+                      <li>Weapons: <code>/Game/CSGO2/models/weapons/_attachments/data/MI_stattrak_module_display</code></li>
+                      <li>Knives: <code>/Game/CSGO2/models/weapons/_attachments/data/MI_stattrak_module_display_knife</code></li>
+                    </ul>
+                  The <code>Stattrak number</code> parameter accepts any value from 0 to 999&nbsp;999 and sets the counter. The <code>USER UNKNWN</code> parameter takes 0 or 1: at 1, the display plays the <code>ERROR - USER - UNKNWN</code> animation; at 0, it shows the digits.</li>
+                </ul>
+                <p>
+                  Weapon and character Material Instances have <code>Wetness</code> and <code>Frozen</code> parameters. <code>Wetness</code> adds a damp
+                  sheen and raindrops; <code>Frozen</code> covers the model in ice. To change one model only, open its Material Instance, enable the
+                  parameter override with the checkbox next to its name, and set the value. To set the effect for all models,
+                  adjust the parameter directly in the Master Material.
+                </p>
+                <div class="section-img"><video controls playsinline preload="metadata"><source src="vid/c4-timer.mp4" type="video/mp4" /></video></div>
+                <div class="section-img"><img src="img/weapon-frost.png" alt="" /></div>
+
+                <h6>How to customize models, animations, and FX</h6>
+                <ul>
+                  <li><strong>Animations and recoil (AutoPOV / Manual POV):</strong> in <code>DT_CS2WeaponsData</code>, you can replace, delete or add firing, reload, and inspect animations, and adjust recoil (<code>recoil_*</code>) and fire rate (<code>weapon_cycle_time</code>).</li>
+                  <li><strong>Grenade effects:</strong> open <code>/Game/FX/DT_FXPath</code> and replace the Niagara or Cascade systems for the grenade types you need.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              <span class="lang-en">DMX and AGR2 Import</span><span class="lang-ru">Импорт DMX и AGR2</span>
+              <span class="chevron">&#9654;</span>
+            </button>
+            <div class="accordion-body">
+              <div class="section-img"><img src="img/tab-import.png" alt="" /></div>
+              <div class="lang-ru">
+                <h6>Импорт записи</h6>
+                <ol>
+                  <li>Откройте <strong>Import</strong> и выберите <strong>Source File</strong>: файл <code>.dmx</code> или <code>.agr2</code>.</li>
+                  <li>Укажите <strong>Import Path</strong> в формате <code>/Game/...</code> и задайте <strong>Sequence Name</strong>.</li>
+                  <li>Для DMX укажите <strong>Path to Demo File</strong> и путь к <code>cs2parser.exe</code> в Settings. При выборе DMX-файла в разделе <strong>Files</strong> появляется флажок <strong>Try to smooth Ragdoll Transitions</strong>; включите его, чтобы сгладить переход персонажа в ragdoll.</li>
+                  <li>Нажмите <strong>Load File</strong>. Выберите нужные треки с помощью поиска и фильтров.</li>
+                  <li>Нажмите <strong>Import File</strong>.</li>
+                </ol>
+                <h6>Что импортируется</h6>
+                <ul>
+                  <li><strong>DMX</strong>: данные записи, модели и их анимации.</li>
+                  <li><strong>AGR2</strong>: треки игроков и предметов, камера и игровые события из записи.</li>
+                </ul>
+              </div>
+              <div class="lang-en">
+                <h6>Import a recording</h6>
+                <ol>
+                  <li>Open <strong>Import</strong> and choose a <strong>Source File</strong>: a <code>.dmx</code> or <code>.agr2</code> file.</li>
+                  <li>Set an <strong>Import Path</strong> such as <code>/Game/...</code>, then enter a <strong>Sequence Name</strong>.</li>
+                  <li>For DMX, set <strong>Path to Demo File</strong> and the path to <code>cs2parser.exe</code> under Settings. When a DMX file is selected, the <strong>Files</strong> section also shows <strong>Try to smooth Ragdoll Transitions</strong>. Enable it to smooth a character's transition to ragdoll.</li>
+                  <li>Click <strong>Load File</strong>. Use search and filters to find the tracks you want, then select what to add to the scene.</li>
+                  <li>Click <strong>Import File</strong>.</li>
+                </ol>
+                <h6>What gets imported</h6>
+                <ul>
+                  <li><strong>DMX</strong>: recording data, models, and animations.</li>
+                  <li><strong>AGR2</strong>: player and item tracks, camera, and game events from the recording.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              <span class="lang-en">Import Settings</span><span class="lang-ru">Настройки импорта</span>
+              <span class="chevron">&#9654;</span>
+            </button>
+            <div class="accordion-body">
+              <div class="section-img"><img src="img/tab-settings.png" alt="" /></div>
+              <div class="lang-ru">
+                <h6>Основные настройки</h6>
+                <ul>
+                  <li>
+                    <strong>Working Directory</strong>: папка в Content Browser, куда плагин сохраняет импортированные файлы (для каждой записи
+                    внутри создаётся отдельная подпапка).
+                  </li>
+                  <li><strong>CS2 Parser Path</strong>: путь к <code>cs2parser.exe</code>. Он нужен для DMX и AutoPOV.</li>
+                  <li><strong>Extended Logs</strong>: добавляет подробности в Output Log.</li>
+                  <li><strong>Use Camera V4</strong>: использует Camera V4 для импортируемой камеры вместо CineCamera.</li>
+                </ul>
+                <h6>Модели и эффекты</h6>
+                <ul>
+                  <li><strong>Import Attachments</strong>: добавляет StatTrak, неймтеги и брелоки к оружию (только для AGR2).</li>
+                  <li><strong>Receives Decals</strong>: позволяет отображать декали на импортированных моделях.</li>
+                  <li>
+                    <strong>Bounds Scale</strong>: увеличьте, если модель пропадает при движении камеры; слишком большие bounds могут снизить
+                    производительность.
+                  </li>
+                  <li><strong>Models Scale</strong>: подгоняет масштаб моделей под сцену.</li>
+                  <li>
+                    <strong>Use Weapon System</strong>: автоматическая интеграция с ассетом
+                    <a href="../weaponsystem/" target="_blank">Weapon System</a> (если он установлен в проекте):
+                    спавнит акторы Weapon System для каждого стрелявшего оружия, настраивает их, добавляет в Sequencer и расставляет ключи выстрелов.
+                  </li>
+                  <li>
+                    <strong>Weapon System Particles Style</strong>: выбор системы партиклов для эффектов оружия (<code>Niagara</code> или
+                    <code>Cascade</code>). Доступно при включённом <em>Use Weapon System</em>.
+                  </li>
+                  <li>
+                    <strong>Import Particles For Grenades</strong>: включает спавн эффектов для гранат (взрывы, дым, огонь) и позволяет выбрать стиль
+                    партиклов (<code>Niagara</code> или <code>Cascade</code>).
+                  </li>
+                </ul>
+                <h6>Настройки Custom POV</h6>
+                <p>
+                  Здесь настраивается <strong>Animation Style</strong> (<code>Classic</code> или <code>AnimGraph2</code>), спавн камеры и
+                  viewmodel-моделей, а также поведение отдачи (recoil) и анимаций стрельбы.
+                </p>
+              </div>
+              <div class="lang-en">
+                <h6>General settings</h6>
+                <ul>
+                  <li>
+                    <strong>Working Directory</strong>: Content Browser folder where imported files are saved (a separate subfolder is created inside
+                    for each recording).
+                  </li>
+                  <li><strong>CS2 Parser Path</strong>: path to <code>cs2parser.exe</code>, used for DMX and AutoPOV.</li>
+                  <li><strong>Extended Logs</strong>: adds more detail to Output Log.</li>
+                  <li><strong>Use Camera V4</strong>: uses Camera V4 instead of CineCamera for the imported camera.</li>
+                </ul>
+                <h6>Models and effects</h6>
+                <ul>
+                  <li><strong>Import Attachments</strong>: adds nametags, StatTrak attachments, and keychains for weapons (AGR2 only).</li>
+                  <li><strong>Receives Decals</strong>: allows decals to appear on imported models.</li>
+                  <li>
+                    <strong>Bounds Scale</strong>: increase it if a model disappears as the camera moves. Very large bounds can reduce performance.
+                  </li>
+                  <li><strong>Models Scale</strong>: adjusts model scale to fit your scene.</li>
+                  <li>
+                    <strong>Use Weapon System</strong>: automatic integration with the
+                    <a href="../weaponsystem/" target="_blank">Weapon System</a> asset (if installed in your
+                    project): spawns Weapon System actors for every weapon that fired, configures them, adds them to Sequencer, and keys the shots.
+                  </li>
+                  <li>
+                    <strong>Weapon System Particles Style</strong>: selects the particle system for weapon effects (<code>Niagara</code> or
+                    <code>Cascade</code>). Available when <em>Use Weapon System</em> is enabled.
+                  </li>
+                  <li>
+                    <strong>Import Particles For Grenades</strong>: enables grenade FX spawning (explosions, smoke, fire) and lets you choose the
+                    particle style (<code>Niagara</code> or <code>Cascade</code>).
+                  </li>
+                </ul>
+                <h6>Custom POV settings</h6>
+                <p>
+                  Configure the <strong>Animation Style</strong> (<code>Classic</code> or <code>AnimGraph2</code>), camera and viewmodel spawning, as
+                  well as recoil and firing animation behavior.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              <span class="lang-en">AutoPOV</span><span class="lang-ru">AutoPOV</span>
+              <span class="chevron">&#9654;</span>
+            </button>
+            <div class="accordion-body">
+              <div class="pov-image-row">
+                <div class="section-img"><img src="img/tab-autopov-mode-select.png" alt="AutoPOV mode selection" /></div>
+                <div class="section-img"><img src="img/tab-autopov-player-setup.png" alt="AutoPOV player and equipment settings" /></div>
+              </div>
+              <div class="lang-ru">
+                <p>AutoPOV собирает сцену от первого лица для выбранного игрока по данным демо CS2.</p>
+                <ol>
+                  <li>В <strong>CustomPOV</strong> выберите <strong>Auto (from parsed demo)</strong>.</li>
+                  <li>
+                    Укажите <strong>Demo File</strong> и диапазон <strong>Start Tick / End Tick</strong>, затем нажмите <strong>Parse Demo</strong>.
+                  </li>
+                  <li>Выберите игрока и проверьте найденное оружие и экипировку. При необходимости замените варианты в таблице Equipment.</li>
+                  <li>
+                    Откройте нужный Level Sequence. Включите <strong>Create Camera</strong> и/или <strong>Create Viewmodels</strong>, затем нажмите
+                    <strong>Import Camera and create POV</strong>.
+                  </li>
+                </ol>
+                <p>Если у вас уже загружена запись AGR2, Start Tick и End Tick могут заполниться автоматически. Диапазон можно изменить вручную.</p>
+              </div>
+              <div class="lang-en">
+                <p>AutoPOV builds a first-person scene for a selected player using CS2 demo data.</p>
+                <ol>
+                  <li>In <strong>CustomPOV</strong>, choose <strong>Auto (from parsed demo)</strong>.</li>
+                  <li>
+                    Select a <strong>Demo File</strong> and set the <strong>Start Tick / End Tick</strong> range, then click
+                    <strong>Parse Demo</strong>.
+                  </li>
+                  <li>Choose a player and review the detected weapons and equipment. Replace any choices in the Equipment table if needed.</li>
+                  <li>
+                    Open the target Level Sequence. Enable <strong>Create Camera</strong> and/or <strong>Create Viewmodels</strong>, then click
+                    <strong>Import Camera and create POV</strong>.
+                  </li>
+                </ol>
+                <p>If you have already loaded an AGR2 recording, Start Tick and End Tick may fill in automatically. You can edit the range.</p>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              <span class="lang-en">Manual POV</span><span class="lang-ru">Manual POV</span>
+              <span class="chevron">&#9654;</span>
+            </button>
+            <div class="accordion-body">
+              <div class="pov-image-row">
+                <div class="section-img"><img src="img/tab-custompov-mode-select.png" alt="ManualPOV mode selection" /></div>
+                <div class="section-img"><img src="img/tab-custompov-weapons-setup.png" alt="ManualPOV player and equipment settings" /></div>
+              </div>
+              <div class="lang-ru">
+                <p>
+                  Manual POV позволяет вручную собрать сцену от первого лица с нужными анимациями: 
+                  плагин сам создаст выбранные перчатки, рукава и оружие, а вы настраиваете их поведение.
+                </p>
+                <h6>Spawn viewmodel</h6>
+                <ol>
+                  <li>Откройте Level Sequence в Sequencer и выберите камеру из текущего уровня.</li>
+                  <li>Выберите оружие, перчатки и скин агента (от него зависит модель рукавов) и нажмите <strong>Spawn</strong>.</li>
+                </ol>
+                <h6>Animations</h6>
+                <p>
+                  Выберите созданные объекты (рукава, перчатки и оружие) и добавьте нужные анимации кнопками внизу окна: <strong>Idle</strong>,
+                  <strong>Draw</strong>, <strong>Fire</strong> (с указанием количества выстрелов), <strong>Reload</strong> или
+                  <strong>Look at</strong>. Переключать текущий кадр и время в Sequencer можно прямо из этой панели.
+                </p>
+              </div>
+              <div class="lang-en">
+                <p>
+                  Manual POV lets you manually build a custom first-person animation sequence: the plugin spawns your selected gloves, sleeves, and
+                  weapon, and you configure their behavior.
+                </p>
+                <h6>Spawn viewmodel</h6>
+                <ol>
+                  <li>Open a Level Sequence in Sequencer and choose a camera from the current level.</li>
+                  <li>Select a weapon, gloves, and agent skin (sleeves are spawned based on the selected agent) and click <strong>Spawn</strong>.</li>
+                </ol>
+                <h6>Animations</h6>
+                <p>
+                  Select the spawned actors (sleeves, gloves, and weapon) and add animations using the buttons at the bottom: <strong>Idle</strong>,
+                  <strong>Draw</strong>, <strong>Fire</strong> (with a custom shot count), <strong>Reload</strong>, or <strong>Look at</strong>. You
+                  can also scrub the current Sequencer time and frame directly from the panel.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              <span class="lang-en">Camera Editing</span><span class="lang-ru">Редактирование камер</span>
+              <span class="chevron">&#9654;</span>
+            </button>
+            <div class="accordion-body">
+              <div class="section-img"><img src="img/tab-camera.png" alt="" /></div>
+              <div class="lang-ru">
+                <p>
+                  В разделе <strong>Camera</strong> выберите камеру из Level Sequence, задайте нужные смещения и нажмите <strong>Start</strong>, чтобы
+                  применить их к анимации камеры.
+                </p>
+                <ul>
+                  <li><strong>Roll, Pitch, Yaw</strong> поворачивают камеру.</li>
+                  <li><strong>X, Y, Z</strong> сдвигают её положение в сантиметрах.</li>
+                  <li>
+                    <strong>Normal FOV / Zoom FOV</strong> задают фокусное расстояние (focal length) в миллиметрах для обычного вида и прицеливания.
+                  </li>
+                  <li><strong>FOV Info</strong> показывает размер сенсора и примерное поле зрения камеры.</li>
+                </ul>
+                <p>
+                  Если результат не подходит, измените смещения и нажмите Start ещё раз. Значения фокусного расстояния можно настроить в параметрах плагина.
+                </p>
+              </div>
+              <div class="lang-en">
+                <p>
+                  In <strong>Camera</strong>, select a camera from your Level Sequence, set the desired offsets, and click <strong>Start</strong> to
+                  apply them to the camera track.
+                </p>
+                <ul>
+                  <li><strong>Roll, Pitch, Yaw</strong> rotate the camera.</li>
+                  <li><strong>X, Y, Z</strong> move it in centimeters.</li>
+                  <li><strong>Normal FOV / Zoom FOV</strong> set the focal length (in mm) for hip-fire and scoped/zoomed views.</li>
+                  <li><strong>FOV Info</strong> shows the sensor size and approximate camera field of view.</li>
+                </ul>
+                <p>
+                  If you want a different result, adjust the offsets and click Start again. You can change focal length values in the plugin settings.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              <span class="lang-en">Sequencer: Time Remap and BPM</span><span class="lang-ru">Sequencer: Time Remap и BPM</span>
+              <span class="chevron">&#9654;</span>
+            </button>
+            <div class="accordion-body">
+              <div class="pov-image-row">
+                <div class="section-img"><img src="img/tab-sequencer-timeremap.png" alt="ManualPOV mode selection" /></div>
+                <div class="section-img"><img src="img/tab-sequencer-bpm.png" alt="ManualPOV player and equipment settings" /></div>
+              </div>
+              <div class="lang-ru">
+                <h6>Time Remap</h6>
+                <p>
+                  Используйте Time Remap, чтобы замедлить или ускорить основную сцену. Инструмент создаст отдельный Level Sequence для управления скоростью. 
+                  Укажите <strong>TR Object</strong>, <strong>TR Time Controller</strong>, папку в <strong>TR Sequencer Path</strong> и префикс в
+                  <strong>TR Sequence Prefix</strong>, затем нажмите <strong>Create sequence</strong>.
+                </p>
+                <hr />
+                <h6>BPM Helper</h6>
+                <p>
+                  Укажите BPM и Time Signature, выберите цвета основных и дополнительных долей, затем нажмите <strong>Set marks</strong>. Чтобы
+                  поставить только основные доли, включите <strong>Mark Only Main Beats</strong>.
+                </p>
+              </div>
+              <div class="lang-en">
+                <h6>Time Remap</h6>
+                <p>
+                  Use Time Remap to slow down or speed up your main sequence. The tool creates a separate Level Sequence to control playback speed. 
+                  Set <strong>TR Object</strong>, <strong>TR Time Controller</strong>, the target folder in
+                  <strong>TR Sequencer Path</strong>, and the prefix in <strong>TR Sequence Prefix</strong>, then click
+                  <strong>Create sequence</strong>.
+                </p>
+                <hr />
+                <h6>BPM Helper</h6>
+                <p>
+                  Enter BPM and Time Signature, choose colors for main and secondary beats, then click <strong>Set marks</strong>. Enable
+                  <strong>Mark Only Main Beats</strong> to place only the main beats.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              <span class="lang-en">Output and behavior</span><span class="lang-ru">Результат и поведение</span>
+              <span class="chevron">&#9654;</span>
+            </button>
+            <div class="accordion-body">
+              <div class="lang-ru">
+                <h6>Что создаёт импорт</h6>
+                <p>Level Sequence и анимационные ассеты. В Sequencer вы увидите выбранные модели с их анимациями, камеру и игровые события из записи.</p>
+                <h6>Эффекты оружия и гранат: DMX и AGR2</h6>
+                <p>Включите <strong>Use Weapon System</strong>, чтобы добавить эффекты выстрелов при импорте DMX и AGR2. Плагин создаст акторы <strong>WeaponSystem</strong> в Sequencer и привяжет эффекты к моментам выстрелов.</p>
+                <p><strong>Import Particles For Grenades</strong> добавляет взрывы, дым и огонь гранат при импорте DMX и AGR2.</p>
+                <h6>Переключение вида в AGR2</h6>
+                <p><strong>BP_Viewmode_GlobalSwitcher</strong> управляет контроллерами <strong>BP_ViewModeController</strong> всех игроков. Изначально общий переключатель выключен. Каждый контроллер игрока начинает с видом от третьего лица: параметр <strong>First Person Mode</strong> выключен.</p>
+                <p>Включите <strong>BP_Viewmode_GlobalSwitcher</strong>, чтобы применить выбранный вид. В режиме от третьего лица viewmodel скрыта. Чтобы переключить конкретного игрока на вид от первого лица, выберите его <strong>BP_ViewModeController</strong> и включите <strong>First Person Mode</strong>. Модель игрока от третьего лица скроется, а viewmodel оружия и рук останется видимой.</p>
+                <h6>Настройка BP_ViewModeController</h6>
+                <ul>
+                  <li><strong>FP</strong> (FirstPerson): массив акторов, отображаемых от первого лица: оружие, перчатки, рукава и связанные с ними аксессуары.</li>
+                  <li><strong>TP</strong> (ThirdPerson): массив акторов, отображаемых от третьего лица: модель игрока, оружие, перчатки и связанные с ними аксессуары.</li>
+                  <li><strong>AV</strong> (AdditionalVisible):  массив акторов, которые остаются видимыми от первого лица, например брошенные игроками гранаты.</li>
+                  <li>Гранаты в руках относятся к <strong>TP</strong> и скрываются, когда игрок выпускает их из рук.</li>
+                  <li><strong>First Person Mode</strong>: переключатель между режимами от первого и третьего лица.</li>
+                  <p>Если плагин не может определить владельца актора, он помещает актор в общую группу.</p>
+                </ul>
+                <h6>POV</h6>
+                <p>AutoPOV автоматически собирает сцену от первого лица. В Manual POV можно вручную настроить камеру и viewmodel-модели.</p>
+                <h6>Пример иерархии сцены AGR2</h6>
+              </div>
+              <div class="lang-en">
+                <h6>What the import creates</h6>
+                <p>A Level Sequence and animation assets. In Sequencer, you will see the selected models and their animations, along with the camera and game events from the recording.</p>
+                <h6>Weapon and grenade effects: DMX and AGR2</h6>
+                <p>With <strong>Use Weapon System</strong> enabled, both DMX and AGR2 imports add <strong>WeaponSystem</strong> actors to Sequencer and place shot effects at the right moments.</p>
+                <p><strong>Import Particles For Grenades</strong> adds grenade explosions, smoke, and fire to both DMX and AGR2 imports.</p>
+                <h6>View switching in AGR2</h6>
+                <p><strong>BP_Viewmode_GlobalSwitcher</strong> controls every player’s <strong>BP_ViewModeController</strong>. The global switcher is off by default. Each player controller starts in third-person mode, with <strong>First Person Mode</strong> unchecked.</p>
+                <p>Turn on <strong>BP_Viewmode_GlobalSwitcher</strong> to apply the view modes. In third-person mode, the viewmodel is hidden. To switch one player to first person, select that player’s <strong>BP_ViewModeController</strong> and enable <strong>First Person Mode</strong>. The third-person player mesh disappears, leaving the weapon and hands viewmodel visible.</p>
+                <h6>BP_ViewModeController Setup</h6>
+                <ul>
+                  <li><strong>FP</strong> (FirstPerson): an array of actors displayed in first-person view, including weapons, gloves, sleeves, and their associated accessories.</li>
+                  <li><strong>TP</strong> (ThirdPerson): an array of actors displayed in third-person view, including player models, weapons, gloves, and their associated accessories.</li>
+                  <li><strong>AV</strong> (AdditionalVisible): an array of actors that remain visible in first-person view, such as grenades thrown by players.</li>
+                  <li>Grenades held in players' hands belong to <strong>TP</strong> and are hidden when released.</li>
+                  <li><strong>First Person Mode</strong>: toggles between first-person and third-person views.</li>
+                  <p>If the plugin cannot determine an actor's owner, it places the actor in a shared group.</p>
+                </ul>
+                <h6>POV</h6>
+                <p>AutoPOV builds the first-person scene automatically. Manual POV lets you set up the camera and viewmodels yourself.</p>
+                <h6>Example AGR2 scene hierarchy</h6>
+              </div>
+              <figure class="actor-tree">
+                <pre><code>📁 AGR2_take0002
+├── 📁 FX/  (particle actors)
+│   ├── FX_flashbang_19.25
+│   ├── FX_hegrenade_10.68
+│   ├── FX_inferno_14.03
+│   └── FX_smokegrenade_20.51
+├── 📁 Scene/
+│   ├── BP_ViewModeController_PlayerName
+│   ├── BP_ViewModeController_PlayerName2
+│   └── BP_Viewmode_GlobalSwitcher
+├── 📁 WeaponSystem/
+│   ├── WeaponSystem_vm_weapon_rif_ak47_vm
+│   ├── WeaponSystem_weapon_weapon_pist_usp_silencer
+│   └── … (other weapon actors)
+├── ⚪ Attachment  (Empty Actor)
+│   ├── kc_missinglink_sas_278
+│   ├── kc_wpn_usp_jewel_354
+│   └── … (other attachments)
+├── ⚪ Cameras  (Empty Actor)
+│   └── 🎥AfxCamera  (Cine Camera Actor)
+│       └── ⚪ Viewmodel Anchor  (Empty Actor)
+│           ├── vm_glove_specialist_###
+│           ├── vm_weapon_knife_butterfly_###
+│           └── vm_weapon_rif_ak47_###
+├── ⚪ Grenade  (Empty Actor)
+│   ├── weapon_flashbang_###
+│   ├── weapon_incendiarygrenade_###
+│   └── weapon_smokegrenade_###
+├── ⚪ Player  (Empty Actor)
+│   ├── glove_sporty_###
+│   ├── glove_specialist_###
+│   ├── player7_&lt;player7_name&gt;
+│   ├── player7_&lt;player7_name&gt;_defusekit
+│   └── player9_&lt;player9_name&gt;
+├── ⚪ Weapon  (Empty Actor)
+│   ├── weapon_flashbang_234
+│   ├── weapon_knife_butterfly_###
+│   │   └── weapon_knife_butterfly_nametag_###
+│   ├── weapon_pist_usp_silencer_###
+│   │   ├── weapon_pist_usp_silencer_nametag_###
+│   │   └── weapon_pist_usp_silencer_stattrak_###
+│   └── weapon_rif_ak47_###
+└── 🎬 Recording  (Level Sequence Actor)</code></pre>
+              </figure>
+              <button class="tree-toggle" type="button" aria-expanded="false" onclick="toggleActorTree(this)"><span class="collapsed-label"><span class="lang-en">Expand tree</span><span class="lang-ru">Развернуть дерево</span></span><span class="expanded-label"><span class="lang-en">Collapse tree</span><span class="lang-ru">Свернуть дерево</span></span></button>
             </div>
           </div>
         </div>
       </div>
+    </main>
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+      <img id="lightbox-img" src="" alt="" />
     </div>
-  </main>
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img" src="" alt="">
-  </div>
-  <footer>adenexvfx &mdash; <a href="../">adenexvfx.github.io/adenex-tools</a></footer>
-  <script>
-    fetch('../updates/ueditingtools-source2.json')
-      .then(r => r.json())
-      .then(data => {
-        const btn = document.getElementById('download-btn');
-        if (data.download_url) btn.href = data.download_url;
-        if (data.download_source) {
-          document.getElementById('dl-label-ru').textContent = 'Скачать (' + data.download_source + ')';
-          document.getElementById('dl-label-en').textContent = 'Download (' + data.download_source + ')';
-        }
-        if (data.file_size) {
-          const badge = document.getElementById('file-size-badge');
-          badge.textContent = data.file_size;
-          badge.style.display = '';
-        }
-      })
-      .catch(() => {});
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    document.querySelectorAll('.hero-img img').forEach(img => {
-      const check = () => {
-        if (img.naturalHeight > img.naturalWidth) {
-          const container = img.closest('.hero-img');
-          container.classList.add('vertical');
-          if (img.naturalWidth < 600) container.style.maxWidth = img.naturalWidth + 'px';
-        }
-      };
-      if (img.complete) check();
-      else img.addEventListener('load', check);
-    });
-    document.querySelectorAll('.section-img img').forEach(img => {
-      const check = () => {
-        if (img.naturalHeight > img.naturalWidth) {
-          img.closest('.section-img').classList.add('vertical');
-        }
-      };
-      if (img.complete) check();
-      else img.addEventListener('load', check);
-      img.addEventListener('click', () => {
-        lightboxImg.src = img.src;
-        lightbox.classList.add('open');
+    <footer>adenexvfx &mdash; <a href="../">adenexvfx.github.io/adenex-tools</a></footer>
+    <script>
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      document.querySelectorAll(".hero-img img").forEach((img) => {
+        const check = () => {
+          if (img.naturalHeight > img.naturalWidth) {
+            const container = img.closest(".hero-img");
+            container.classList.add("vertical");
+            container.classList.add("intrinsic-size");
+          }
+        };
+        if (img.complete) check();
+        else img.addEventListener("load", check);
       });
-    });
-    function closeLightbox() { lightbox.classList.remove('open'); }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
-    function setLang(lang) {
-      document.body.className = 'lang-' + lang;
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.textContent === lang.toUpperCase());
+      document.querySelectorAll(".section-img img").forEach((img) => {
+        const check = () => {
+          if (img.naturalHeight > img.naturalWidth) {
+            img.closest(".section-img").classList.add("vertical");
+          }
+        };
+        if (img.complete) check();
+        else img.addEventListener("load", check);
+        img.addEventListener("click", () => {
+          lightboxImg.src = img.src;
+          lightbox.classList.add("open");
+        });
       });
-      try { localStorage.setItem('lang', lang); } catch(e) {}
-    }
-    (function() {
-      var lang = 'ru';
-      try { lang = localStorage.getItem('lang') || 'ru'; } catch(e) {}
-      setLang(lang);
-    })();
-    function toggleAccordion(btn) {
-      const body = btn.nextElementSibling;
-      const isOpen = body.classList.contains('open');
-      body.classList.toggle('open', !isOpen);
-      btn.classList.toggle('open', !isOpen);
-    }
-  </script>
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
+      });
+      function setLang(lang) {
+        document.body.className = "lang-" + lang;
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.textContent === lang.toUpperCase());
+        });
+        try {
+          localStorage.setItem("lang", lang);
+        } catch (e) {}
+      }
+      function toggleAccordion(btn) {
+        const body = btn.nextElementSibling;
+        const isOpen = body.classList.contains("open");
+        body.classList.toggle("open", !isOpen);
+        btn.classList.toggle("open", !isOpen);
+      }
+      function toggleActorTree(btn) {
+        const tree = btn.previousElementSibling;
+        const isExpanded = btn.getAttribute("aria-expanded") === "true";
+        tree.classList.toggle("is-expanded", !isExpanded);
+        btn.setAttribute("aria-expanded", String(!isExpanded));
+      }
+    </script>
+    <script src="../shared/docs.js"></script>
 </body>
 </html>

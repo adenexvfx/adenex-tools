@@ -4,91 +4,61 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hammuer Helper — Adenex</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    header { background: #161b22; border-bottom: 1px solid #30363d; padding: 16px 40px; display: flex; align-items: center; justify-content: space-between; }
-    .breadcrumb { display: flex; align-items: center; gap: 10px; font-size: 14px; }
-    .breadcrumb a { color: #58a6ff; text-decoration: none; }
-    .breadcrumb a:hover { text-decoration: underline; }
-    .breadcrumb span { color: #484f58; }
-    .lang-switcher { display: flex; gap: 4px; }
-    .lang-btn { background: none; border: 1px solid #30363d; color: #8b949e; padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; transition: all 0.15s; }
-    .lang-btn.active { background: #1f6feb; border-color: #1f6feb; color: #fff; }
-    .lang-btn:hover:not(.active) { border-color: #58a6ff; color: #58a6ff; }
-    main { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
-    .hero-name { font-size: 32px; font-weight: 700; color: #e6edf3; }
-    .hero-meta { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
-    .badge { font-size: 12px; padding: 2px 10px; border-radius: 12px; font-weight: 500; }
-    .badge-type { background: #1f2937; border: 1px solid #374151; color: #9ca3af; }
-    .badge-version { background: #0d2b12; border: 1px solid #238636; color: #3fb950; font-family: monospace; }
-    .hero-desc { margin-top: 20px; color: #8b949e; font-size: 15px; line-height: 1.75; max-width: 640px; }
-    .hero-desc a { color: #58a6ff; }
-    .actions { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
-    .btn { padding: 9px 20px; border-radius: 6px; font-size: 14px; font-weight: 500; text-decoration: none; display: inline-block; transition: all 0.15s; }
-    .btn-primary { background: #238636; color: #fff; border: 1px solid #2ea043; }
-    .btn-primary:hover { background: #2ea043; }
-    .btn-secondary { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; }
-    .btn-secondary:hover { border-color: #58a6ff; color: #58a6ff; }
-    .section { margin-top: 48px; }
-    .accordion { border: 1px solid #30363d; border-radius: 8px; overflow: hidden; }
-    .accordion-item { border-bottom: 1px solid #30363d; }
-    .accordion-item:last-child { border-bottom: none; }
-    .accordion-header { width: 100%; background: #161b22; border: none; color: #e6edf3; text-align: left; padding: 16px 20px; font-size: 15px; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background 0.15s; }
-    .accordion-header:hover { background: #1c2128; }
-    .accordion-header .chevron { color: #484f58; font-size: 12px; transition: transform 0.2s; }
-    .accordion-header.open .chevron { transform: rotate(90deg); }
-    .accordion-body { display: none; padding: 20px 24px; background: #0d1117; font-size: 14px; line-height: 1.8; color: #8b949e; }
-    .accordion-body.open { display: block; }
-    .accordion-body ol, .accordion-body ul { padding-left: 20px; }
-    .accordion-body li { margin-bottom: 6px; }
-    .accordion-body ul ul { margin-top: 4px; }
-    .accordion-body h6 { color: #e6edf3; font-size: 13px; margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.05em; }
-    .accordion-body h6:first-child { margin-top: 0; }
-    .accordion-body strong { color: #c9d1d9; }
-    .accordion-body code { background: #161b22; border: 1px solid #30363d; padding: 1px 6px; border-radius: 4px; font-size: 12px; color: #79c0ff; font-family: monospace; }
-    .accordion-body hr { border: none; border-top: 1px solid #30363d; margin: 16px 0; }
-    footer { text-align: center; color: #484f58; font-size: 13px; padding: 40px 20px; }
-    footer a { color: #484f58; }
-    body.lang-en [data-lang="ru"] { display: none; }
-    body.lang-ru [data-lang="en"] { display: none; }
-    body.lang-en .lang-ru { display: none; }
-    body.lang-ru .lang-en { display: none; }
-    .badge-size { background: #161b22; border: 1px solid #30363d; color: #6e7681; }
-  </style>
+    <link rel="stylesheet" href="../shared/docs.css" />
 </head>
-<body class="lang-en">
+<body class="lang-en" data-update-slug="hammuerhelper">
   <header>
     <div class="breadcrumb">
       <a href="../">Adenex</a>
       <span>/</span>
-      <span style="color:#e6edf3">Hammuer Helper</span>
+      <span>Hammuer Helper</span>
     </div>
     <div class="lang-switcher">
-      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      
+        <label class="theme-switch" for="docs-theme-toggle" title="Toggle color theme"><input id="docs-theme-toggle" data-doc-theme-toggle type="checkbox" role="switch" aria-label="Light theme / Светлая тема" /><span class="theme-switch-track" aria-hidden="true"></span><span class="lang-en" data-lang="en">Light</span><span class="lang-ru" data-lang="ru">Светлая</span></label>
+        <button class="lang-btn active" onclick="setLang('en')">EN</button>
       <button class="lang-btn" onclick="setLang('ru')">RU</button>
     </div>
   </header>
   <main>
     <div class="hero-name">Hammuer Helper</div>
     <div class="hero-meta">
-      <span class="badge badge-type" data-lang="en">Widget</span>
-      <span class="badge badge-type" data-lang="ru">Виджет</span>
-      <span class="badge badge-version">v1.1</span>
-      <span class="badge badge-size" id="file-size-badge" style="display:none"></span>
+      <span class="badge badge-type" data-lang="en">Editor Utility Widget</span>
+      <span class="badge badge-type" data-lang="ru">Editor Utility Widget</span>
+      <span class="badge badge-version" data-update-version>v1.1</span>
+      <span class="badge badge-size" id="file-size-badge" data-update-size>38 KB</span>
     </div>
     <div class="hero-desc" data-lang="en">
-      Widget for preparing Source 1 maps for import into Unreal Engine using the HammuEr plugin. Cleans up model files, optionally distributes them across folders, and reassigns materials.
+      Editor Utility Widget for preparing Source 1 maps before importing them into Unreal Engine via HammuEr. Removes unnecessary model files, splits assets into folders for cleaner organization, and batch-reassigns materials.
     </div>
     <div class="hero-desc" data-lang="ru">
-      Виджет для подготовки Source 1 карт к импорту в Unreal Engine с использованием плагина HammuEr. Очищает файлы моделей, опционально распределяет их по папкам и ретаргетит материалы.
+      Виджет для подготовки карт Source 1 к импорту в Unreal Engine через плагин HammuEr. Удаляет лишние файлы моделей, раскладывает ассеты по папкам и массово заменяет материалы.
     </div>
     <div class="actions">
-      <a class="btn btn-primary" id="download-btn" href=""><span class="lang-ru" id="dl-label-ru">Скачать</span><span class="lang-en" id="dl-label-en">Download</span></a>
+      <a class="btn btn-primary" id="download-btn" href="https://disk.yandex.ru/d/1-CYtTh3lpt2Vg" data-update-download><span class="lang-ru" id="dl-label-ru">Скачать<span data-update-source> (Yandex Disk)</span></span><span class="lang-en" id="dl-label-en">Download<span data-update-source> (Yandex Disk)</span></span></a>
       <a class="btn btn-secondary" href="changelog.html">Changelog</a>
     </div>
     <div class="section">
       <div class="accordion">
+        <div class="accordion-item">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span class="lang-en"> Requirements </span>
+            <span class="lang-ru"> Требования </span>
+            <span class="chevron"> ▶ </span>
+          </button>
+          <div class="accordion-body">
+            <ul>
+              <li>
+                <span class="lang-en"> Unreal Engine 5.0 or later. </span>
+                <span class="lang-ru"> Unreal Engine 5.0 или новее. </span>
+              </li>
+              <li>
+                <span class="lang-en"> PyToolkit plugin (required only for older widget versions 5.0–5.3). </span>
+                <span class="lang-ru"> Плагин PyToolkit (только для старой версии виджета 5.0–5.3). </span>
+              </li>
+            </ul>
+          </div>
+        </div>
         <div class="accordion-item">
           <button class="accordion-header" onclick="toggleAccordion(this)">
             <span data-lang="en">Installation</span>
@@ -98,31 +68,21 @@
           <div class="accordion-body">
             <div data-lang="en">
               <ol>
-                <li>Download the widget archive.</li>
-                <li>Open your Unreal Engine 5 project folder and navigate to the <code>Content</code> subdirectory.</li>
-                <li>Place the widget files in any folder inside <code>Content</code>.</li>
-                <li>Launch Unreal Engine. In the Content Browser, find the widget, right-click it, and select <strong>Run Editor Utility Widget</strong>.</li>
+                <li>Download and extract the widget archive.</li>
+                <li>Close Unreal Engine.</li>
+                <li>Open your Unreal Engine project directory and go to the <code>Content</code> folder.</li>
+                <li>Copy the widget files into any folder inside <code>Content</code>.</li>
+                <li>Launch Unreal Engine, find the widget in the <strong>Content Browser</strong>, right-click it, and select <strong>Run Editor Utility Widget</strong>.</li>
               </ol>
-              <hr>
-              <strong>Requirements:</strong>
-              <ul>
-                <li>Unreal Engine 5</li>
-                <li>PyToolkit plugin (required only for older widget versions 5.0–5.3)</li>
-              </ul>
             </div>
             <div data-lang="ru">
               <ol>
-                <li>Скачайте архив с виджетом.</li>
-                <li>Откройте папку с вашим Unreal Engine 5 проектом и перейдите в подпапку <code>Content</code>.</li>
-                <li>Поместите файлы виджета в любую папку внутри <code>Content</code>.</li>
-                <li>Запустите Unreal Engine. В Content Browser найдите виджет, кликните правой кнопкой мыши и выберите <strong>Run Editor Utility Widget</strong>.</li>
+                <li>Скачайте и распакуйте архив с виджетом.</li>
+                <li>Закройте Unreal Engine.</li>
+                <li>Откройте папку вашего проекта Unreal Engine и перейдите в директорию <code>Content</code>.</li>
+                <li>Скопируйте файлы виджета в любую папку внутри <code>Content</code>.</li>
+                <li>Запустите Unreal Engine, найдите виджет в <strong>Content Browser</strong>, нажмите по нему правой кнопкой мыши и выберите <strong>Run Editor Utility Widget</strong>.</li>
               </ol>
-              <hr>
-              <strong>Требования:</strong>
-              <ul>
-                <li>Unreal Engine 5</li>
-                <li>Плагин PyToolkit (только для старой версии виджета 5.0–5.3)</li>
-              </ul>
             </div>
           </div>
         </div>
@@ -136,38 +96,38 @@
             <div data-lang="en">
               <h6>Clean Tab — File Cleanup</h6>
               <ol>
-                <li>In the <strong>Models Folder</strong> field, specify the folder with map models (use the <code>...</code> button).</li>
-                <li>Enable <strong>Split Models</strong> if you want to distribute models across multiple folders for organized import.</li>
-                <li>If Split Models is enabled, set <strong>Folders Count</strong> — the number of folders to split into.</li>
+                <li>In <strong>Models Folder</strong> select the folder containing your map models (using the <code>...</code> button).</li>
+                <li>Enable <strong>Split Models</strong> if you want to distribute the models across several folders for a cleaner import.</li>
+                <li>Set <strong>Folders Count</strong> to choose how many folders to split them into.</li>
                 <li>Click <strong>Run</strong>.</li>
               </ol>
-              After this, all unnecessary files will be removed, leaving only what is needed for import: <code>.mdl</code>, <code>.dx90.vtx</code>, <code>.phy</code>, <code>.vvd</code>.
+              This deletes all unused files and keeps only what HammuEr needs for import: <code>.mdl</code>, <code>.dx90.vtx</code>, <code>.phy</code>, <code>.vvd</code>.
               <hr>
               <h6>Retarget Tab — Material Replacement</h6>
               <ol>
-                <li>In the <strong>Old Material</strong> field, select the standard HammuEr material.</li>
-                <li>In the <strong>New Material</strong> field, select the material to switch all material instances to.</li>
+                <li>In <strong>Old Material</strong>, pick the default HammuEr material.</li>
+                <li>In <strong>New Material</strong> pick the material you want to assign to all material instances.</li>
                 <li>Click <strong>Retarget</strong>.</li>
               </ol>
-              The original HammuEr material is preserved — only the assignment is changed.
+              Your original HammuEr material stays untouched: the widget only updates the parent assignment on the instances.
             </div>
             <div data-lang="ru">
               <h6>Вкладка Clean — очистка моделей</h6>
               <ol>
-                <li>В поле <strong>Models Folder</strong> укажите папку с моделями карты (кнопка <code>...</code>).</li>
-                <li>Если хотите разложить модели по папкам — включите <strong>Split Models</strong>.</li>
-                <li>При включённом Split Models укажите <strong>Folders Count</strong> — на сколько папок разбить.</li>
+                <li>В поле <strong>Models Folder</strong> выберите папку с моделями карты (кнопка <code>...</code>).</li>
+                <li>Включите <strong>Split Models</strong>, если хотите раскидать модели по нескольким папкам для более удобного импорта.</li>
+                <li>В поле <strong>Folders Count</strong> укажите, на сколько папок их разделить.</li>
                 <li>Нажмите <strong>Run</strong>.</li>
               </ol>
-              После этого из папки удалятся все лишние файлы, останется только нужное для импорта: <code>.mdl</code>, <code>.dx90.vtx</code>, <code>.phy</code>, <code>.vvd</code>.
+              Виджет удалит всё лишнее и оставит только те файлы, которые нужны плагину HammuEr для импорта: <code>.mdl</code>, <code>.dx90.vtx</code>, <code>.phy</code>, <code>.vvd</code>.
               <hr>
-              <h6>Вкладка Retarget — замена материала</h6>
+              <h6>Вкладка Retarget — замена материалов</h6>
               <ol>
                 <li>В поле <strong>Old Material</strong> выберите стандартный материал HammuEr.</li>
-                <li>В поле <strong>New Material</strong> выберите новый материал, на который нужно переключить все материал инстансы.</li>
+                <li>В поле <strong>New Material</strong> выберите материал, на который нужно переключить все инстансы.</li>
                 <li>Нажмите <strong>Retarget</strong>.</li>
               </ol>
-              Оригинальный материал HammuEr сохраняется — меняется только назначение.
+              Исходный материал HammuEr при этом не удаляется и не перезаписывается: меняется только привязка в инстансах.
             </div>
           </div>
         </div>
@@ -176,22 +136,6 @@
   </main>
   <footer>adenexvfx &mdash; <a href="../">adenexvfx.github.io/adenex-tools</a></footer>
   <script>
-    fetch('../updates/hammuerhelper.json')
-      .then(r => r.json())
-      .then(data => {
-        const btn = document.getElementById('download-btn');
-        if (data.download_url) btn.href = data.download_url;
-        if (data.download_source) {
-          document.getElementById('dl-label-ru').textContent = 'Скачать (' + data.download_source + ')';
-          document.getElementById('dl-label-en').textContent = 'Download (' + data.download_source + ')';
-        }
-        if (data.file_size) {
-          const badge = document.getElementById('file-size-badge');
-          badge.textContent = data.file_size;
-          badge.style.display = '';
-        }
-      })
-      .catch(() => {});
 
     function setLang(lang) {
       document.body.className = 'lang-' + lang;
@@ -200,11 +144,7 @@
       });
       try { localStorage.setItem('lang', lang); } catch(e) {}
     }
-    (function() {
-      var lang = 'ru';
-      try { lang = localStorage.getItem('lang') || 'ru'; } catch(e) {}
-      setLang(lang);
-    })();
+    (function () { setLang("en"); })();
     function toggleAccordion(btn) {
       const body = btn.nextElementSibling;
       const isOpen = body.classList.contains('open');
@@ -212,5 +152,6 @@
       btn.classList.toggle('open', !isOpen);
     }
   </script>
+  <script src="../shared/docs.js"></script>
 </body>
 </html>

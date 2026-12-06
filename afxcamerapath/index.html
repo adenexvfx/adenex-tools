@@ -4,72 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AFXCameraPath — Adenex</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    header { background: #161b22; border-bottom: 1px solid #30363d; padding: 16px 40px; display: flex; align-items: center; justify-content: space-between; }
-    .breadcrumb { display: flex; align-items: center; gap: 10px; font-size: 14px; }
-    .breadcrumb a { color: #58a6ff; text-decoration: none; }
-    .breadcrumb a:hover { text-decoration: underline; }
-    .breadcrumb span { color: #484f58; }
-    .lang-switcher { display: flex; gap: 4px; }
-    .lang-btn { background: none; border: 1px solid #30363d; color: #8b949e; padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; transition: all 0.15s; }
-    .lang-btn.active { background: #1f6feb; border-color: #1f6feb; color: #fff; }
-    .lang-btn:hover:not(.active) { border-color: #58a6ff; color: #58a6ff; }
-    main { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
-    .hero-name { font-size: 32px; font-weight: 700; color: #e6edf3; }
-    .hero-meta { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
-    .badge { font-size: 12px; padding: 2px 10px; border-radius: 12px; font-weight: 500; }
-    .badge-type { background: #1f2937; border: 1px solid #374151; color: #9ca3af; }
-    .badge-version { background: #0d2b12; border: 1px solid #238636; color: #3fb950; font-family: monospace; }
-    .hero-desc { margin-top: 20px; color: #8b949e; font-size: 15px; line-height: 1.75; max-width: 640px; }
-    .actions { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
-    .btn { padding: 9px 20px; border-radius: 6px; font-size: 14px; font-weight: 500; text-decoration: none; display: inline-block; transition: all 0.15s; }
-    .btn-primary { background: #238636; color: #fff; border: 1px solid #2ea043; }
-    .btn-primary:hover { background: #2ea043; }
-    .btn-secondary { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; }
-    .btn-secondary:hover { border-color: #58a6ff; color: #58a6ff; }
-    .section { margin-top: 48px; }
-    .accordion { border: 1px solid #30363d; border-radius: 8px; overflow: hidden; }
-    .accordion-item { border-bottom: 1px solid #30363d; }
-    .accordion-item:last-child { border-bottom: none; }
-    .accordion-header { width: 100%; background: #161b22; border: none; color: #e6edf3; text-align: left; padding: 16px 20px; font-size: 15px; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background 0.15s; }
-    .accordion-header:hover { background: #1c2128; }
-    .accordion-header .chevron { color: #484f58; font-size: 12px; transition: transform 0.2s; }
-    .accordion-header.open .chevron { transform: rotate(90deg); }
-    .accordion-body { display: none; padding: 20px 24px; background: #0d1117; font-size: 14px; line-height: 1.8; color: #8b949e; }
-    .accordion-body.open { display: block; }
-    .accordion-body ol, .accordion-body ul { padding-left: 20px; }
-    .accordion-body li { margin-bottom: 6px; }
-    .accordion-body ul ul { margin-top: 4px; }
-    .accordion-body h6 { color: #e6edf3; font-size: 13px; margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.05em; }
-    .accordion-body h6:first-child { margin-top: 0; }
-    .accordion-body strong { color: #c9d1d9; }
-    .accordion-body code { background: #161b22; border: 1px solid #30363d; padding: 1px 6px; border-radius: 4px; font-size: 12px; color: #79c0ff; font-family: monospace; }
-    .accordion-body hr { border: none; border-top: 1px solid #30363d; margin: 16px 0; }
-    .accordion-body p { margin-bottom: 12px; }
-    .accordion-body p:last-child { margin-bottom: 0; }
-    footer { text-align: center; color: #484f58; font-size: 13px; padding: 40px 20px; }
-    footer a { color: #484f58; }
-    body.lang-en [data-lang="ru"] { display: none; }
-    body.lang-ru [data-lang="en"] { display: none; }
-    body.lang-en .lang-ru { display: none; }
-    body.lang-ru .lang-en { display: none; }
-    .badge-size { background: #161b22; border: 1px solid #30363d; color: #6e7681; }
-    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-    .tag { background: #161b22; border: 1px solid #30363d; color: #8b949e; font-size: 12px; padding: 2px 8px; border-radius: 4px; font-family: monospace; }
-    .footnote { font-size: 12px; color: #484f58; margin-top: 12px; }
-  </style>
+    <link rel="stylesheet" href="../shared/docs.css" />
 </head>
-<body class="lang-en">
+<body class="lang-en" data-update-slug="afxcamerapath">
   <header>
     <div class="breadcrumb">
       <a href="../">Adenex</a>
       <span>/</span>
-      <span style="color:#e6edf3">AFXCameraPath</span>
+      <span>AFXCameraPath</span>
     </div>
     <div class="lang-switcher">
-      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      
+        <label class="theme-switch" for="docs-theme-toggle" title="Toggle color theme"><input id="docs-theme-toggle" data-doc-theme-toggle type="checkbox" role="switch" aria-label="Light theme / Светлая тема" /><span class="theme-switch-track" aria-hidden="true"></span><span class="lang-en" data-lang="en">Light</span><span class="lang-ru" data-lang="ru">Светлая</span></label>
+        <button class="lang-btn active" onclick="setLang('en')">EN</button>
       <button class="lang-btn" onclick="setLang('ru')">RU</button>
     </div>
   </header>
@@ -77,17 +24,17 @@
     <div class="hero-name">AFXCameraPath</div>
     <div class="hero-meta">
       <span class="badge badge-type">Unreal Engine Plugin</span>
-      <span class="badge badge-version">v1.4</span>
-      <span class="badge badge-size" id="file-size-badge" style="display:none"></span>
+      <span class="badge badge-version" data-update-version>v1.4</span>
+      <span class="badge badge-size" id="file-size-badge" data-update-size>44 MB</span>
     </div>
     <div class="hero-desc" data-lang="en">
-      A free community plugin for Unreal Engine 5 that adds an HLAE-style camera path workflow inside the editor. Create camera paths from keyframes, preview them live with a Cine Camera, import/export HLAE <code>.bvh</code> / <code>.cam</code> files, and bake the result to Sequencer.
+      An Unreal Editor plugin for creating and editing HLAE-style camera paths. Supports keyframe path building, real-time preview via Cine Camera, importing and exporting HLAE <code>.bvh</code> and <code>.cam</code> files, as well as baking animations into Sequencer.
     </div>
     <div class="hero-desc" data-lang="ru">
-      Бесплатный плагин для Unreal Engine 5 с HLAE-style рабочим процессом путей камеры прямо в редакторе. Создавайте пути из кейфреймов, просматривайте их в реальном времени через Cine Camera, импортируйте и экспортируйте файлы HLAE <code>.bvh</code> / <code>.cam</code>, а также запекайте результат в Sequencer.
+      Плагин Unreal Editor для создания и редактирования траекторий камеры по принципу HLAE. Поддерживает построение путей по кейфреймам, предпросмотр в реальном времени через Cine Camera, импорт и экспорт файлов HLAE <code>.bvh</code> и <code>.cam</code>, а также запекание анимации в Sequencer.
     </div>
     <div class="actions">
-      <a class="btn btn-primary" id="download-btn" href=""><span class="lang-ru" id="dl-label-ru">Скачать</span><span class="lang-en" id="dl-label-en">Download</span></a>
+      <a class="btn btn-primary" id="download-btn" href="https://disk.yandex.ru/d/_4XI1PMs4HBvzg" data-update-download><span class="lang-ru" id="dl-label-ru">Скачать<span data-update-source> (Yandex Disk)</span></span><span class="lang-en" id="dl-label-en">Download<span data-update-source> (Yandex Disk)</span></span></a>
       <a class="btn btn-secondary" href="changelog.html">Changelog</a>
     </div>
     <div class="section">
@@ -103,27 +50,124 @@
           <div class="accordion-body">
             <div data-lang="en">
               <ul>
-                <li><strong>AFX Camera Path Actor</strong> for path authoring in the level</li>
-                <li>Per-key control for <strong>Position, Rotation, Focal Length, Focus Distance, and Aperture</strong></li>
+                <li><strong>AFX Camera Path Actor</strong> to build camera paths right in your level</li>
+                <li>Per-keyframe control over <strong>Position, Rotation, Focal Length, Focus Distance, and Aperture</strong></li>
                 <li>Built-in <strong>timeline and keyframe editor</strong></li>
-                <li><strong>Live viewport preview</strong> via a Cine Camera Actor</li>
-                <li><strong>Bake to Sequencer</strong></li>
-                <li><strong>HLAE <code>.bvh</code> / <code>.cam</code> import and export</strong></li>
-                <li>Adjust keyframes directly in the viewport with the <strong>transform gizmo</strong></li>
-                <li>Dockable editor panel (Slate UI)</li>
+                <li><strong>Real-time viewport preview</strong> through a Cine Camera Actor</li>
+                <li>One-click <strong>bake to Sequencer</strong></li>
+                <li><strong>HLAE <code>.bvh</code> and <code>.cam</code> import/export</strong></li>
+                <li>Direct keyframe editing in the viewport using the <strong>transform gizmo</strong></li>
               </ul>
             </div>
             <div data-lang="ru">
               <ul>
-                <li><strong>AFX Camera Path Actor</strong> для создания путей прямо в уровне</li>
-                <li>Управление на уровне кейфрейма: <strong>Position, Rotation, Focal Length, Focus Distance и Aperture</strong></li>
+                <li><strong>AFX Camera Path Actor</strong> для построения траекторий прямо на уровне</li>
+                <li>Гибкая настройка каждого кейфрейма: <strong>Position, Rotation, Focal Length, Focus Distance и Aperture</strong></li>
                 <li>Встроенный <strong>таймлайн и редактор кейфреймов</strong></li>
-                <li><strong>Live-предпросмотр</strong> во вьюпорте через Cine Camera Actor</li>
-                <li><strong>Запекание в Sequencer</strong></li>
-                <li><strong>Импорт и экспорт HLAE <code>.bvh</code> / <code>.cam</code></strong></li>
-                <li>Редактирование кейфреймов во вьюпорте через <strong>transform gizmo</strong></li>
-                <li>Пристыковываемая панель редактора (Slate UI)</li>
+                <li><strong>Предпросмотр в реальном времени</strong> во вьюпорте через Cine Camera Actor</li>
+                <li><strong>Запекание анимации в Sequencer</strong></li>
+                <li><strong>Импорт и экспорт HLAE <code>.bvh</code> и <code>.cam</code></strong></li>
+                <li>Редактирование кейфреймов прямо во вьюпорте с помощью <strong>гизмо трансформации</strong></li>
               </ul>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span class="lang-en"> Requirements </span>
+            <span class="lang-ru"> Требования </span>
+            <span class="chevron"> ▶ </span>
+          </button>
+          <div class="accordion-body">
+            <ul>
+              <li>
+                <span class="lang-en"> Unreal Engine 5.8 or later. </span>
+                <span class="lang-ru"> Unreal Engine 5.8 или новее. </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Installation -->
+        <div class="accordion-item">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span data-lang="en">Installation and Launch</span>
+            <span data-lang="ru">Установка и запуск</span>
+            <span class="chevron">▶</span>
+          </button>
+          <div class="accordion-body">
+            <div data-lang="en">
+              <ol>
+                <li>Close Unreal Engine.</li>
+                <li>Download the plugin. Make sure the plugin version matches your Unreal Engine version (a plugin built for UE 5.8 will not work with UE 5.7).</li>
+                <li>Extract the plugin into the <code>Plugins</code> folder of the engine or your project:
+                    <ul>
+                      <li>into your project folder (e.g., <code>D:\YourProject\Plugins\</code>): the plugin will only work in this specific project;</li>
+                      <li>into the engine folder (e.g., <code>C:\Program Files\Epic Games\UE_5.8\Engine\Plugins\</code>): the plugin will immediately become available across all your projects on this version of Unreal Engine.</li>
+                    </ul>
+                  </li>
+                <li>Launch Unreal Engine and open your target project.</li>
+                <li>Enable the <strong>AFXCameraPath</strong> plugin in <code>Edit → Plugins</code>.
+                <li>Restart Unreal Engine when prompted to apply the changes.</li>
+                <li>
+                    After the editor restarts, open the <strong>Tools</strong> menu and select <strong>AFXCameraPath</strong>, or click the <strong>camera</strong> button on the top toolbar. The plugin panel will open.
+                </li>
+              </ol>
+            </div>
+            <div data-lang="ru">
+              <ol>
+                <li>Закройте Unreal Engine.</li>
+                <li>Скачайте плагин. Версия плагина должна соответствовать версии Unreal Engine (например, для UE 5.8 не подходит плагин, собранный под 5.7).</li>
+                <li>Распакуйте плагин в папку <code>Plugins</code> движка или вашего проекта:
+                    <ul>
+                      <li>в папку проекта (например, <code>D:\YourProject\Plugins\</code>): плагин будет работать только в этом конкретном проекте;</li>
+                      <li>в папку движка (например, <code>C:\Program Files\Epic Games\UE_5.8\Engine\Plugins\</code>): плагин станет доступен сразу во всех ваших проектах на этой версии Unreal Engine.</li>
+                    </ul>
+                  </li>
+                <li>Запустите Unreal Engine и откройте нужный проект.</li>
+                <li>Включите плагин <strong>AFXCameraPath</strong> в меню <code>Edit → Plugins</code>.</li>
+                <li>Перезапустите Unreal Engine, когда движок попросит это сделать, чтобы изменения вступили в силу.</li>
+                <li>
+                    После перезапуска редактора откройте меню <strong>Tools</strong> и выберите <strong>AFXCameraPath</strong> в разделе <strong>Tools</strong> или нажмите кнопку <strong>AFXCameraPath</strong> на верхней панели инструментов. Откроется панель плагина.
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- How to use -->
+        <div class="accordion-item">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span data-lang="en">How to Use</span>
+            <span data-lang="ru">Как пользоваться</span>
+            <span class="chevron">▶</span>
+          </button>
+          <div class="accordion-body">
+            <div data-lang="en">
+              <ol>
+                <li>Open the plugin window from the editor toolbar.</li>
+                <li>Place an <strong>AFX Camera Path Actor</strong> in your level.</li>
+                <li>Select an existing <strong>Cine Camera Actor</strong> or create a new one.</li>
+                <li>Click <strong>Add From View</strong> to add keyframes from your current viewport or piloted camera.</li>
+                <li>Hit <strong>Update From Current View</strong> to overwrite a selected keyframe with your current camera angle.</li>
+                <li>Use <strong>Snap Camera To Key</strong> to jump your viewport or active camera straight to any selected keyframe.</li>
+                <li>Fine-tune keyframe position, rotation, and lens settings directly in the viewport with the transform gizmo.</li>
+                <li>Scrub and preview the camera path live in the viewport.</li>
+                <li>Bake the final animation to Sequencer or export it to <code>.bvh</code> / <code>.cam</code>.</li>
+              </ol>
+            </div>
+            <div data-lang="ru">
+              <ol>
+                <li>Откройте окно плагина через панель инструментов (тулбар) редактора.</li>
+                <li>Добавьте <strong>AFX Camera Path Actor</strong> на уровень.</li>
+                <li>Выберите существующий <strong>Cine Camera Actor</strong> или создайте новый.</li>
+                <li>Нажмите <strong>Add From View</strong>, чтобы добавить кейфрейм из текущего ракурса вьюпорта или активной камеры (Pilot).</li>
+                <li>Нажмите <strong>Update From Current View</strong>, чтобы перезаписать выбранный кейфрейм под новый ракурс.</li>
+                <li>Используйте <strong>Snap Camera To Key</strong> для быстрого перехода камеры или вьюпорта к нужному кейфрейму.</li>
+                <li>Настраивайте позицию, вращение и параметры объектива прямо во вьюпорте с помощью гизмо трансформации.</li>
+                <li>Оцените плавность траектории в режиме предпросмотра прямо во вьюпорте.</li>
+                <li>Запеките готовую анимацию в Sequencer или экспортируйте в <code>.bvh</code> / <code>.cam</code>.</li>
+              </ol>
             </div>
           </div>
         </div>
@@ -158,7 +202,7 @@
                 <span class="tag">Swing-Twist Smooth</span>
                 <span class="tag">Look Ahead Along Path</span>
               </div>
-              <h6>Time easing</h6>
+              <h6>Time Easing</h6>
               <div class="tag-list">
                 <span class="tag">Linear</span>
                 <span class="tag">Ease In</span>
@@ -167,7 +211,7 @@
                 <span class="tag">Cinematic Ease</span>
               </div>
               <hr>
-              <p>Optional <strong>constant-speed motion</strong> mode is also available.</p>
+              <p>Includes an optional <strong>constant-speed mode</strong> for uniform camera movement along the entire path.</p>
             </div>
             <div data-lang="ru">
               <h6>Позиция</h6>
@@ -179,7 +223,7 @@
                 <span class="tag">Linear</span>
                 <span class="tag">B-Spline</span>
               </div>
-              <h6>Ротация</h6>
+              <h6>Вращение</h6>
               <div class="tag-list">
                 <span class="tag">Slerp</span>
                 <span class="tag">Slerp Smootherstep</span>
@@ -191,7 +235,7 @@
                 <span class="tag">Swing-Twist Smooth</span>
                 <span class="tag">Look Ahead Along Path</span>
               </div>
-              <h6>Easing по времени</h6>
+              <h6>Сглаживание времени (Easing)</h6>
               <div class="tag-list">
                 <span class="tag">Linear</span>
                 <span class="tag">Ease In</span>
@@ -200,85 +244,7 @@
                 <span class="tag">Cinematic Ease</span>
               </div>
               <hr>
-              <p>Также доступен режим <strong>постоянной скорости движения</strong>.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- How to use -->
-        <div class="accordion-item">
-          <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span data-lang="en">How to use</span>
-            <span data-lang="ru">Использование</span>
-            <span class="chevron">▶</span>
-          </button>
-          <div class="accordion-body">
-            <div data-lang="en">
-              <ol>
-                <li>Open the plugin tool window from the editor toolbar.</li>
-                <li>Create an <strong>AFX Camera Path Actor</strong> in the level.</li>
-                <li>Select or create your <strong>Cine Camera Actor</strong>.</li>
-                <li>Create keys with <strong>Add From View</strong> — captures the current viewport or piloted camera.</li>
-                <li>Use <strong>Update From Current View</strong> to refresh a selected key from the current shot.</li>
-                <li>Use <strong>Snap Camera To Key</strong> to jump the active camera or editor view to a selected key.</li>
-                <li>Adjust keyframe position, rotation and lens parameters directly in the viewport with the transform gizmo.</li>
-                <li>Preview the path live in the viewport.</li>
-                <li>Bake to Sequencer or export to <code>.bvh</code> / <code>.cam</code>.</li>
-              </ol>
-            </div>
-            <div data-lang="ru">
-              <ol>
-                <li>Откройте окно плагина с тулбара редактора.</li>
-                <li>Создайте <strong>AFX Camera Path Actor</strong> в уровне.</li>
-                <li>Выберите или создайте <strong>Cine Camera Actor</strong>.</li>
-                <li>Создавайте кейфреймы через <strong>Add From View</strong> — захватывает текущий вьюпорт или piloted-камеру.</li>
-                <li>Используйте <strong>Update From Current View</strong>, чтобы обновить выбранный кейфрейм из текущего положения камеры.</li>
-                <li>Используйте <strong>Snap Camera To Key</strong>, чтобы перевести активную камеру или вьюпорт к выбранному кейфрейму.</li>
-                <li>Редактируйте позицию, ротацию и параметры объектива прямо во вьюпорте с помощью transform gizmo.</li>
-                <li>Просматривайте путь в реальном времени во вьюпорте.</li>
-                <li>Запекайте в Sequencer или экспортируйте в <code>.bvh</code> / <code>.cam</code>.</li>
-              </ol>
-            </div>
-          </div>
-        </div>
-
-        <!-- Installation -->
-        <div class="accordion-item">
-          <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span data-lang="en">Installation</span>
-            <span data-lang="ru">Установка</span>
-            <span class="chevron">▶</span>
-          </button>
-          <div class="accordion-body">
-            <div data-lang="en">
-              <ol>
-                <li>Download and extract the plugin archive.</li>
-                <li>Place the <code>AFXCameraPath</code> folder into the <code>Plugins</code> folder of your UE5 project (create it if it doesn't exist): <code>YourProject/Plugins/AFXCameraPath</code>.</li>
-                <li>Open the project in Unreal Engine. The plugin will compile automatically on first launch.</li>
-                <li>Enable the plugin in <strong>Edit &gt; Plugins</strong>, then restart the engine.</li>
-                <li>The AFXCameraPath panel will appear in the editor toolbar.</li>
-              </ol>
-              <hr>
-              <strong>Requirements:</strong>
-              <ul>
-                <li>Unreal Engine 5.6, 5.7, or 5.8*</li>
-              </ul>
-              <p class="footnote">* UE 5.8 support is preliminary.</p>
-            </div>
-            <div data-lang="ru">
-              <ol>
-                <li>Скачайте и распакуйте архив с плагином.</li>
-                <li>Поместите папку <code>AFXCameraPath</code> в папку <code>Plugins</code> вашего UE5 проекта (создайте её, если не существует): <code>YourProject/Plugins/AFXCameraPath</code>.</li>
-                <li>Откройте проект в Unreal Engine. Плагин скомпилируется автоматически при первом запуске.</li>
-                <li>Включите плагин в <strong>Edit &gt; Plugins</strong> и перезапустите движок.</li>
-                <li>Панель AFXCameraPath появится на тулбаре редактора.</li>
-              </ol>
-              <hr>
-              <strong>Требования:</strong>
-              <ul>
-                <li>Unreal Engine 5.6, 5.7 или 5.8*</li>
-              </ul>
-              <p class="footnote">* Поддержка UE 5.8 предварительная.</p>
+              <p>Дополнительно можно включить режим <strong>постоянной скорости</strong> для равномерного пролета по всей траектории.</p>
             </div>
           </div>
         </div>
@@ -288,22 +254,6 @@
   </main>
   <footer>adenexvfx &mdash; <a href="../">adenexvfx.github.io/adenex-tools</a></footer>
   <script>
-    fetch('../updates/afxcamerapath.json')
-      .then(r => r.json())
-      .then(data => {
-        const btn = document.getElementById('download-btn');
-        if (data.download_url) btn.href = data.download_url;
-        if (data.download_source) {
-          document.getElementById('dl-label-ru').textContent = 'Скачать (' + data.download_source + ')';
-          document.getElementById('dl-label-en').textContent = 'Download (' + data.download_source + ')';
-        }
-        if (data.file_size) {
-          const badge = document.getElementById('file-size-badge');
-          badge.textContent = data.file_size;
-          badge.style.display = '';
-        }
-      })
-      .catch(() => {});
 
     function setLang(lang) {
       document.body.className = 'lang-' + lang;
@@ -312,11 +262,7 @@
       });
       try { localStorage.setItem('lang', lang); } catch(e) {}
     }
-    (function() {
-      var lang = 'ru';
-      try { lang = localStorage.getItem('lang') || 'ru'; } catch(e) {}
-      setLang(lang);
-    })();
+    (function () { setLang("en"); })();
     function toggleAccordion(btn) {
       const body = btn.nextElementSibling;
       const isOpen = body.classList.contains('open');
@@ -324,5 +270,6 @@
       btn.classList.toggle('open', !isOpen);
     }
   </script>
+  <script src="../shared/docs.js"></script>
 </body>
 </html>

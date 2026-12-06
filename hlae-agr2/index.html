@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HLAE AGR2 Fork — Adenex</title>
+      <link rel="stylesheet" href="../shared/docs.css" />
+  </head>
+  <body class="lang-en" data-update-slug="hlae-agr2">
+    <header>
+      <div class="breadcrumb"><a href="../">Adenex</a><span>/</span><span>HLAE AGR2 Fork</span></div>
+      <div class="lang-switcher">
+        <label class="theme-switch" for="docs-theme-toggle" title="Toggle color theme"><input id="docs-theme-toggle" data-doc-theme-toggle type="checkbox" role="switch" aria-label="Light theme / Светлая тема" /><span class="theme-switch-track" aria-hidden="true"></span><span class="lang-en" data-lang="en">Light</span><span class="lang-ru" data-lang="ru">Светлая</span></label>
+        <button class="lang-btn active" onclick="setLang('en')">EN</button><button class="lang-btn" onclick="setLang('ru')">RU</button></div>
+    </header>
+    <main>
+      <div class="hero-name">HLAE AGR2 Fork</div>
+      <div class="hero-meta"><span class="badge badge-type">Source Game Tools</span><span class="badge badge-version">AGR2 Fork <span data-update-version>v1.0.0</span> · based on HLAE <span data-update-version="upstream">v2.193.2.0</span></span><span class="badge badge-size" data-update-size>8.56 MB</span></div>
+      <div class="hero-desc" data-lang="en">
+        A custom fork of <a href="https://github.com/advancedfx/advancedfx/wiki" target="_blank" rel="noopener">Half-Life Advanced Effects (HLAE)</a> for recording CS2 scenes to <code>.agr2</code> 
+        and importing them into Unreal Engine with the <a href="../ueditingtools-source2/">UEditingTools S2</a> plugin. It records player and weapon animations, the camera, and game events.
+      </div>
+      <div class="hero-desc" data-lang="ru">
+        Кастомный форк <a href="https://github.com/advancedfx/advancedfx" target="_blank" rel="noopener">Half-Life Advanced Effects (HLAE)</a> для записи сцен CS2 в формат <code>.agr2</code>,
+        которые затем можно импортировать в Unreal Engine через плагин <a href="../ueditingtools-source2/">UEditingTools S2</a>. Сохраняет анимации игроков и оружия, камеру и игровые события.
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/adenexvfx/advancedfx-agr2/releases/download/agr2-v1.0.0/hlae-2.193.2.0-agr2-fork.zip" data-update-download><span class="lang-en">Download<span data-update-source> (GitHub)</span></span><span class="lang-ru">Скачать<span data-update-source> (GitHub)</span></span></a>
+        <a class="btn btn-secondary" href="changelog.html"><span class="lang-en">Changelog</span><span class="lang-ru">Список изменений</span></a>
+      </div>
+      <div class="hero-img"><img src="img/hero-preview.png" alt="CS2 scene recorded to .agr2" /></div>
+      <div class="section">
+        <div class="accordion">
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              <span data-lang="en">What this fork adds</span><span data-lang="ru">Что добавляет форк</span><span class="chevron">▶</span>
+            </button>
+            <div class="accordion-body">
+              <div data-lang="en">
+                <ul>
+                  <li>
+                    <strong>Animation capture.</strong> Records player models and gloves, weapons, grenades, C4, and the defuser multimeter. Map props are skipped. First-person arms and weapons are recorded only for the player you are watching.
+                  </li>
+                  <li>
+                    <strong>Camera.</strong> Records the in-game camera (POV, <code>mirv_campath</code>, or free flight).
+                  </li>
+                  <li>
+                    <strong>Skins and attachments.</strong> Records weapon skins, wear, StatTrak, nametags and keychains.
+                  </li>
+                  <li>
+                    <strong>Game events.</strong> Records bullet impacts, grenade explosions, and C4 explosions.
+                  </li>
+                </ul>
+              </div>
+              <div data-lang="ru">
+                <ul>
+                  <li>
+                    <strong>Запись анимаций.</strong> Записываются модели игроков и их перчатки, оружие, гранаты, C4 и мультиметр. Обычные пропы карты пропускаются. Руки и оружие от первого лица пишутся только для того игрока, за которым вы следите.
+                  </li>
+                  <li>
+                    <strong>Камера.</strong> Записывается внутриигровая камера (POV, <code>mirv_campath</code> или свободный полёт).
+                  </li>
+                  <li>
+                    <strong>Скины и обвесы.</strong> Записываются скины оружия, их износ, StatTrak, неймтеги и брелоки.
+                  </li>
+                  <li>
+                    <strong>Игровые события.</strong> Фиксируются попадания пуль, взрывы гранат и C4.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              <span data-lang="en">Recording CS2 demos</span><span data-lang="ru">Запись демок CS2</span><span class="chevron">▶</span>
+            </button>
+            <div class="accordion-body">
+              <div class="section-img recording-console-image"><img src="img/recording-console.png" alt="CS2 console running mirv_agr2 commands and take0000 output" /></div>
+              <div data-lang="en">
+                <ol>
+                  <li>Open a CS2 demo in HLAE and start playback.</li>
+                  <li>Enter <code>mirv_agr2 start</code> in the console to start recording, then <code>mirv_agr2 stop</code> when you are done.</li>
+                </ol>
+                <p>Basic commands for setting up a recording:</p>
+                <pre><code>mirv_agr2 name my_shot          // base folder; default: agr2_recording
+mirv_agr2 camera 1              // record camera; default: 1
+mirv_agr2 fps 60                // AGR2 recording frame rate; default: 60
+mirv_agr2 players 1             // record player models; default: 1
+mirv_agr2 projectiles 1         // record grenades; default: 1
+mirv_agr2 weapons 1             // record weapons; default: 1
+mirv_agr2 viewmodels 1          // record first-person viewmodel tracks; default: 1
+mirv_agr2 start                 // start recording
+mirv_agr2 stop                  // stop recording and show the saved path</code></pre>
+                <p>
+                  <code>mirv_agr2 start [file]</code> also accepts an optional full output path. Without a path, the recording is saved to <code>take0000/recording.agr2</code> in the base folder. Each new recording uses the next number.
+                </p>
+                <p>
+                  During recording, first-person models are temporarily switched to right-hand view with <code>mirv_viewmodel</code>. Your original settings are restored when recording stops.
+                </p>
+                <p><code>mirv_agr2 fps</code> sets how many frames per second are saved to <code>.agr2</code>. 60 FPS is the recommended default. At 30 FPS, files are smaller, but some keyframes may be missed. At 90 FPS or above, first-person models may briefly freeze. This command does not change demo speed; use <code>host_framerate</code> to control playback speed.</p>
+                <p>Additional commands:</p>
+                <pre><code>mirv_agr2 help                   // show the command list
+mirv_agr2 status                 // recording state, frame rate, and timings
+mirv_agr2 list players           // player names and model paths
+mirv_agr2 list entities          // recognized in-game entities
+mirv_agr2 list models            // model paths and bone counts
+mirv_agr2 list hudmodels         // first-person arms and weapons
+mirv_agr2 list gloves            // gloves and their owners</code></pre>
+              </div>
+              <div data-lang="ru">
+                <ol>
+                  <li>Откройте демо CS2 в HLAE и запустите воспроизведение.</li>
+                  <li>Введите в консоли <code>mirv_agr2 start</code>, чтобы начать запись, и <code>mirv_agr2 stop</code>, когда закончите.</li>
+                </ol>
+                <p>Основные команды для настройки записи:</p>
+                <pre><code>mirv_agr2 name my_shot          // основная папка; по умолчанию agr2_recording
+mirv_agr2 camera 1              // записывать камеру; по умолчанию 1
+mirv_agr2 fps 60                // частота кадров записи AGR2 в секунду; по умолчанию 60
+mirv_agr2 players 1             // записывать модели игроков; по умолчанию 1
+mirv_agr2 projectiles 1         // записывать гранаты; по умолчанию 1
+mirv_agr2 weapons 1             // записывать оружие; по умолчанию 1
+mirv_agr2 viewmodels 1          // записывать модели оружий от первого лица; по умолчанию 1
+mirv_agr2 start                 // начать запись
+mirv_agr2 stop                  // остановить запись и показать путь к созданному файлу</code></pre>
+                <p>
+                  Команда <code>mirv_agr2 start [file]</code> также принимает необязательный полный путь к файлу. Без пути запись сохранится в <code>take0000/recording.agr2</code> в основной папке, а каждая следующая получит новый номер.
+                </p>
+                <p>
+                  На время записи модели от первого лица временно переключаются на правую руку через <code>mirv_viewmodel</code>, а после остановки возвращаются ваши исходные настройки.
+                </p>
+                <p>
+                  Параметр <code>mirv_agr2 fps</code> задаёт, сколько кадров в секунду сохраняется в <code>.agr2</code>. Оптимальное значение по умолчанию — 60 FPS. 
+                  При 30 FPS файл будет меньше, но часть ключевых кадров может потеряться. При 90 FPS и выше модели от первого лица могут ненадолго замирать. 
+                  Эта команда не меняет скорость демо - для управления скоростью воспроизведения 
+                  используйте стандартную команду <code>host_framerate</code>.
+                </p>
+                <p>Дополнительные команды:</p>
+                <pre><code>mirv_agr2 help                   // показать полный список команд
+mirv_agr2 status                 // состояние записи, частота кадров и время обработки
+mirv_agr2 list players           // имена игроков и их модели
+mirv_agr2 list entities          // распознанные игровые объекты
+mirv_agr2 list models            // пути моделей и число костей
+mirv_agr2 list hudmodels         // руки и оружие от первого лица
+mirv_agr2 list gloves            // перчатки и их владельцы</code></pre>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              <span data-lang="en">Using <code>.cfg</code> files</span><span data-lang="ru">Использование <code>.cfg</code>-конфигов</span><span class="chevron">▶</span>
+            </button>
+            <div class="accordion-body">
+              <div data-lang="en">
+                <p>
+                  <code>.cfg</code> files bundle commands so you can run them with one command. Put them in the <code>cfg</code> folder used by CS2/HLAE, then run them from the game console with
+                  <code>exec filename.cfg</code>.
+                </p>
+                <p>Example configs for different stages:</p>
+                <ul>
+                  <li>
+                    <a href="cfg/before_recording.cfg" download><code>before_recording.cfg</code></a>
+                    — prepare the scene before recording.
+                  </li>
+                  <li>
+                    <a href="cfg/start_recording.cfg" download><code>start_recording.cfg</code></a>
+                    — run commands before recording and start the AGR2 recording.
+                  </li>
+                  <li>
+                    <a href="cfg/stop_recording.cfg" download><code>stop_recording.cfg</code></a>
+                    — stop recording and restore settings afterward.
+                  </li>
+                </ul>
+                <p>To add key bindings to your startup config (or test them directly in the console), use:</p>
+                <pre><code>bind ] "exec start_recording.cfg"  // ] = start recording
+bind [ "exec stop_recording.cfg"   // [ = stop recording</code></pre>
+                <p class="footnote">You can change the commands, binds, and config names as needed.</p>
+              </div>
+              <div data-lang="ru">
+                <p>
+                  <code>.cfg</code>-файлы собирают команды в набор, который можно запустить одной строкой. Поместите их в папку <code>cfg</code>, которую использует CS2/HLAE, и запускайте из игровой консоли
+                  командой <code>exec имя_файла.cfg</code>.
+                </p>
+                <p>Примеры конфигов под разные этапы работы:</p>
+                <ul>
+                  <li>
+                    <a href="cfg/before_recording.cfg" download><code>before_recording.cfg</code></a>
+                    — подготовка сцены перед записью.
+                  </li>
+                  <li>
+                    <a href="cfg/start_recording.cfg" download><code>start_recording.cfg</code></a>
+                    — запуск нужных команд перед записью и начало записи AGR2.
+                  </li>
+                  <li>
+                    <a href="cfg/stop_recording.cfg" download><code>stop_recording.cfg</code></a>
+                    — остановка записи и возврат настроек после записи.
+                  </li>
+                </ul>
+                <p>Чтобы назначить клавиши в стартовый конфиг (или протестировать их напрямую в консоли), используйте:</p>
+                <pre><code>bind ] "exec start_recording.cfg"  // ] — начать запись
+bind [ "exec stop_recording.cfg"   // [ — остановить запись</code></pre>
+                <p class="footnote">Все команды, бинды и имена конфигов можно поменять под себя.</p>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              <span data-lang="en">The fork and the main HLAE version</span><span data-lang="ru">Форк и основная версия HLAE</span><span class="chevron">▶</span>
+            </button>
+            <div class="accordion-body">
+              <div data-lang="en">
+                <p>
+                  The fork keeps all the familiar HLAE tools. Find the standard commands and guides in the
+                  <a href="https://github.com/advancedfx/advancedfx/wiki" target="_blank" rel="noopener">official wiki</a>. To import recorded .agr2 files into Unreal Engine, use the <strong>UEditingTools S2</strong> plugin.
+                </p>
+              </div>
+              <div data-lang="ru">
+                <p>
+                  В форке сохранены все привычные инструменты HLAE — стандартные команды и руководства можно найти в
+                  <a href="https://github.com/advancedfx/advancedfx/wiki" target="_blank" rel="noopener">официальной wiki</a>. Для импорта записанных .agr2-файлов в Unreal Engine используйте плагин <strong>UEditingTools S2</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+    <footer>adenexvfx &mdash; <a href="../">adenexvfx.github.io/adenex-tools</a></footer>
+    <script>
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      document.querySelectorAll(".section-img img").forEach((img) => {
+        const applyImageLayout = () => {
+          if (img.naturalHeight > img.naturalWidth) {
+            img.closest(".section-img").classList.add("vertical");
+          }
+        };
+        if (img.complete) applyImageLayout();
+        else img.addEventListener("load", applyImageLayout);
+        img.addEventListener("click", () => {
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          lightbox.classList.add("open");
+        });
+      });
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+      }
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeLightbox();
+      });
+      function setLang(lang) {
+        document.body.className = "lang-" + lang;
+        document.querySelectorAll(".lang-btn").forEach((btn) => btn.classList.toggle("active", btn.textContent === lang.toUpperCase()));
+        try {
+          localStorage.setItem("lang", lang);
+        } catch (e) {}
+      }
+      (function () { setLang("en"); })();
+      function toggleAccordion(btn) {
+        const body = btn.nextElementSibling;
+        const isOpen = body.classList.contains("open");
+        body.classList.toggle("open", !isOpen);
+        btn.classList.toggle("open", !isOpen);
+      }
+    </script>
+    <script src="../shared/docs.js"></script>
+</body>
+</html>

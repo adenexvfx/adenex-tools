@@ -1,9 +1,11 @@
 {
-  "version": "4.5",
+  "version": "1.0.0",
+  "content_version": "1.0",
   "page_url": "https://adenexvfx.github.io/adenex-tools/ueditingtools-source2/",
   "changelog_url": "https://adenexvfx.github.io/adenex-tools/ueditingtools-source2/changelog.html",
-  "download_url": "https://disk.yandex.ru/d/epl2JfLh2-0d2A",
+  "download_url": "https://disk.yandex.ru/d/SKUzBBWIT7oOMQ",
+  "content_download_url": "https://disk.yandex.ru/d/aGDETdgGObAnzA",
   "download_source": "Yandex Disk",
-  "file_size": "5.1 GB",
-  "message": "UEditingTools for Source2 4.5 is available"
+  "file_size": "100 MB",
+  "message": "UEditingTools for Source2 1.0.0 is available"
 }

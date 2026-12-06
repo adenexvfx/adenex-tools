@@ -4,29 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Weapon System Changelog — Adenex</title>
+    <link rel="stylesheet" href="../shared/docs.css" />
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    header { background: #161b22; border-bottom: 1px solid #30363d; padding: 20px 40px; display: flex; align-items: center; gap: 16px; }
-    header a { color: #58a6ff; text-decoration: none; font-size: 14px; }
+    body { background: var(--docs-bg); color: var(--docs-text); font-family: var(--docs-font-sans); }
+    header { background: var(--docs-panel); border-bottom: 1px solid var(--docs-border); padding: 20px 40px; display: flex; align-items: center; gap: 16px; }
+    header a { color: var(--docs-accent); text-decoration: none; font-size: 14px; }
     header a:hover { text-decoration: underline; }
-    header span { color: #484f58; }
+    header span { color: var(--docs-subtle); }
     main { max-width: 800px; margin: 48px auto; padding: 0 20px; }
-    h1 { font-size: 24px; color: #e6edf3; margin-bottom: 32px; }
+    h1 { font-size: 24px; color: var(--docs-heading); margin-bottom: 32px; }
     .release { margin-bottom: 40px; }
     .release-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
-    .release-version { font-size: 18px; font-weight: 600; color: #e6edf3; }
-    .release-date { font-size: 13px; color: #484f58; }
-    .release-body { color: #8b949e; font-size: 14px; line-height: 1.8; padding-left: 16px; border-left: 2px solid #30363d; }
-    .release-body a { color: #58a6ff; text-decoration: underline; }
-    .release-body a:hover { color: #79c0ff; }
+    .release-version { font-size: 18px; font-weight: 600; color: var(--docs-heading); }
+    .release-date { font-size: 13px; color: var(--docs-subtle); }
+    .release-body { color: var(--docs-muted); font-size: 14px; line-height: 1.8; padding-left: 16px; border-left: 2px solid var(--docs-border); }
+    .release-body a { color: var(--docs-accent); text-decoration: underline; }
+    .release-body a:hover { color: var(--docs-code); }
     .release-body li { margin-bottom: 6px; list-style: none; position: relative; padding-left: 74px; }
     .tag { position: absolute; left: 0; top: 4px; display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 0; border-radius: 4px; width: 64px; text-align: center; }
-    .tag-added   { background: #0d2b12; border: 1px solid #238636; color: #3fb950; }
-    .tag-fixed   { background: #0d1b36; border: 1px solid #1f6feb; color: #58a6ff; }
-    .tag-changed { background: #2b1d00; border: 1px solid #9e6a03; color: #d29922; }
-    .tag-removed { background: #2b0a0a; border: 1px solid #6e1a1a; color: #f85149; }
-    footer { text-align: center; color: #484f58; font-size: 13px; padding: 40px 20px; }
+    .tag-added   { background: var(--docs-success-bg); border: 1px solid var(--docs-success-border); color: var(--docs-success); }
+    .tag-fixed   { background: var(--docs-color-0d1b36); border: 1px solid var(--docs-accent-strong); color: var(--docs-accent); }
+    .tag-changed { background: var(--docs-color-2b1d00); border: 1px solid var(--docs-color-9e6a03); color: var(--docs-warning); }
+    .tag-removed { background: var(--docs-color-2b0a0a); border: 1px solid var(--docs-color-6e1a1a); color: var(--docs-danger); }
+    footer { text-align: center; color: var(--docs-subtle); font-size: 13px; padding: 40px 20px; }
   </style>
 </head>
 <body>
@@ -35,7 +36,9 @@
     <span>/</span>
     <a href="./">Weapon System</a>
     <span>/</span>
-    <span style="color:#e6edf3">Changelog</span>
+    <span style="color:var(--docs-color-e6edf3)">Changelog</span>
+  
+    <label class="theme-switch theme-switch-standalone" for="docs-theme-toggle" title="Toggle color theme"><input id="docs-theme-toggle" data-doc-theme-toggle type="checkbox" role="switch" aria-label="Light theme / Светлая тема" /><span class="theme-switch-track" aria-hidden="true"></span><span>Light</span></label>
   </header>
   <main>
     <h1>Weapon System — Changelog</h1>
@@ -46,9 +49,8 @@
       </div>
       <ul class="release-body">
         <li><span class="tag tag-added">Added</span>Support for <a href="../ueditingtools-source2/">UEditingTools_S2</a>.</li>
-        <li><span class="tag tag-changed">Changed</span>Cascade and Niagara blueprints are now combined in one asset. Choose either particle type separately for Muzzle Flash and Impacts.</li>
-        <li><span class="tag tag-changed">Changed</span>The Bake widget has been adapted to work with the updated asset.</li>
-        <li><span class="tag tag-changed">Changed</span>The rest of the behavior and setup remain the same.</li>
+        <li><span class="tag tag-changed">Changed</span>Cascade and Niagara effects now use one Blueprint. Choose either type separately for muzzle flashes and impacts.</li>
+        <li><span class="tag tag-changed">Changed</span>The baking widget now supports the updated Weapon System asset.</li>
       </ul>
     </div>
 
@@ -58,7 +60,7 @@
         <span class="release-date">2026-06-30</span>
       </div>
       <ul class="release-body">
-        <li><span class="tag tag-fixed">Fixed</span>WeaponSystem Niagara: Changed the muzzle flash spawn pooling method from <code>Auto Release</code> to <code>None</code>. Fixes an issue where the muzzle flash sometimes wouldn't spawn (UE 5.8 bug).</li>
+        <li><span class="tag tag-fixed">Fixed</span>Muzzle flashes sometimes failing to appear in UE 5.8.</li>
       </ul>
     </div>
 
@@ -70,7 +72,7 @@
       <ul class="release-body">
         <li><span class="tag tag-added">Added</span>Support for <strong>AFX Live Link plugin</strong>.</li>
         <li><span class="tag tag-changed">Changed</span>The ricochet and penetration logic has been rewritten.</li>
-        <li><span class="tag tag-changed">Changed</span>The bool <code>Is 3rd Person</code> has been removed and replaced with the <code>Mode</code> dropdown (First Person / 3rd Person / AFX Plugin).</li>
+        <li><span class="tag tag-changed">Changed</span>Choose the weapon view mode from the <code>Mode</code> dropdown.</li>
         <li><span class="tag tag-changed">Changed</span>The tracer and shell casing logic has been reworked.</li>
         <li><span class="tag tag-changed">Changed</span><code>Tracers Every Shot</code> replaced with <code>Tracers Every N Shots</code> — set the exact number of shots after which a tracer appears.</li>
         <li><span class="tag tag-fixed">Fixed</span>Fixed a bug where the tracer would fly directly out of the camera in first-person mode.</li>
@@ -85,7 +87,7 @@
       <ul class="release-body">
         <li><span class="tag tag-added">Added</span>Niagara version (particles + bake widget for Niagara included).</li>
         <li><span class="tag tag-added">Added</span>Tracing offset — allows moving the target tracing point, useful for 3rd-person weapons.</li>
-        <li><span class="tag tag-changed">Changed</span>Tracing logic moved into its own group.</li>
+        <li><span class="tag tag-changed">Changed</span>Shot direction settings now have their own group.</li>
       </ul>
     </div>
 
@@ -97,11 +99,11 @@
       <ul class="release-body">
         <li><span class="tag tag-added">Added</span>Wallbang support.</li>
         <li><span class="tag tag-added">Added</span>Blood decal spawns on player models when hit by a shot.</li>
-        <li><span class="tag tag-added">Added</span>Each wall in the wallbang loop now spawns a particle effect, plays an impact sound, and generates an impact decal.</li>
+        <li><span class="tag tag-added">Added</span>Bullets passing through walls now leave impact effects, sounds, and decals on each wall.</li>
         <li><span class="tag tag-added">Added</span><code>Init System</code>, <code>Reset Bones</code>, <code>Reset Spray</code>, and <code>Reset System</code> buttons added directly to the Setup panel.</li>
         <li><span class="tag tag-added">Added</span>Tooltips added to all variables (displayed on mouse hover).</li>
         <li><span class="tag tag-added">Added</span>Socket/bone name fields exposed directly in the Blueprint for manual override.</li>
-        <li><span class="tag tag-changed">Changed</span>Removed the requirement to use <code>GetCurrentTime</code> node in Blueprint Director to initialize the system.</li>
+        <li><span class="tag tag-changed">Changed</span>You no longer need to add GetCurrentTime to initialize the weapon system.</li>
         <li><span class="tag tag-changed">Changed</span>Reworked the baking widget — consumes fewer resources and runs significantly faster.</li>
         <li><span class="tag tag-changed">Changed</span>Renamed variables for improved clarity.</li>
         <li><span class="tag tag-changed">Changed</span>Adjusted shell casing behavior.</li>
@@ -109,6 +111,7 @@
       </ul>
     </div>
   </main>
-  <footer>adenexvfx &mdash; <a href="../" style="color:#484f58">adenexvfx.github.io/adenex-tools</a></footer>
+  <footer>adenexvfx &mdash; <a href="../" style="color:var(--docs-color-484f58)">adenexvfx.github.io/adenex-tools</a></footer>
+  <script src="../shared/docs.js"></script>
 </body>
 </html>

@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "upstream_version": "2.193.2.0",
+  "page_url": "https://adenexvfx.github.io/adenex-tools/hlae-agr2/",
+  "changelog_url": "https://adenexvfx.github.io/adenex-tools/hlae-agr2/changelog.html",
+  "download_url": "https://github.com/adenexvfx/advancedfx-agr2/releases/download/agr2-v1.0.0/hlae-2.193.2.0-agr2-fork.zip",
+  "download_source": "GitHub",
+  "file_size": "8.56 MB",
+  "message": "HLAE AGR2 Fork v1.0.0, based on HLAE 2.193.2.0"
+}
