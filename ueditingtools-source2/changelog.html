@@ -19,7 +19,13 @@
     .release-version { font-size: 18px; font-weight: 600; color: var(--docs-heading); }
     .release-date { font-size: 13px; color: var(--docs-subtle); }
     .release-body { color: var(--docs-muted); font-size: 14px; line-height: 1.8; padding-left: 16px; border-left: 2px solid var(--docs-border); }
-    .release-body li { margin-bottom: 4px; }
+    .release-body li { margin-bottom: 6px; list-style: none; position: relative; padding-left: 74px; }
+    .tag { position: absolute; left: 0; top: 4px; display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 0; border-radius: 4px; width: 64px; text-align: center; }
+    .tag-added   { background: var(--docs-success-bg); border: 1px solid var(--docs-success-border); color: var(--docs-success); }
+    .tag-fixed   { background: var(--docs-color-0d1b36); border: 1px solid var(--docs-accent-strong); color: var(--docs-accent); }
+    .tag-changed { background: var(--docs-color-2b1d00); border: 1px solid var(--docs-color-9e6a03); color: var(--docs-warning); }
+    .tag-removed  { background: var(--docs-color-2b0a0a); border: 1px solid var(--docs-color-6e1a1a); color: var(--docs-danger); }
+    .tag-improved { background: var(--docs-color-0d1f2b); border: 1px solid var(--docs-color-1c7a6b); color: var(--docs-color-39c5ab); }
     footer { text-align: center; color: var(--docs-subtle); font-size: 13px; padding: 40px 20px; }
   </style>
 </head>
@@ -45,8 +51,9 @@
       </ul>
     </div>
     <div class="release">
+      <div class="release-header">
         <span class="release-version">v1.0.0</span>
-        <span class="release-date"></span>
+        <span class="release-date">2026-12-07</span>
       </div>
       <ul class="release-body">
         <li>Initial public release</li>
