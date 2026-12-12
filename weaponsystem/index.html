@@ -24,7 +24,7 @@
     <div class="hero-name">Weapon System</div>
     <div class="hero-meta">
       <span class="badge badge-type">Unreal Engine Blueprint</span>
-      <span class="badge badge-version" data-update-version>v2.0</span>
+      <span class="badge badge-version" data-update-version>v2.0.1</span>
       <span class="badge badge-size" id="file-size-badge" data-update-size>249 MB</span>
     </div>
     <div class="hero-desc">
@@ -316,6 +316,7 @@
               <h6>Muzzle Flash</h6>
               <ul>
                	<li><strong>Muzzle Flash Enable:</strong> Включает спавн эффектов вспышки на дуле оружия при выстреле.</li>
+                <li><strong>Use Niagara Muzzle Particles:</strong> Переключает систему партиклов вспышки: Cascade при выключенном параметре, Niagara при включённом.</li>
                	<li><strong>Muzzle Flash Bone:</strong> Кость (или сокет), из которой спавнится вспышка (основная).</li>
                	<li><strong>Muzzle Flash Bone 2:</strong> Необязательный второй сокет для дуального режима (например 2 оружия в 2 руках). Если не задан — вспышка спавнится только из основной кости. Можно оставить пустым.</li>
                	<li><strong>Muzzle Flash Bone 2 Enable:</strong> Дуальный режим (два оружия в двух руках). Вспышки и гильзы чередуются между двумя костями.</li>
@@ -345,6 +346,7 @@
               <h6>Impact</h6>
               <ul>
                	<li><strong>Impacts Enable:</strong> Включает спавн партиклов в точке, куда попала пуля. Система автоматически определяет тип поверхности по физическому материалу и выбирает соответствующие партиклы: искры на металле, облако пыли на бетоне, брызги крови на персонаже и т.д. При выключенном параметре никаких визуальных эффектов попадания не спавнится.</li>
+                <li><strong>Use Niagara Impact Particles:</strong> Переключает систему партиклов попадания: Cascade при выключенном параметре, Niagara при включённом.</li>
                	<li><strong>Default Impact:</strong> Система партиклов, когда для поверхности не найден соответствующий физический материал.</li>
                	<li><strong>Impacts Scale:</strong> Масштаб для всех партиклов импакта (искры, облака пыли и т.д.).</li>
               </ul>
@@ -435,6 +437,7 @@
               <h6>Muzzle Flash</h6>
               <ul>
                	<li><strong>Muzzle Flash Enable:</strong> Enables muzzle flash effects on firing.</li>
+                <li><strong>Use Niagara Muzzle Particles:</strong> Selects the muzzle flash particle system: Cascade when disabled, Niagara when enabled.</li>
                	<li><strong>Muzzle Flash Bone:</strong> Bone (or socket) used as the primary spawn point for the muzzle flash.</li>
                	<li><strong>Muzzle Flash Bone 2:</strong> Optional secondary socket for dual mode. If not set, only the primary bone is used. Can be left empty.</li>
                	<li><strong>Muzzle Flash Bone 2 Enable:</strong> Dual weapon mode. Muzzle flashes and shells alternate between two bones.</li>
@@ -464,6 +467,7 @@
               <h6>Impact</h6>
               <ul>
                	<li><strong>Impacts Enable:</strong> Enables impact particle effects at the bullet hit location. The system automatically detects the surface type via physical material and selects appropriate particles (sparks on metal, dust on concrete, blood on characters, etc.). If disabled, no visual impact effects are spawned.</li>
+                <li><strong>Use Niagara Impact Particles:</strong> Selects the impact particle system: Cascade when disabled, Niagara when enabled.</li>
                	<li><strong>Default Impact:</strong> Particle system used when no matching physical material is found.</li>
                	<li><strong>Impacts Scale:</strong> Global scale for all impact particles (sparks, dust clouds, etc.).</li>
               </ul>

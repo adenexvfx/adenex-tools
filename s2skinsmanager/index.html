@@ -249,6 +249,35 @@
 
         <div class="group-label"><span class="lang-ru">Описание настроек для редактирования скина оружия</span><span class="lang-en">Weapon skin editing settings overview</span></div>
         <div class="accordion">
+          <!-- ── Custom Skins ─────────────────────────────────────────────────── -->
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              <span class="lang-en">Custom Skins</span><span class="lang-ru">Свои скины (Custom Skins)</span>
+              <span class="chevron">&#9654;</span>
+            </button>
+            <div class="accordion-body">
+              <p><span class="lang-ru">Создайте скин для оружия на основе готового скина из игры или своей текстуры. В библиотеке выберите нужное оружие и нажмите <strong>Custom Skin</strong>. Так можно работать с пистолетами, винтовками, пистолетами-пулемётами, тяжёлым оружием и ножами.</span><span class="lang-en">Create a weapon skin from an existing game skin or your own texture. Choose a weapon in the library and click <strong>Custom Skin</strong>. You can use pistols, rifles, SMGs, heavy weapons, and knives.</span></p>
+              <!-- Add an up-to-date screenshot of the Custom Skin button here. -->
+
+              <h6><span class="lang-ru">На основе скина из игры</span><span class="lang-en">Start with a game skin</span></h6>
+              <ol>
+                <li><span class="lang-ru">Выберите <strong>Paint Style</strong>, который подходит для скина.</span><span class="lang-en">Choose the <strong>Paint Style</strong> that fits the skin.</span></li>
+                <li><span class="lang-ru">Введите название скина в поле <strong>System Skin Name</strong> и нажмите <strong>Set Skin</strong>.</span><span class="lang-en">Enter the skin name in <strong>System Skin Name</strong> and click <strong>Set Skin</strong>.</span></li>
+                <li><span class="lang-ru">Настройте положение и масштаб узора на вкладке <strong>UVs</strong>, затем подберите цвета, шероховатость и металличность.</span><span class="lang-en">Adjust the pattern position and scale in <strong>UVs</strong>, then tune the colors, roughness, and metalness.</span></li>
+              </ol>
+              <!-- Add an up-to-date screenshot of the game skin settings here. -->
+
+              <h6><span class="lang-ru">Со своей текстурой</span><span class="lang-en">Use your own texture</span></h6>
+              <ol>
+                <li><span class="lang-ru">Импортируйте текстуру в Unreal Engine. Для текстуры узора установите <strong>Compression Settings → Masks (no sRGB)</strong>.</span><span class="lang-en">Import your texture into Unreal Engine. For a pattern texture, set <strong>Compression Settings → Masks (no sRGB)</strong>.</span></li>
+                <li><span class="lang-ru">На вкладке <strong>Textures</strong> добавьте текстуру в слот <strong>Pattern Texture</strong> и выберите подходящий <strong>Paint Style</strong>.</span><span class="lang-en">In <strong>Textures</strong>, assign it to <strong>Pattern Texture</strong> and choose a suitable <strong>Paint Style</strong>.</span></li>
+                <li><span class="lang-ru">Настройте UV, цвета, шероховатость и металличность. Следите за результатом в окне предпросмотра.</span><span class="lang-en">Adjust the UVs, colors, roughness, and metalness. Check the result in the preview window.</span></li>
+              </ol>
+              <!-- Add an up-to-date screenshot of the Pattern Texture slot here. -->
+              <p><span class="lang-ru">Когда результат вас устроит, нажмите <strong>Save</strong>, чтобы сохранить Material Instance, или <strong>Bake</strong>, чтобы запечь текстуры.</span><span class="lang-en">When the skin looks right, click <strong>Save</strong> to keep it as a Material Instance, or <strong>Bake</strong> to bake its textures.</span></p>
+            </div>
+          </div>
+
           
           <!-- ── General interface structure ─────────────────────────────────────────────────── -->
           <div class="accordion-item">
