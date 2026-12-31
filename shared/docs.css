@@ -242,6 +242,7 @@ body[data-theme="light"] .lang-btn.active { background: var(--docs-accent-strong
     .btn { padding: 9px 20px; border-radius: 6px; font-size: 14px; font-weight: 500; text-decoration: none; display: inline-block; transition: all 0.15s; }
     .btn-primary { background: var(--docs-success-border); color: var(--docs-color-fff); border: 1px solid var(--docs-success-hover); }
     .btn-primary:hover { background: var(--docs-success-hover); }
+    [data-update-download][hidden], [data-update-size][hidden] { display: none; }
     .btn-secondary { background: var(--docs-panel-raised); color: var(--docs-text); border: 1px solid var(--docs-border); }
     .btn-secondary:hover { border-color: var(--docs-accent); color: var(--docs-accent); }
     .hero-img { margin-top: 28px; border-radius: 8px; overflow: hidden; border: 1px solid var(--docs-panel-raised); }
