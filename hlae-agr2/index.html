@@ -15,7 +15,7 @@
     </header>
     <main>
       <div class="hero-name">HLAE AGR2 Fork</div>
-      <div class="hero-meta"><span class="badge badge-type">Source Game Tools</span><span class="badge badge-version">AGR2 Fork <span data-update-version>v1.0.0</span> · based on HLAE <span data-update-version="upstream">v2.193.2.0</span></span><span class="badge badge-size" data-update-size>8.56 MB</span></div>
+      <div class="hero-meta"><span class="badge badge-type">Source Game Tools</span><span class="badge badge-version">AGR2 Fork <span data-update-version>v1.1.0</span> · based on HLAE <span data-update-version="upstream">v2.194.0.0</span></span><span class="badge badge-size" data-update-size>8.63 MB</span></div>
       <div class="hero-desc" data-lang="en">
         A custom fork of <a href="https://github.com/advancedfx/advancedfx/wiki" target="_blank" rel="noopener">Half-Life Advanced Effects (HLAE)</a> for recording CS2 scenes to <code>.agr2</code> 
         and importing them into Unreal Engine with the <a href="../ueditingtools-source2/">UEditingTools S2</a> plugin. It records player and weapon animations, the camera, and game events.
@@ -25,7 +25,7 @@
         которые затем можно импортировать в Unreal Engine через плагин <a href="../ueditingtools-source2/">UEditingTools S2</a>. Сохраняет анимации игроков и оружия, камеру и игровые события.
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/adenexvfx/advancedfx-agr2/releases/download/agr2-v1.0.0/hlae-2.193.2.0-agr2-fork.zip" data-update-download><span class="lang-en">Download<span data-update-source> (GitHub)</span></span><span class="lang-ru">Скачать<span data-update-source> (GitHub)</span></span></a>
+        <a class="btn btn-primary" href="https://github.com/adenexvfx/advancedfx-agr2/releases/download/agr2-v1.1.0/hlae-2.194.0.0-agr2-fork.zip" data-update-download><span class="lang-en">Download<span data-update-source> (GitHub)</span></span><span class="lang-ru">Скачать<span data-update-source> (GitHub)</span></span></a>
         <a class="btn btn-secondary" href="changelog.html"><span class="lang-en">Changelog</span><span class="lang-ru">Список изменений</span></a>
       </div>
       <div class="hero-img"><img src="img/hero-preview.png" alt="CS2 scene recorded to .agr2" /></div>
@@ -98,9 +98,15 @@ mirv_agr2 stop                  // stop recording and show the saved path</code>
                   During recording, first-person models are temporarily switched to right-hand view with <code>mirv_viewmodel</code>. Your original settings are restored when recording stops.
                 </p>
                 <p><code>mirv_agr2 fps</code> sets how many frames per second are saved to <code>.agr2</code>. 60 FPS is the recommended default. At 30 FPS, files are smaller, but some keyframes may be missed. At 90 FPS or above, first-person models may briefly freeze. This command does not change demo speed; use <code>host_framerate</code> to control playback speed.</p>
+                <p>Killfeed recording:</p>
+                <pre><code>mirv_agr2 killfeed 0             // disable killfeed recording
+mirv_agr2 killfeed 1             // record kills by the observed player (default)
+mirv_agr2 killfeed 2             // record all kills</code></pre>
+                <p>In mode <code>1</code>, free camera without an actively followed player records all kills. Run <code>mirv_agr2 killfeed</code> without an argument to check the current mode.</p>
                 <p>Additional commands:</p>
                 <pre><code>mirv_agr2 help                   // show the command list
-mirv_agr2 status                 // recording state, frame rate, and timings
+mirv_agr2 status                 // recording state, timings, and killfeed counts
+mirv_agr2 debug killfeed [0|1]   // show diagnostic status or toggle verbose logging (default: off)
 mirv_agr2 list players           // player names and model paths
 mirv_agr2 list entities          // recognized in-game entities
 mirv_agr2 list models            // model paths and bone counts
@@ -134,9 +140,15 @@ mirv_agr2 stop                  // остановить запись и пока
                   Эта команда не меняет скорость демо - для управления скоростью воспроизведения 
                   используйте стандартную команду <code>host_framerate</code>.
                 </p>
+                <p>Запись киллфида:</p>
+                <pre><code>mirv_agr2 killfeed 0             // отключить запись киллфида
+mirv_agr2 killfeed 1             // записывать убийства наблюдаемого игрока (по умолчанию)
+mirv_agr2 killfeed 2             // записывать все убийства</code></pre>
+                <p>В режиме <code>1</code> свободная камера без активной цели наблюдения записывает все убийства. Чтобы узнать текущий режим, введите <code>mirv_agr2 killfeed</code> без аргумента.</p>
                 <p>Дополнительные команды:</p>
                 <pre><code>mirv_agr2 help                   // показать полный список команд
-mirv_agr2 status                 // состояние записи, частота кадров и время обработки
+mirv_agr2 status                 // состояние записи, время обработки и счётчики киллфида
+mirv_agr2 debug killfeed [0|1]   // показать статус диагностики или переключить подробный вывод (по умолчанию выключен)
 mirv_agr2 list players           // имена игроков и их модели
 mirv_agr2 list entities          // распознанные игровые объекты
 mirv_agr2 list models            // пути моделей и число костей

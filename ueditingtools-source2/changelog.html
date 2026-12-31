@@ -43,6 +43,28 @@
     <h1>UEditingTools for Source2 — Changelog</h1>
     <div class="release">
       <div class="release-header">
+        <span class="release-version">v1.1.0</span>
+        <span class="release-date">2026-12-31</span>
+      </div>
+      <ul class="release-body">
+        <li><span class="tag tag-added">Added</span> Support for AGR2 v10 and v11 recordings.</li>
+        <li><span class="tag tag-added">Added</span> Import AGR2 v11 killfeed events into Sequencer, with an option to open the KillFeed Editor with the imported events loaded.</li>
+        <li><span class="tag tag-added">Added</span> Use recorded scope state to hide sniper viewmodels and show a scope overlay.</li>
+        <li><span class="tag tag-added">Added</span> Apply rifle zoom FOV, lens opacity, and a weapon-mounted reticle for AUG and SG 553.</li>
+        <li><span class="tag tag-added">Added</span> AGR2 import settings include a Camera Upsample control below Models Scale.</li>
+        <li><span class="tag tag-added">Added</span> WeaponSystem 3.0 integration applies available CS2 weapon presets and adds per-actor and per-shot effect seeds in AGR2, DMX, and both POV workflows.</li>
+        <li><span class="tag tag-changed">Changed</span> Bounds Scale now defaults to 1.5. DMX and Custom POV use the configured value directly, and the old default of 50 is migrated once.</li>
+        <li><span class="tag tag-changed">Changed</span> AGR2 camera import skips redundant focal-length keys while preserving zoom timing and interpolation.</li>
+        <li><span class="tag tag-fixed">Fixed</span> DMX and AGR2 warn about an occupied Level Sequence destination before parsing or importing the recording.</li>
+        <li><span class="tag tag-fixed">Fixed</span> AGR2 tracks with IDs above the signed 32-bit limit now import on Unreal Engine 5.9.</li>
+        <li><span class="tag tag-fixed">Fixed</span> First-person keychains follow the weapon's visibility, and third-person keychains go into the third-person controller group.</li>
+        <li><span class="tag tag-fixed">Fixed</span> The Time Remap helper resolves relative destination paths beside the open sequence and reports invalid or failed asset creation.</li>
+        <li><span class="tag tag-fixed">Fixed</span> BPM markers apply the selected custom colors in Sequencer.</li>
+        <li><span class="tag tag-removed">Removed</span> AGR2 import no longer generates a separate Viewmodel Movement Data asset.</li>
+      </ul>
+    </div>
+    <div class="release">
+      <div class="release-header">
         <span class="release-version">v1.0.3</span>
         <span class="release-date">2026-12-15</span>
       </div>

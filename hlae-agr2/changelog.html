@@ -22,6 +22,8 @@
     .release-body li { margin-bottom: 6px; list-style: none; position: relative; padding-left: 74px; }
     .tag { position: absolute; left: 0; top: 4px; display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 0; border-radius: 4px; width: 64px; text-align: center; }
     .tag-added { background: var(--docs-success-bg); border: 1px solid var(--docs-success-border); color: var(--docs-success); }
+    .tag-changed { background: var(--docs-panel); border: 1px solid var(--docs-warning); color: var(--docs-warning); }
+    .tag-fixed, .tag-improved { background: var(--docs-panel); border: 1px solid var(--docs-accent); color: var(--docs-accent); }
     footer { text-align: center; color: var(--docs-subtle); font-size: 13px; padding: 40px 20px; }
   </style>
 </head>
@@ -37,6 +39,20 @@
   </header>
   <main>
     <h1>HLAE AGR2 Fork — Changelog</h1>
+    <div class="release">
+      <div class="release-header">
+        <span class="release-version">v1.1.0</span>
+        <span class="release-date">2026-12-27</span>
+      </div>
+      <ul class="release-body">
+        <li><span class="tag tag-changed">Changed</span>Update the fork to HLAE 2.194.0.0.</li>
+        <li><span class="tag tag-added">Added</span>AGR2 v11 records killfeed events with player names, teams, weapons, and kill modifiers.</li>
+        <li><span class="tag tag-added">Added</span>Record the observed player's first-person scope state for use in editing tools.</li>
+        <li><span class="tag tag-added">Added</span>Optional entity diagnostics report skipped tracks and capture timings in a separate TSV file.</li>
+        <li><span class="tag tag-fixed">Fixed</span>Capture players and world weapons in high entity slots, including those found in some Perfect World demos.</li>
+        <li><span class="tag tag-improved">Improved</span>Reduce the time spent classifying models during AGR2 recording.</li>
+      </ul>
+    </div>
     <div class="release">
       <div class="release-header">
         <span class="release-version">v1.0.0</span>

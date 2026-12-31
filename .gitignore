@@ -3,3 +3,7 @@
 /preview.cmd
 /preview.py
 /s2resourcekit/
+/publish.local.json
+/publish.ps1
+/publish.cmd
+/AGENTS.md

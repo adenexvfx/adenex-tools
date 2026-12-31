@@ -23,22 +23,22 @@
       <div class="hero-name">UEditingTools S2</div>
       <div class="hero-meta">
         <span class="badge badge-type"><span class="lang-ru">Плагин Unreal Engine</span><span class="lang-en">Unreal Engine Plugin</span></span>
-        <span class="badge badge-version" data-update-version>v1.0.3</span>
+        <span class="badge badge-version" data-update-version>v1.1.0</span>
         <span class="badge badge-size" id="file-size-badge" data-update-size>45.4 MB</span>
       </div>
       <div class="hero-desc">
         <span class="lang-ru"
           >Плагин Unreal Editor для импорта записей Counter-Strike 2 в Level Sequence. Поддерживает DMX и AGR2, создание AutoPOV и Manual POV,
-          редактирование камеры, а также инструменты Time Remap и BPM для Sequencer.</span
+          редактирование камеры, создание KillFeed, а также инструменты Time Remap и BPM для Sequencer.</span
         >
         <span class="lang-en"
           >An Unreal Editor plugin for importing Counter-Strike 2 recordings into Level Sequences. It supports DMX and AGR2, AutoPOV and Manual POV
-          creation, camera editing, and Time Remap and BPM tools for Sequencer.</span
+          creation, camera editing, KillFeed, and Time Remap and BPM tools for Sequencer.</span
         >
       </div>
       <div class="actions">
         <a class="btn btn-primary" id="download-btn" href="https://disk.yandex.ru/d/SKUzBBWIT7oOMQ" data-update-download><span class="lang-ru" id="dl-label-ru">Скачать<span data-update-source> (Yandex Disk)</span></span><span class="lang-en" id="dl-label-en">Download<span data-update-source> (Yandex Disk)</span></span></a>
-        <a class="btn btn-primary" id="download-btn-2" href="https://disk.yandex.ru/d/AG9JLy_9ZpsM7Q" data-update-download="content"><span class="lang-ru">Скачать Content Pack (<span data-update-version="content">v1.1</span>)<span data-update-source hidden></span></span><span class="lang-en">Download Content Pack (<span data-update-version="content">v1.1</span>)<span data-update-source hidden></span></span></a>
+        <a class="btn btn-primary" id="download-btn-2" href="https://disk.yandex.ru/d/AG9JLy_9ZpsM7Q" data-update-download="content"><span class="lang-ru">Скачать Content Pack (<span data-update-version="content">v1.2</span>)<span data-update-source hidden></span></span><span class="lang-en">Download Content Pack (<span data-update-version="content">v1.2</span>)<span data-update-source hidden></span></span></a>
         <a class="btn btn-secondary" href="changelog.html">Changelog</a>
       </div>
       <div class="hero-img">
@@ -59,9 +59,10 @@
                     а также расставляет ключи эффектов взрывов и выстрелов (если доступен ассет Weapon System).</li>
                   <li><strong>Auto POV.</strong> Автоматически строит сцену от первого лица по данным выбранного игрока и его экипировке из <code>.dem</code> файлов.</li>
                   <li><strong>Manual POV.</strong> Позволяет вручную создать viewmodel и добавить нужные анимации.</li>
+                  <li><strong>KillFeed.</strong> Добавляет ленту убийств с автоматическим импортом событий из AGR2 или ручным редактированием и настройкой внешнего вида.</li>
                   <li><strong>Инструменты монтажа и камеры.</strong> Настраивает смещения и фокусное расстояние камеры, создаёт Time Remap sequence для управления скоростью и расставляет BPM-маркеры на таймлайне.</li>
                 </ul>
-                <p class="content-note">Для работы большинства инструментов плагина требуется отдельный пакет ассетов <strong>Content Pack <span data-update-version="content">v1.1</span></strong>.</p>
+                <p class="content-note">Для работы большинства инструментов плагина требуется отдельный пакет ассетов <strong>Content Pack <span data-update-version="content">v1.2</span></strong>.</p>
               </div>
               <div class="lang-en">
                 <ul>
@@ -69,9 +70,10 @@
                   <li><strong>Sequencer scene assembly.</strong> Adds player, weapon, grenade, and camera animations to a Level Sequence, and places keys for explosion and gunshot effects (if the Weapon System asset is available).</li>
                   <li><strong>Auto POV.</strong> Automatically builds a first-person scene from a selected player's data and equipment in <code>.dem</code> files.</li>
                   <li><strong>Manual POV.</strong> Lets you manually spawn a viewmodel and add the animations you need.</li>
+                  <li><strong>KillFeed.</strong> Adds a kill feed with automatic event import from AGR2 or manual editing and appearance customization.</li>
                   <li><strong>Editing and camera tools.</strong> Adjusts camera offsets and focal length, creates a Time Remap sequence for speed control, and places BPM markers on the timeline.</li>
                 </ul>
-                <p class="content-note">Most plugin tools require a separate <strong>Content Pack <span data-update-version="content">v1.1</span></strong> asset bundle.</p>
+                <p class="content-note">Most plugin tools require a separate <strong>Content Pack <span data-update-version="content">v1.2</span></strong> asset bundle.</p>
               </div>
             </div>
           </div>
@@ -87,11 +89,12 @@
                     <strong>Unreal Engine 5.8</strong> и включённые плагины: UEditingTools_S2, <a href="../pytoolkit/">PyToolkit</a>.
                   </li>
                   <li>
-                    <strong>Пакет контента (Content Pack <span data-update-version="content">v1.1</span>):</strong> имеет размер около 5 ГБ и содержит общие для инструментов ассеты: скелеты и меши CS2, их текстуры,
+                    <strong>Пакет контента (Content Pack <span data-update-version="content">v1.2</span>):</strong> имеет размер около 5 ГБ и содержит общие для инструментов ассеты: скелеты и меши CS2, их текстуры,
                     таблицы и Blueprint-ассеты. Он вынесен в отдельный архив и обновляется гораздо реже самого плагина. Кнопка для скачивания выше.
                   </li>
                   <li><strong>Для DMX:</strong> DMX файл из Source Filmmaker и парсер <code>.dem</code> файлов <a href="https://disk.yandex.ru/d/Sq43Ee_XhHsFFg">cs2parser.exe</a>.</li>
                   <li><strong>Для AGR2:</strong> запись <code>.agr2</code>, сделанная с помощью <a href="../hlae-agr2/">форка HLAE</a>.</li>
+                  <li><strong>Для KillFeed:</strong> актуальный PyToolkit и полный набор ассетов KillFeed. Для автоматического импорта событий нужна запись AGR2 версии 11 или новее, содержащая события убийств.</li>
                   <li><strong>Для AutoPOV:</strong> <code>.dem</code> файл и <a href="https://disk.yandex.ru/d/Sq43Ee_XhHsFFg">cs2parser.exe</a>.</li>
                 </ul>
                 <p class="content-note">После установки пакета убедитесь, что его ассеты отображаются в <strong>Content Browser</strong>.</p>
@@ -99,9 +102,10 @@
               <div class="lang-en">
                 <ul>
                   <li><strong>Unreal Engine 5.8</strong> with the <code>UEditingTools_S2</code> and <a href="../pytoolkit/">PyToolkit</a> plugins enabled.</li>
-                  <li><strong>Content Pack <span data-update-version="content">v1.1</span>:</strong> approximately 5 GB. It contains shared assets used by the tools: CS2 skeletons and meshes, their textures, DataTables, and Blueprint assets. The pack is a separate archive and is updated much less often than the plugin. Use the download button above.</li>
+                  <li><strong>Content Pack <span data-update-version="content">v1.2</span>:</strong> approximately 5 GB. It contains shared assets used by the tools: CS2 skeletons and meshes, their textures, DataTables, and Blueprint assets. The pack is a separate archive and is updated much less often than the plugin. Use the download button above.</li>
                   <li><strong>For DMX:</strong> a DMX file from Source Filmmaker, and <a href="https://disk.yandex.ru/d/Sq43Ee_XhHsFFg">cs2parser.exe</a> to parse <code>.dem</code> files.</li>
                   <li><strong>For AGR2:</strong> an <code>.agr2</code> recording made with the <a href="../hlae-agr2/">HLAE fork</a>.</li>
+                  <li><strong>For KillFeed:</strong> an up-to-date PyToolkit and the complete set of KillFeed assets. Automatic event import requires an AGR2 recording of version 11 or later that contains kill events.</li>
                   <li><strong>For AutoPOV:</strong> a <code>.dem</code> file and <a href="https://disk.yandex.ru/d/Sq43Ee_XhHsFFg">cs2parser.exe</a>.</li>
                 </ul>
                 <p class="content-note">After installing the pack, make sure its assets are visible in the <strong>Content Browser</strong>.</p>
@@ -130,8 +134,8 @@
 
                 <h6>2. Установите Content Pack</h6>
                 <ol>
-                  <li>Скачайте <a href="https://disk.yandex.ru/d/AG9JLy_9ZpsM7Q" data-update-download="content">Content Pack <span data-update-version="content">v1.1</span></a>.</li>
-                  <li>Скопируйте содержимое архива Content Pack <span data-update-version="content">v1.1</span> в папку <code>Content</code> вашего проекта (например, <code>D:\YourProject\Content\</code>).</li>
+                  <li>Скачайте <a href="https://disk.yandex.ru/d/AG9JLy_9ZpsM7Q" data-update-download="content">Content Pack <span data-update-version="content">v1.2</span></a>.</li>
+                  <li>Скопируйте содержимое архива Content Pack <span data-update-version="content">v1.2</span> в папку <code>Content</code> вашего проекта (например, <code>D:\YourProject\Content\</code>).</li>
                 </ol>
                 <div class="section-img"><img src="img/install-folders.png" alt="" /></div>
 
@@ -167,8 +171,8 @@
 
                 <h6>2. Install the Content Pack</h6>
                 <ol>
-                  <li>Download <a href="https://disk.yandex.ru/d/AG9JLy_9ZpsM7Q" data-update-download="content">Content Pack <span data-update-version="content">v1.1</span></a>.</li>
-                  <li>Copy the contents of the Content Pack <span data-update-version="content">v1.1</span> archive into your project's <code>Content</code> folder (e.g., <code>D:\YourProject\Content\</code>).</li>
+                  <li>Download <a href="https://disk.yandex.ru/d/AG9JLy_9ZpsM7Q" data-update-download="content">Content Pack <span data-update-version="content">v1.2</span></a>.</li>
+                  <li>Copy the contents of the Content Pack <span data-update-version="content">v1.2</span> archive into your project's <code>Content</code> folder (e.g., <code>D:\YourProject\Content\</code>).</li>
                 </ol>
                 <div class="section-img"><img src="img/install-folders.png" alt="" /></div>
 
@@ -192,7 +196,7 @@
           </div>
           <div class="accordion-item">
             <button class="accordion-header" onclick="toggleAccordion(this)">
-              <span class="lang-en">Content Pack (<span data-update-version="content">v1.1</span>)</span><span class="lang-ru">Пакет контента (Content Pack <span data-update-version="content">v1.1</span>)</span>
+              <span class="lang-en">Content Pack (<span data-update-version="content">v1.2</span>)</span><span class="lang-ru">Пакет контента (Content Pack <span data-update-version="content">v1.2</span>)</span>
               <span class="chevron">&#9654;</span>
             </button>
             <div class="accordion-body">
@@ -221,6 +225,7 @@
                     <tr><td><code>/Game/CSGO2/textures/</code></td><td>Текстуры персонажей и оружия, общие материалы и графика интерфейса Panorama.</td></tr>
                     <tr><td><code>/Game/CSGO2/textures/patches/</code></td><td>Здесь лежат текстуры патчей, небольших нашивок на форме агентов. Их можно применить к любому агенту, включив необходимые переключатели в Material Instance.</td></tr>
                     <tr><td><code>/Game/Blueprints/</code></td><td>Blueprint-ассеты <code>BP_ViewModeController</code>, <code>BP_Viewmode_GlobalSwitcher</code>.</td></tr>
+                    <tr><td><code>/Game/Blueprints/KillFeed/</code></td><td>Редактор KillFeed, виджеты, изображения, шрифты и ассеты событий и стиля.</td></tr>
                     <tr><td><code>/Game/FX/</code></td><td>Таблица <code>DT_FXPath</code> содержит системы Niagara и Cascade для взрывов и огня гранат, дыма и взрывов C4. Эффекты гранат доступны при импорте DMX и AGR2.</td></tr>
                     <tr><td><code>/Game/MasterMaterial/</code></td><td>Основные материалы проекта, Material Functions и общие текстуры для материалов персонажей и оружия.</td></tr>
                     <tr><td><code>/Game/PhysicalMaterials/</code></td><td>Physical Material-ассеты.</td></tr>
@@ -277,6 +282,7 @@
                     <tr><td><code>/Game/CSGO2/textures/</code></td><td>Character and weapon textures, shared material textures, and Panorama interface graphics.</td></tr>
                     <tr><td><code>/Game/CSGO2/textures/patches/</code></td><td>This folder contains patch textures: small badges worn on agent uniforms. They can be applied to any agent by enabling the corresponding switches in the Material Instance.</td></tr>
                     <tr><td><code>/Game/Blueprints/</code></td><td>Blueprint assets <code>BP_ViewModeController</code>, <code>BP_Viewmode_GlobalSwitcher</code>.</td></tr>
+                    <tr><td><code>/Game/Blueprints/KillFeed/</code></td><td>The KillFeed editor, widgets, images, fonts, and event and style assets.</td></tr>
                     <tr><td><code>/Game/FX/</code></td><td>The <code>DT_FXPath</code> DataTable contains Niagara and Cascade systems for grenade fire and explosions, smoke, and C4 blasts. Grenade effects are available with both DMX and AGR2 imports.</td></tr>
                     <tr><td><code>/Game/MasterMaterial/</code></td><td>Shared project master materials, Material Functions, and common textures used by character and weapon materials.</td></tr>
                     <tr><td><code>/Game/PhysicalMaterials/</code></td><td>Physical Material assets.</td></tr>
@@ -338,7 +344,7 @@
                 <h6>Что импортируется</h6>
                 <ul>
                   <li><strong>DMX</strong>: данные записи, модели и их анимации.</li>
-                  <li><strong>AGR2</strong>: треки игроков и предметов, камера и игровые события из записи.</li>
+                  <li><strong>AGR2</strong>: треки игроков и предметов, камера и игровые события из записи. Если запись содержит события убийств, их можно импортировать в KillFeed.</li>
                 </ul>
               </div>
               <div class="lang-en">
@@ -353,7 +359,7 @@
                 <h6>What gets imported</h6>
                 <ul>
                   <li><strong>DMX</strong>: recording data, models, and animations.</li>
-                  <li><strong>AGR2</strong>: player and item tracks, camera, and game events from the recording.</li>
+                  <li><strong>AGR2</strong>: player and item tracks, camera, and game events from the recording. If the recording contains kill events, they can be imported into KillFeed.</li>
                 </ul>
               </div>
             </div>
@@ -399,6 +405,8 @@
                     партиклов (<code>Niagara</code> или <code>Cascade</code>).
                   </li>
                 </ul>
+                <h6>KillFeed</h6>
+                <p>В настройках импорта AGR2 можно включить автоматическое создание KillFeed и его добавление в Sequencer. Подробнее — в разделе <strong>KillFeed</strong> ниже.</p>
                 <h6>Настройки Custom POV</h6>
                 <p>
                   Здесь настраивается <strong>Animation Style</strong> (<code>Classic</code> или <code>AnimGraph2</code>), спавн камеры и
@@ -438,11 +446,184 @@
                     particle style (<code>Niagara</code> or <code>Cascade</code>).
                   </li>
                 </ul>
+                <h6>KillFeed</h6>
+                <p>The AGR2 import settings let you enable automatic KillFeed creation and add it to Sequencer. See the <strong>KillFeed</strong> section below for details.</p>
                 <h6>Custom POV settings</h6>
                 <p>
                   Configure the <strong>Animation Style</strong> (<code>Classic</code> or <code>AnimGraph2</code>), camera and viewmodel spawning, as
                   well as recoil and firing animation behavior.
                 </p>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              <span class="lang-en">KillFeed</span><span class="lang-ru">KillFeed</span>
+              <span class="chevron">&#9654;</span>
+            </button>
+            <div class="accordion-body">
+              <div class="lang-ru">
+                <p>KillFeed позволяет добавить в синематик ленту убийств, настроить её внешний вид и синхронизировать с воспроизведением сцены. События можно автоматически импортировать из записи AGR2 или создать вручную.</p>
+                <h6>Запуск</h6>
+                <p>KillFeed входит в состав Content Pack (v1.2) и не требует отдельной установки.</p>
+                <p>Откройте папку <code>/Game/Blueprints/KillFeed/</code> в Content Browser, нажмите правой кнопкой мыши на <code>EUW_AGR2_KillFeedEditor</code> и выберите <strong>Run Editor Utility Widget</strong>.</p>
+
+                <h6>Автоматический импорт</h6>
+                <p>Если запись AGR2 (версия 11 или новее) содержит события убийств, плагин может автоматически создать KillFeed и добавить его в Sequencer. Имена игроков, команды, оружие, время событий и доступные дополнительные данные берутся из записи.</p>
+                <p>Ассет событий сохраняется рядом с Level Sequence. Например, для секвенции <code>Recording</code> создаётся <code>Recording_KillFeed</code>. При повторном импорте уже существующие события и настройки контроллера сохраняются, поэтому внесённые вручную изменения не теряются.</p>
+                <p>Для старых записей AGR2 без событий убийств и записей из других источников KillFeed можно собрать вручную.</p>
+
+                <h6>Работа с событиями</h6>
+                <p>На вкладке <strong>Events</strong> находятся форма добавления событий, превью KillFeed и список всех событий.</p>
+                <div class="section-img"><img src="img/killfeed-events.png" alt="Скриншот: вкладка Events" onerror="const note = document.createElement('p'); note.className = 'content-note'; note.textContent = this.alt + ' — ' + this.getAttribute('src'); this.replaceWith(note);" /></div>
+                <p><strong>Добавление события:</strong></p>
+                <ol>
+                  <li>Укажите имена и команды атакующего и жертвы.</li>
+                  <li>Если есть ассистент, включите его и укажите имя и команду.</li>
+                  <li>Выберите оружие и нужные признаки события, например Headshot, No Scope или Through Smoke.</li>
+                  <li>Задайте время события.</li>
+                  <li>Нажмите <strong>Add Entry</strong>.</li>
+                </ol>
+                <p>Чтобы изменить событие, нажмите на значок редактирования в списке, внесите изменения и нажмите <strong>Update Entry</strong>. Значок корзины удаляет отдельное событие, а <strong>Clear All</strong> очищает весь список.</p>
+                <p><strong>Синхронизация с Sequencer.</strong> Откройте нужный Level Sequence и включите <strong>Live</strong>. Превью будет обновляться при воспроизведении и перемотке сцены. Стрелки рядом с <strong>Sequencer Time</strong> позволяют перейти к предыдущему или следующему событию.</p>
+
+                <h6>Настройка внешнего вида</h6>
+                <p>На вкладке <strong>Appearance</strong> можно настроить:</p>
+                <ul>
+                  <li>масштаб и положение KillFeed на экране, направление появления записей, расстояние между ними и их максимальное количество;</li>
+                  <li>шрифт, размер текста, расстояние между буквами и тень;</li>
+                  <li>цвета команд, фон, обводку и выделение отдельных записей;</li>
+                  <li>время отображения и анимацию записей.</li>
+                </ul>
+                <div class="section-img"><img src="img/killfeed-appearance.png" alt="Скриншот: вкладка Appearance" onerror="const note = document.createElement('p'); note.className = 'content-note'; note.textContent = this.alt + ' — ' + this.getAttribute('src'); this.replaceWith(note);" /></div>
+                <p class="content-note">
+                  При значении <strong>Entry Lifetime = -1</strong> записи не исчезают со временем.
+                  Значение <strong>Max Entries = -1</strong> снимает ограничение на количество отображаемых записей.
+                  Если оба параметра равны -1, все события остаются на экране после их появления.
+                </p>
+                <p>Изменения можно оценить в превью. Внешний вид хранится отдельно от событий: KillFeed использует один общий стиль, который можно менять и сохранять.</p>
+
+                <h6>Сохранение и загрузка</h6>
+                <table class="content-pack-table">
+                  <thead><tr><th>Кнопка</th><th>Что делает</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Load Events</strong></td><td>Открывает ранее сохранённый набор событий.</td></tr>
+                    <tr><td><strong>Save Events</strong></td><td>Сохраняет текущий список событий. При первом сохранении выберите папку и имя ассета; при следующих сохранениях обновляется тот же ассет.</td></tr>
+                    <tr><td><strong>Save Style</strong></td><td>Сохраняет внешний вид KillFeed, перезаписывая общий стиль. Отдельные стили не создаются.</td></tr>
+                    <tr><td><strong>Add to Sequence</strong></td><td>Добавляет KillFeed в открытую секвенцию или обновляет уже добавленный контроллер.</td></tr>
+                  </tbody>
+                </table>
+                <p>События удобно хранить рядом с соответствующим Level Sequence. Изменения общего стиля применяются ко всем секвенциям, которые его используют.</p>
+
+                <h6>Использование в Sequencer</h6>
+                <p>Откройте нужный Level Sequence, сохраните события и стиль, затем нажмите <strong>Add to Sequence</strong>. В Sequencer появится контроллер KillFeed с выбранными событиями, общим стилем и треком времени.</p>
+                <div class="section-img"><img src="img/killfeed-sequencer.png" alt="Скриншот: KillFeed в Sequencer" onerror="const note = document.createElement('p'); note.className = 'content-note'; note.textContent = this.alt + ' — ' + this.getAttribute('src'); this.replaceWith(note);" /></div>
+                <p>KillFeed привязан ко времени секвенции: при воспроизведении появляются нужные записи, а при перемотке назад более поздние события исчезают. После сохранения Level Sequence окно KillFeed Editor можно закрыть — KillFeed продолжит работать в режиме Play (PIE) и при рендеринге.</p>
+                <p class="content-note">
+                  KillFeed отображается в режимах Play (PIE), Simulate и при рендеринге.
+                  В обычном режиме редактора он не виден во Viewport.
+                  Для просмотра и редактирования событий без запуска сцены используйте
+                  превью в KillFeed Editor.
+                </p>
+
+                <h6>Рендеринг</h6>
+                <p>Чтобы KillFeed попал в итоговые кадры при использовании Movie Render Graph:</p>
+                <ol>
+                  <li>Добавьте ноду <strong>UI Renderer</strong> в ту же ветку рендера, что и изображение сцены.</li>
+                  <li>Включите <strong>Composite Onto Final Image</strong>, чтобы наложить KillFeed на итоговое изображение.</li>
+                  <li>Запустите рендеринг.</li>
+                </ol>
+                <div class="section-img"><img src="img/killfeed-render-setup.png" alt="Скриншот: настройка UI Renderer в Movie Render Graph" onerror="const note = document.createElement('p'); note.className = 'content-note'; note.textContent = this.alt + ' — ' + this.getAttribute('src'); this.replaceWith(note);" /></div>
+                <p>Без UI Renderer KillFeed может быть виден в окне Render Preview, но в сохранённых кадрах его не будет. Если нужен отдельный слой интерфейса для последующего монтажа, отключите <strong>Composite Onto Final Image</strong>.</p>
+                <div class="section-img"><img src="img/killfeed-render-result.png" alt="Скриншот: KillFeed в итоговом кадре" onerror="const note = document.createElement('p'); note.className = 'content-note'; note.textContent = this.alt + ' — ' + this.getAttribute('src'); this.replaceWith(note);" /></div>
+
+                <h6>Возможные проблемы</h6>
+                <ul>
+                  <li><strong>Редактор не открывается или показывает ошибку.</strong> Проверьте расположение ассетов, полноту скопированных файлов и версию PyToolkit.</li>
+                  <li><strong>При импорте не появились события.</strong> Проверьте версию AGR2 и наличие событий убийств в записи. При необходимости события можно добавить вручную.</li>
+                  <li><strong>KillFeed не виден в сохранённых кадрах.</strong> Проверьте наличие UI Renderer и настройку Composite Onto Final Image.</li>
+                </ul>
+              </div>
+              <div class="lang-en">
+                <p>KillFeed lets you add a kill feed to your cinematic, customize its appearance, and sync it with scene playback. Events can be imported automatically from an AGR2 recording or created manually.</p>
+                <h6>Launching</h6>
+                <p>KillFeed is included in the Content Pack (v1.2) and does not require a separate installation.</p>
+                <p>Open <code>/Game/Blueprints/KillFeed/</code> in the Content Browser, right-click <code>EUW_AGR2_KillFeedEditor</code>, and select <strong>Run Editor Utility Widget</strong>.</p>
+
+                <h6>Automatic import</h6>
+                <p>If an AGR2 recording (version 11 or later) contains kill events, the plugin can automatically create a KillFeed and add it to Sequencer. Player names, teams, weapons, event times, and any available extra details are taken from the recording.</p>
+                <p>The event asset is saved next to the Level Sequence. For example, a sequence named <code>Recording</code> gets a <code>Recording_KillFeed</code> asset. Reimporting keeps existing events and controller settings, so manual edits are preserved.</p>
+                <p>For older AGR2 recordings without kill events or recordings from other sources, you can build the KillFeed manually.</p>
+
+                <h6>Working with events</h6>
+                <p>The <strong>Events</strong> tab contains the event form, a KillFeed preview, and the complete list of events.</p>
+                <div class="section-img"><img src="img/killfeed-events.png" alt="Screenshot: Events tab" onerror="const note = document.createElement('p'); note.className = 'content-note'; note.textContent = this.alt + ' — ' + this.getAttribute('src'); this.replaceWith(note);" /></div>
+                <p><strong>Adding an event:</strong></p>
+                <ol>
+                  <li>Enter the attacker and victim names and select their teams.</li>
+                  <li>If there is an assister, enable the option and enter their name and team.</li>
+                  <li>Choose the weapon and event modifiers, such as Headshot, No Scope, or Through Smoke.</li>
+                  <li>Set the event time.</li>
+                  <li>Click <strong>Add Entry</strong>.</li>
+                </ol>
+                <p>To edit an event, click its edit icon in the list, make your changes, and click <strong>Update Entry</strong>. The trash icon deletes a single event, while <strong>Clear All</strong> clears the entire list.</p>
+                <p><strong>Syncing with Sequencer.</strong> Open the Level Sequence you want to work on and enable <strong>Live</strong>. The preview updates as you play or scrub through the scene. Use the arrows next to <strong>Sequencer Time</strong> to jump to the previous or next event.</p>
+
+                <h6>Customizing the appearance</h6>
+                <p>In the <strong>Appearance</strong> tab, you can adjust:</p>
+                <ul>
+                  <li>the scale and screen position, entry direction, spacing, and maximum number of visible entries;</li>
+                  <li>the font, text size, letter spacing, and shadow;</li>
+                  <li>team colors, background, border, and entry highlighting;</li>
+                  <li>entry display duration and animation.</li>
+                </ul>
+                <div class="section-img"><img src="img/killfeed-appearance.png" alt="Screenshot: Appearance tab" onerror="const note = document.createElement('p'); note.className = 'content-note'; note.textContent = this.alt + ' — ' + this.getAttribute('src'); this.replaceWith(note);" /></div>
+                <p class="content-note">
+                  Setting <strong>Entry Lifetime = -1</strong> prevents entries from expiring.
+                  Setting <strong>Max Entries = -1</strong> removes the limit on the number of displayed entries.
+                  When both parameters are set to -1, all events remain visible once they appear.
+                </p>
+                <p>Use the preview to see your changes. Appearance is stored separately from events: KillFeed uses one shared style that you can edit and save.</p>
+
+                <h6>Saving and loading</h6>
+                <table class="content-pack-table">
+                  <thead><tr><th>Button</th><th>What it does</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Load Events</strong></td><td>Opens a previously saved set of events.</td></tr>
+                    <tr><td><strong>Save Events</strong></td><td>Saves the current event list. Choose a folder and asset name the first time you save; later saves update the same asset.</td></tr>
+                    <tr><td><strong>Save Style</strong></td><td>Saves the KillFeed appearance by overwriting the shared style. It does not create separate styles.</td></tr>
+                    <tr><td><strong>Add to Sequence</strong></td><td>Adds KillFeed to the open sequence or updates its existing controller.</td></tr>
+                  </tbody>
+                </table>
+                <p>Keep event assets next to their corresponding Level Sequences. Changes to the shared style apply to all sequences that use it.</p>
+
+                <h6>Using KillFeed in Sequencer</h6>
+                <p>Open the Level Sequence you want to work on, save your events and style, then click <strong>Add to Sequence</strong>. A KillFeed controller appears in Sequencer with the selected events, the shared style, and a time track.</p>
+                <div class="section-img"><img src="img/killfeed-sequencer.png" alt="Screenshot: KillFeed in Sequencer" onerror="const note = document.createElement('p'); note.className = 'content-note'; note.textContent = this.alt + ' — ' + this.getAttribute('src'); this.replaceWith(note);" /></div>
+                <p>KillFeed follows the sequence timeline: entries appear during playback, and later events disappear when you scrub backward. After saving the Level Sequence, you can close the KillFeed Editor — the feed continues to work in Play mode (PIE) and during rendering.</p>
+                <p class="content-note">
+                  KillFeed is visible in Play (PIE) and Simulate modes, as well as during rendering.
+                  It is not displayed in the Viewport in normal editor mode.
+                  To preview and edit events without running the scene,
+                  use the preview in the KillFeed Editor.
+                </p>
+                <h6>Rendering</h6>
+                <p>To include KillFeed in the final frames when using Movie Render Graph:</p>
+                <ol>
+                  <li>Add a <strong>UI Renderer</strong> node to the same render branch as the scene image.</li>
+                  <li>Enable <strong>Composite Onto Final Image</strong> to overlay the KillFeed on the final image.</li>
+                  <li>Start rendering.</li>
+                </ol>
+                <div class="section-img"><img src="img/killfeed-render-setup.png" alt="Screenshot: UI Renderer setup in Movie Render Graph" onerror="const note = document.createElement('p'); note.className = 'content-note'; note.textContent = this.alt + ' — ' + this.getAttribute('src'); this.replaceWith(note);" /></div>
+                <p>Without UI Renderer, KillFeed may appear in the Render Preview window but will not be present in the saved frames. If you want a separate UI layer for compositing later, disable <strong>Composite Onto Final Image</strong>.</p>
+                <div class="section-img"><img src="img/killfeed-render-result.png" alt="Screenshot: KillFeed in the final frame" onerror="const note = document.createElement('p'); note.className = 'content-note'; note.textContent = this.alt + ' — ' + this.getAttribute('src'); this.replaceWith(note);" /></div>
+
+                <h6>Troubleshooting</h6>
+                <ul>
+                  <li><strong>The editor does not open or shows an error.</strong> Check the asset locations, make sure all required files were copied, and check the PyToolkit version.</li>
+                  <li><strong>No events appeared after importing.</strong> Check the AGR2 version and whether the recording contains kill events. You can add events manually if needed.</li>
+                  <li><strong>KillFeed is missing from the saved frames.</strong> Check that UI Renderer is present and Composite Onto Final Image is enabled.</li>
+                </ul>
               </div>
             </div>
           </div>
@@ -627,6 +808,7 @@
               <div class="lang-ru">
                 <h6>Что создаёт импорт</h6>
                 <p>Level Sequence и анимационные ассеты. В Sequencer вы увидите выбранные модели с их анимациями, камеру и игровые события из записи.</p>
+                <p>При импорте событий KillFeed рядом с Level Sequence создаётся ассет событий, а в Sequencer добавляется контроллер KillFeed. События можно открыть и отредактировать в KillFeed Editor.</p>
                 <h6>Эффекты оружия и гранат: DMX и AGR2</h6>
                 <p>Включите <strong>Use Weapon System</strong>, чтобы добавить эффекты выстрелов при импорте DMX и AGR2. Плагин создаст акторы <strong>WeaponSystem</strong> в Sequencer и привяжет эффекты к моментам выстрелов.</p>
                 <p><strong>Import Particles For Grenades</strong> добавляет взрывы, дым и огонь гранат при импорте DMX и AGR2.</p>
@@ -649,6 +831,7 @@
               <div class="lang-en">
                 <h6>What the import creates</h6>
                 <p>A Level Sequence and animation assets. In Sequencer, you will see the selected models and their animations, along with the camera and game events from the recording.</p>
+                <p>When KillFeed events are imported, an event asset is created next to the Level Sequence and a KillFeed controller is added to Sequencer. You can open and edit those events in the KillFeed Editor.</p>
                 <h6>Weapon and grenade effects: DMX and AGR2</h6>
                 <p>With <strong>Use Weapon System</strong> enabled, both DMX and AGR2 imports add <strong>WeaponSystem</strong> actors to Sequencer and place shot effects at the right moments.</p>
                 <p><strong>Import Particles For Grenades</strong> adds grenade explosions, smoke, and fire to both DMX and AGR2 imports.</p>
