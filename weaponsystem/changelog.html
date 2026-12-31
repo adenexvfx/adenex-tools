@@ -24,6 +24,7 @@
     .release-body li { margin-bottom: 6px; list-style: none; position: relative; padding-left: 74px; }
     .tag { position: absolute; left: 0; top: 4px; display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 0; border-radius: 4px; width: 64px; text-align: center; }
     .tag-added   { background: var(--docs-success-bg); border: 1px solid var(--docs-success-border); color: var(--docs-success); }
+    .tag-improved { background: var(--docs-success-bg); border: 1px solid var(--docs-success-border); color: var(--docs-success); }
     .tag-fixed   { background: var(--docs-color-0d1b36); border: 1px solid var(--docs-accent-strong); color: var(--docs-accent); }
     .tag-changed { background: var(--docs-color-2b1d00); border: 1px solid var(--docs-color-9e6a03); color: var(--docs-warning); }
     .tag-removed { background: var(--docs-color-2b0a0a); border: 1px solid var(--docs-color-6e1a1a); color: var(--docs-danger); }
@@ -42,6 +43,31 @@
   </header>
   <main>
     <h1>Weapon System — Changelog</h1>
+    <div class="release">
+      <div class="release-header">
+        <span class="release-version">v3.0</span>
+        <span class="release-date">2026-12-27</span>
+      </div>
+      <ul class="release-body">
+        <li><span class="tag tag-added">Added</span>Smooth Niagara ribbon tracers with controls for color, width, lifetime, spawn spacing, and maximum lifetime.</li>
+        <li><span class="tag tag-added">Added</span>35 optional CS2 weapon presets, with a button to apply a preset to an existing WeaponSystem instance.</li>
+        <li><span class="tag tag-added">Added</span>Configurable shell ejection delay to sync casings with weapon animations.</li>
+        <li><span class="tag tag-added">Added</span>Repeatable effect selection with Effects Seed and per-shot Shot Event Seed, plus automatic shot-counter fallback.</li>
+        <li><span class="tag tag-added">Added</span>Independent random streams for shell motion and impact sounds.</li>
+        <li><span class="tag tag-added">Added</span>Automatic cleanup settings that remove old effects without interrupting active projectiles, shells, or baked data.</li>
+        <li><span class="tag tag-added">Added</span>Separate WeaponSystem activation from mesh visibility for first-person setups.</li>
+        <li><span class="tag tag-changed">Changed</span>Niagara trails now fade naturally after a shot, and tracer lifetimes account for time dilation.</li>
+        <li><span class="tag tag-changed">Changed</span>Reset now removes only temporary actors created by the current WeaponSystem instance.</li>
+        <li><span class="tag tag-changed">Changed</span>Socket discovery preserves manual assignments, and missing shell sockets no longer block other effects.</li>
+        <li><span class="tag tag-changed">Changed</span>Refined shell rotation and spawn offsets, and improved shell cleanup and preset application.</li>
+        <li><span class="tag tag-fixed">Fixed</span>Weapon sound selection and blood decal scale could differ between preview, playback, and baking.</li>
+        <li><span class="tag tag-fixed">Fixed</span>Missing shell impact sounds, shell pitch variation, and decals attaching to hit actors.</li>
+        <li><span class="tag tag-fixed">Fixed</span>Inconsistent muzzle flash transforms and sound bake data accumulating outside Bake Mode.</li>
+        <li><span class="tag tag-fixed">Fixed</span>Several edge cases in time dilation, tracer frequency, invalid shots, and missing references.</li>
+        <li><span class="tag tag-improved">Improved</span>Playback and rendering performance with Niagara component pooling, cached weapon data, and streamlined shell cleanup.</li>
+      </ul>
+    </div>
+
     <div class="release">
       <div class="release-header">
         <span class="release-version">v2.0.1</span>

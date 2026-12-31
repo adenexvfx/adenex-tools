@@ -24,8 +24,8 @@
     <div class="hero-name">Weapon System</div>
     <div class="hero-meta">
       <span class="badge badge-type">Unreal Engine Blueprint</span>
-      <span class="badge badge-version" data-update-version>v2.0.1</span>
-      <span class="badge badge-size" id="file-size-badge" data-update-size>249 MB</span>
+      <span class="badge badge-version" data-update-version>v3.0.0</span>
+      <span class="badge badge-size" id="file-size-badge" data-update-size>378 MB</span>
     </div>
     <div class="hero-desc">
       <span class="lang-ru">Полностью процедурная система оружия для кинематографических рендеров и игр. Добавляйте оружию в Unreal Engine вспышки, гильзы, эффекты попаданий, декали и звук. Встроенный виджет запекает эффекты в Level Sequence.</span>
@@ -41,13 +41,13 @@
     <div class="video-block">
       <div class="video-label"><span class="lang-ru">Установка и использование</span><span class="lang-en">Setup &amp; Usage</span></div>
       <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/V9u-4VPYon4" allowfullscreen loading="lazy"></iframe>
+        <iframe src="https://www.youtube.com/embed/V9u-4VPYon4" title="Weapon System setup and usage" allowfullscreen loading="lazy"></iframe>
       </div>
     </div>
     <div class="section">
       <div class="accordion">
         <div class="accordion-item">
-          <button class="accordion-header" onclick="toggleAccordion(this)">
+          <button class="accordion-header" aria-expanded="false" onclick="toggleAccordion(this)">
             <span class="lang-en">Key Features</span><span class="lang-ru">Основные возможности</span>
             <span class="chevron">&#9654;</span>
           </button>
@@ -59,7 +59,7 @@
                	<li>Поддержка 4 режимов трейсинга: <strong>POV (от первого лица)</strong>, <strong>3rd person</strong>, <strong>AFX Plugin</strong> и <strong>UEditingTools Plugin</strong></li>
                	<li>Система рикошетов с партиклами и звуком</li>
                	<li>Система очередей (Burst fire) — полезно для дробовиков и Glock</li>
-               	<li>Трассеры пуль с настройкой цвета, ширины, масштаба и времени жизни</li>
+               	<li>Niagara Ribbon-трассеры с настройкой цвета, ширины, времени жизни и плотности следа</li>
                	<li>Физически корректные пули — поддержка симуляции физики</li>
                	<li>Импакты и декали на месте попадания с привязкой к<span> </span><strong>физическому материалу</strong><span> </span>(кровь, металл, бетон, дерево, грязь и др.)</li>
                	<li>Брызги крови позади персонажей (декали CS2 включены в пакет)</li>
@@ -76,7 +76,7 @@
                	<li>4 tracing modes: <strong>POV (first-person)</strong>, <strong>3rd person</strong>, <strong>AFX Plugin</strong> and <strong>UEditingTools Plugin</strong></li>
                	<li>Ricochet system with particles and sound</li>
                	<li>Burst fire support: useful for shotguns and Glock</li>
-               	<li>Bullet tracers with configurable color, width, scale, and lifetime</li>
+               	<li>Niagara ribbon tracers with configurable color, width, lifetime, and trail spacing</li>
                	<li>Physically accurate bullets: physics simulation support</li>
                	<li>Impact particles and decals at hit location, driven by <strong>Physical Material</strong> (blood, metal, concrete, wood, mud, etc.)</li>
                	<li>Blood splatter decals behind characters (CS2 decals included)</li>
@@ -89,18 +89,18 @@
           </div>
         </div>
         <div class="accordion-item">
-          <button class="accordion-header" onclick="toggleAccordion(this)">
+          <button class="accordion-header" aria-expanded="false" onclick="toggleAccordion(this)">
             <span class="lang-en">Requirements</span><span class="lang-ru">Требования</span>
             <span class="chevron">&#9654;</span>
           </button>
           <div class="accordion-body">
-            <span class="lang-ru"><strong>Unreal Engine 5.8</strong> и включённый плагин <a href="../pytoolkit/">PyToolkit</a>.</span>
-            <span class="lang-en"><strong>Unreal Engine 5.8</strong> with the <a href="../pytoolkit/">PyToolkit</a> plugin enabled.</span>
+            <span class="lang-ru"><strong>Unreal Engine 5.8 и выше</strong> и включённый плагин <a href="../pytoolkit/">PyToolkit</a>.</span>
+            <span class="lang-en"><strong>Unreal Engine 5.8 and higher</strong> with the <a href="../pytoolkit/">PyToolkit</a> plugin enabled.</span>
           </div>
         </div>
         
         <div class="accordion-item">
-          <button class="accordion-header" onclick="toggleAccordion(this)">
+          <button class="accordion-header" aria-expanded="false" onclick="toggleAccordion(this)">
             <span class="lang-en">Installation</span><span class="lang-ru">Установка</span>
             <span class="chevron">&#9654;</span>
           </button>
@@ -138,8 +138,8 @@
                 <div class="lang-ru">Откройте файл <code>DefaultEngine.ini</code>, который находится в <code>Config</code> папке проекта (например, <code>D:\YourProject\Config\</code>). 
                   В архиве также уже есть готовый файл <code>DefaultEngine.ini</code>. Вы можете:
                   <ul>
-                    <li>либо заменить ваш файл на тот, что из архива;</li>
-                    <li>либо добавить строки вручную.</li>
+                    <li>использовать файл из архива как пример для нового проекта;</li>
+                    <li>либо добавить строки вручную, сохранив настройки проекта и проверив конфликты номеров SurfaceType.</li>
                   </ul>
                   Если вы добавляете строки вручную, вставьте следующий код в раздел
               <code>[/Script/Engine.PhysicsSettings]</code>:
@@ -168,13 +168,15 @@
 +PhysicalSurfaces=(Type=SurfaceType23,Name="Soil")
 +PhysicalSurfaces=(Type=SurfaceType24,Name="Water")
 +PhysicalSurfaces=(Type=SurfaceType25,Name="Wood")
-+PhysicalSurfaces=(Type=SurfaceType26,Name="Brains")</pre>
++PhysicalSurfaces=(Type=SurfaceType26,Name="Brains")
++PhysicalSurfaces=(Type=SurfaceType27,Name="MetalWeapons")
++PhysicalSurfaces=(Type=SurfaceType28,Name="PolymerWeapons")</pre>
                 </div>
                 <div class="lang-en">Open the <code>DefaultEngine.ini</code> file located in the project`s <code>Config</code> folder (e.g., <code>D:\YourProject\Config\</code>). 
                   The archive also includes a ready-to-use <code>DefaultEngine.ini</code> file. You can:
                 <ul>
-                  <li>either replace your file with the one from the archive;</li>
-                  <li>or add the required lines manually.</li>
+                  <li>either use the supplied file as a reference for a new project;</li>
+                  <li>or merge the required lines manually, preserving project settings and checking for conflicting SurfaceType IDs.</li>
                 </ul>
                 If you choose to add the lines manually, insert the following code into the
               <code>[/Script/Engine.PhysicsSettings]</code> section:
@@ -203,7 +205,9 @@
 +PhysicalSurfaces=(Type=SurfaceType23,Name="Soil")
 +PhysicalSurfaces=(Type=SurfaceType24,Name="Water")
 +PhysicalSurfaces=(Type=SurfaceType25,Name="Wood")
-+PhysicalSurfaces=(Type=SurfaceType26,Name="Brains")</pre>
++PhysicalSurfaces=(Type=SurfaceType26,Name="Brains")
++PhysicalSurfaces=(Type=SurfaceType27,Name="MetalWeapons")
++PhysicalSurfaces=(Type=SurfaceType28,Name="PolymerWeapons")</pre>
                 </div>             
               </li>
               <div class="pov-image-row">
@@ -255,20 +259,75 @@
         </div>
 
         <div class="accordion-item">
-          <button class="accordion-header" onclick="toggleAccordion(this)">
+          <button class="accordion-header" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span class="lang-en">Quick Start</span><span class="lang-ru">Быстрый старт</span><span class="chevron">&#9654;</span>
+          </button>
+          <div class="accordion-body">
+            <div class="lang-en"><ol><li>Place <code>WeaponSystem</code> in your level and assign your weapon actor to <strong>Weapon</strong>. For CS2 assets, you can use <code>WeaponSystem_CS2</code> with pre-configured settings.</li>
+                <li>Select your <strong>Mode</strong> and assign a <strong>POV Camera</strong> if you are working on a first-person shot.</li>
+                <li>Verify the muzzle and shell ejection socket names. A valid muzzle socket is required for shots to fire, while a missing shell socket will simply skip shell ejection without affecting other effects.</li>
+                <li>Enable the effects you need and click <strong>Init System</strong> to preview them. Note that shells and projectiles rely on simulation, so they will only appear during Play or Simulate.</li>
+                <li>Enable <strong>Is Active</strong> and trigger your shots using the <strong>Event Trigger</strong> track in Sequencer.</li></ol></div>
+            <div class="lang-ru"><ol><li>Добавьте <code>WeaponSystem</code> на уровень и укажите актор оружия в поле <strong>Weapon</strong>. Для CS2 удобнее использовать готовый <code>WeaponSystem_CS2</code> с настроенными параметрами.</li>
+                <li>Выберите нужный <strong>Mode</strong> и назначьте <strong>POV Camera</strong>, если настраиваете сцену от первого лица.</li>
+                <li>Проверьте имена сокетов для дула и выброса гильз. Сокет дула обязателен: без него выстрел не сработает. Если сокет гильз не указан, остальные эффекты продолжат работать в обычном режиме.</li>
+                <li>Включите нужные эффекты и нажмите <strong>Init System</strong> для проверки. Учитывайте, что гильзы и пули требуют симуляции, поэтому увидеть их можно только в режиме Play или Simulate.</li>
+                <li>Включите <strong>Is Active</strong> и запускайте выстрелы через трек <strong>Event Trigger</strong> в Sequencer.</li></ol></div>
+            <div class="pov-image-row">
+              <div class="section-img"><img src="img/image-5.png" alt="" /></div>
+              <div class="section-img"><img src="img/image-6.png" alt="" /></div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span class="lang-en">CS2 Weapon Presets</span><span class="lang-ru">Пресеты оружия CS2</span><span class="chevron">&#9654;</span>
+          </button>
+          <div class="accordion-body">
+            <div class="lang-en">
+              <p>The base <code>WeaponSystem</code> stays completely independent from CS2 assets, so you can freely use it with any weapons in your project. If you want ready-to-use Counter-Strike 2 presets, use the optional <code>WeaponSystem_CS2</code> child Blueprint: it comes with <strong>35 pre-configured CS2 weapon profiles</strong> based on <code>PDA_CS2WeaponConfig</code> asset.</p>
+              <ol>
+                <li>Drop <code>WeaponSystem_CS2</code> into your level and assign your weapon actor to it.</li>
+                <li>Pick the matching CS2 weapon preset in the Details panel.</li>
+                <li>Click <strong>Apply Weapon Config</strong>.</li>
+                <li>Fine-tune any parameters. Clicking <strong>Apply Weapon Config</strong> again will reset them back to the preset defaults.</li>
+              </ol>
+            </div>
+            <div class="lang-ru">
+              <p>Базовый <code>WeaponSystem</code> никак не привязан к ассетам CS2: его можно использовать с любым оружием в ваших сценах. Если же нужны готовые настройки под Counter-Strike 2, используйте дочерний Blueprint <code>WeaponSystem_CS2</code>: в комплект уже входят <strong>35 готовых пресетов оружия</strong> на базе ассета <code>PDA_CS2WeaponConfig</code>.</p>
+              <ol>
+                <li>Добавьте <code>WeaponSystem_CS2</code> на сцену и укажите ваш актор оружия.</li>
+                <li>Выберите нужный пресет оружия в панели Details.</li>
+                <li>Нажмите <strong>Apply Weapon Config</strong>.</li>
+                <li>При необходимости отредактируйте любые параметры вручную. Повторное нажатие <strong>Apply Weapon Config</strong> вернёт значения из пресета.</li>
+              </ol>
+            </div>
+            <div class="pov-image-row">
+              <div class="section-img"><img src="img/image-8.png" alt="" /></div>
+              <div class="section-img"><img src="img/image-7.png" alt="" /></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false" onclick="toggleAccordion(this)">
             <span class="lang-en">Blueprint Settings Overview</span><span class="lang-ru">Описание настроек блюпринта</span>
             <span class="chevron">&#9654;</span>
           </button>
           <div class="accordion-body">
-            <div class="section-img"><img src="img/image-13.png" alt=""></div>
+            <div class="section-img"><img src="img/image-13.png" alt="" /></div>
             <div class="lang-ru">
               <h6>Setup</h6>
               <ul>
                	<li><strong>Init System:</strong> Тестовая кнопка. Выполняет один пробный выстрел со вспышкой, гильзой, эффектом попадания, звуком и декалью. В финальном сетапе не используется — выстрелы запускаются через события в Sequencer.</li>
-               	<li><strong>Reset Bones:</strong> Повторно сканирует и определяет нужные кости/сокеты на скелете оружия. Перебирает все имена костей на меше. Используется если оружие было заменено или изменено.</li>
+               	<li><strong>Reset Bones:</strong> Повторно сканирует и определяет нужные кости/сокеты на скелете оружия. Перебирает все имена костей на меше. Используется после замены оружия. Автоматический поиск сохраняет вручную заданные сокеты.</li>
                	<li><strong>Reset Spray:</strong> Сбрасывает счётчик выпущенных пуль. Сбрасывает прогрессию паттерна спрея к начальному состоянию.</li>
-               	<li><strong>Reset System:</strong> Очищает всю карту от декалей, созданных блюпринтом.</li>
-               	<li><strong>Is Active:</strong> Мастер-переключатель. Если выключен — вся логика стрельбы и эффектов отключается.</li>
+               	<li><strong>Reset System:</strong> Полный сброс данного экземпляра: сбрасывает счётчики и очищает его временные эффекты и акторы. Не затрагивает другие WeaponSystem.</li>
+                <li><strong>Auto Clear Enabled:</strong> Автоматическая очистка накопленных эффектов экземпляра.</li>
+                <li><strong>Auto Clear Event Limit:</strong> Количество событий между очистками. Вне Bake Mode сохраняются активные пули, гильзы и счётчик выстрелов.</li>
+               	<li><strong>Is Active:</strong> Мастер-переключатель. Если выключен — обработка событий и эффектов отключается. Видимость меша оружия не управляет работой системы.</li>
                	<li><strong>Mode:</strong> Определяет источник и способ трассировки блюпринта:
                   <ul>
                     <li><strong>3rd Person:</strong> трассировка выполняется из кости <code>muzzle_flash</code> выбранного оружия.</li>
@@ -289,7 +348,6 @@
               </ul>
 
               <hr />
-
               <h6>Tracing</h6>
               <ul>
                	<li><strong>Trace Length:</strong> Дистанция трассировки (диапазон), используется для вычисления конечной точки полёта пули.</li>
@@ -306,9 +364,14 @@
               <h6>Bullets</h6>
               <ul>
                	<li><strong>Bullets Enable:</strong> <span>Включает спавн физических пуль и трассеров. Пули и трассера видны </span><strong>только в режиме симуляции/плея/рендера</strong><span>.</span></li>
-               	<li><strong>Tracers Every N Shot:</strong> <span>Показывает трассер при каждом N выстреле. Для пистолетов и снайперских винтовок обычно используется значение <code>1</code>, для автоматического оружия обычно используется <code>3</code>.</span></li>
-               	<li><strong>Bullet Mesh:</strong> Меш пули (StaticMesh).</li>
+                <li><strong>Tracers Every N Shot:</strong> <span>Задаёт интервал появления трассеров (каждый N-й выстрел). Например, <code>3</code> — трассер сработает на каждом третьем выстреле, <code>1</code> — на каждом, а <code>0</code> полностью отключает трассеры.</span></li>               
+                <li><strong>Bullet Mesh:</strong> Меш пули (StaticMesh).</li>
                	<li><strong>Bullet Scale:</strong> Масштаб пули.</li>
+                <li><strong>Tracer Color:</strong> Цвет и яркость светящегося следа от пули.</li>
+                <li><strong>Tracer Width:</strong> Толщина ленты трассера в сантиметрах.</li>
+                <li><strong>Tracer Lifetime:</strong> Время жизни следа в секундах — определяет, как долго трассер остаётся в кадре до полного затухания.</li>
+                <li><strong>Tracer Spawn Spacing:</strong> Расстояние между точками спавна частиц в сантиметрах. Чем меньше значение, тем более плавным и плотным будет след (особенно на высокой скорости), но частиц станет больше.</li>
+                <li><strong>Tracer Max Lifetime:</strong> Максимальное время жизни трассера в секундах с учётом замедления времени (Time Dilation). Не даёт следу задерживаться в кадре слишком долго во время слоу-мо.</li>
               </ul>
 
               <hr />
@@ -320,7 +383,7 @@
                	<li><strong>Muzzle Flash Bone:</strong> Кость (или сокет), из которой спавнится вспышка (основная).</li>
                	<li><strong>Muzzle Flash Bone 2:</strong> Необязательный второй сокет для дуального режима (например 2 оружия в 2 руках). Если не задан — вспышка спавнится только из основной кости. Можно оставить пустым.</li>
                	<li><strong>Muzzle Flash Bone 2 Enable:</strong> Дуальный режим (два оружия в двух руках). Вспышки и гильзы чередуются между двумя костями.</li>
-               	<li><strong>Muzzle Flash:</strong> Ассет партиклов.</li>
+               	<li><strong>Muzzle Flash Particle / Muzzle Flash Niagara:</strong> Ассет эффекта для выбранной системы партиклов.</li>
                	<li><strong>Muzzle Flash Rotation:</strong> Дополнительный поворот партикла.</li>
                	<li><strong>Muzzle Flash Offset:</strong> Дополнительное смещение позиции партикла.</li>
                	<li><strong>Muzzle Flash Scale:</strong> Масштаб партикла.</li>
@@ -339,6 +402,7 @@
                	<li><strong>Shells Rotation:</strong> <span>Дополнительное смещение поворота меша гильзы.</span></li>
                	<li><strong>Shells Mass:</strong> Масса гильзы в граммах. Влияет на физику падения.</li>
                	<li><strong>Shells Scale:</strong> Масштаб гильзы.</li>
+                <li><strong>Shell ejection delay:</strong> Задержка выброса гильзы для синхронизации с анимацией оружия.</li>
               </ul>
 
               <hr />
@@ -347,7 +411,7 @@
               <ul>
                	<li><strong>Impacts Enable:</strong> Включает спавн партиклов в точке, куда попала пуля. Система автоматически определяет тип поверхности по физическому материалу и выбирает соответствующие партиклы: искры на металле, облако пыли на бетоне, брызги крови на персонаже и т.д. При выключенном параметре никаких визуальных эффектов попадания не спавнится.</li>
                 <li><strong>Use Niagara Impact Particles:</strong> Переключает систему партиклов попадания: Cascade при выключенном параметре, Niagara при включённом.</li>
-               	<li><strong>Default Impact:</strong> Система партиклов, когда для поверхности не найден соответствующий физический материал.</li>
+               	<li><strong>Default Impact Particle / Default Impact Niagara:</strong> Система партиклов, когда для поверхности не найден соответствующий физический материал.</li>
                	<li><strong>Impacts Scale:</strong> Масштаб для всех партиклов импакта (искры, облака пыли и т.д.).</li>
               </ul>
 
@@ -378,18 +442,25 @@
                	<li><strong>Weapon Sound Enable:</strong> Включить звук выстрела.</li>
                	<li><strong>Impact Sound Enable:</strong> Включить звуки попадания (привязаны к физическому материалу поверхности).</li>
                	<li><strong>Shells Sound Enable:</strong> Включить звуки гильз.</li>
-               	<li><strong>Weapon Sounds:</strong> Звуки выстрела. Из списка выбирается случайный.</li>
+               	<li><strong>Weapon Sounds:</strong> Звуки выстрела. Вариант выбирается с использованием seed звуков.</li>
                	<li><strong>Volume:</strong> Настройки громкости для каждого типа звука.</li>
               </ul>
+              <h6>Seed</h6>
+              <ul>
+                <li><strong>Effects Seed:</strong> Базовое значение случайности (seed) для этого актора WeaponSystem. Задаёт общий характер вариаций, чтобы эффекты выглядели одинаково при каждом проигрывании и рендере.</li>
+                <li><strong>Shot Event Seed:</strong> Значение случайности для отдельного выстрела, доступное в Sequencer — удобно, если нужно поправить вид конкретного кадра. Оставьте <code>-1</code>, чтобы каждый следующий выстрел автоматически менялся по счётчику.</li></ul>
+              <hr />
             </div>
             <div class="lang-en">
               <h6>Setup</h6>
               <ul>
                	<li><strong>Init System:</strong> Test button. Fires one test shot with a muzzle flash, shell, impact effect, sound, and decal. Not used in final setup — shots are driven by Sequencer events.</li>
-               	<li><strong>Reset Bones:</strong> Re-scans and detects the required bones/sockets on the weapon skeleton. Iterates through all bone names on the mesh. Use if the weapon has been replaced or modified.</li>
+               	<li><strong>Reset Bones:</strong> Re-scans and detects the required bones/sockets on the weapon skeleton. Iterates through all bone names on the mesh. Use after replacing or modifying the weapon. Automatic discovery preserves manually assigned sockets.</li>
                	<li><strong>Reset Spray:</strong> Resets the fired bullet counter and returns the spray pattern progression to its initial state.</li>
-               	<li><strong>Reset System:</strong> Clears all decals spawned by this Blueprint from the map.</li>
-               	<li><strong>Is Active:</strong> Master toggle. When false, the system skips all firing and FX logic.</li>
+               	<li><strong>Reset System:</strong> Fully resets this instance, including counters, temporary effects and actors. Other WeaponSystem instances are unaffected.</li>
+                <li><strong>Auto Clear Enabled:</strong> Automatically clears accumulated effects belonging to this instance.</li>
+                <li><strong>Auto Clear Event Limit:</strong> Number of events between cleanups. Outside Bake Mode, active projectiles, shells and the shot counter are preserved.</li>
+               	<li><strong>Is Active:</strong> Master toggle. When false, the system skips firing and FX logic. Weapon mesh visibility does not control activation.</li>
                	<li><strong>Mode:</strong> Defines the Blueprint's trace source and behavior:
                   <ul>
                     <li><strong>3rd Person:</strong> Traces from the <code>muzzle_flash</code> bone of the selected weapon.</li>
@@ -427,9 +498,14 @@
               <h6>Bullets</h6>
               <ul>
                	<li><strong>Bullets Enable:</strong> Enables spawning of physical bullets and tracers. Bullets and tracers are visible <strong>only in simulation/play/render mode</strong>.</li>
-               	<li><strong>Tracers Every N Shot:</strong> Spawns a tracer on every N shot. For pistols and sniper rifles, default value is usually <code>1</code>; for automatic weapons <code>3</code>.</li>
+                <li><strong>Tracers Every N Shot:</strong> Controls how often tracers appear (every Nth shot). For example, set to <code>3</code> to fire a tracer on every third shot, <code>1</code> for every shot, or <code>0</code> to disable tracers completely.</li>
                	<li><strong>Bullet Mesh:</strong> Bullet mesh (StaticMesh).</li>
                	<li><strong>Bullet Scale:</strong> Bullet scale.</li>
+                <li><strong>Tracer Color:</strong> Color and brightness of the glowing bullet trail.</li>
+                <li><strong>Tracer Width:</strong> Thickness of the tracer ribbon in centimeters.</li>
+                <li><strong>Tracer Lifetime:</strong> How long the trail stays visible before fading out, in seconds.</li>
+                <li><strong>Tracer Spawn Spacing:</strong> Distance between trail points in centimeters. Lower values make the trail smoother and denser, especially on fast-moving shots, while using more particles.</li>
+                <li><strong>Tracer Max Lifetime:</strong> Maximum trail duration when using slow motion (Time Dilation), in seconds. Prevents trails from lingering too long in slow-mo shots.</li>
               </ul>
 
               <hr />
@@ -441,7 +517,7 @@
                	<li><strong>Muzzle Flash Bone:</strong> Bone (or socket) used as the primary spawn point for the muzzle flash.</li>
                	<li><strong>Muzzle Flash Bone 2:</strong> Optional secondary socket for dual mode. If not set, only the primary bone is used. Can be left empty.</li>
                	<li><strong>Muzzle Flash Bone 2 Enable:</strong> Dual weapon mode. Muzzle flashes and shells alternate between two bones.</li>
-               	<li><strong>Muzzle Flash:</strong> Muzzle flash particle system.</li>
+               	<li><strong>Muzzle Flash Particle / Muzzle Flash Niagara:</strong> Effect asset for the selected particle system.</li>
                	<li><strong>Muzzle Flash Rotation:</strong> Additional rotation offset for the flash.</li>
                	<li><strong>Muzzle Flash Offset:</strong> Additional positional offset for the flash.</li>
                	<li><strong>Muzzle Flash Scale:</strong> Muzzle flash scale.</li>
@@ -460,6 +536,7 @@
                	<li><strong>Shells Rotation:</strong> Additional rotation offset for the shell mesh.</li>
                	<li><strong>Shells Mass:</strong> Shell mass in grams. Affects physics simulation.</li>
                	<li><strong>Shells Scale:</strong> Shell scale.</li>
+                <li><strong>Shell ejection delay:</strong> Delays the casing effect to synchronize it with the weapon animation.</li>
               </ul>
 
               <hr />
@@ -468,7 +545,7 @@
               <ul>
                	<li><strong>Impacts Enable:</strong> Enables impact particle effects at the bullet hit location. The system automatically detects the surface type via physical material and selects appropriate particles (sparks on metal, dust on concrete, blood on characters, etc.). If disabled, no visual impact effects are spawned.</li>
                 <li><strong>Use Niagara Impact Particles:</strong> Selects the impact particle system: Cascade when disabled, Niagara when enabled.</li>
-               	<li><strong>Default Impact:</strong> Particle system used when no matching physical material is found.</li>
+               	<li><strong>Default Impact Particle / Default Impact Niagara:</strong> Particle system used when no matching physical material is found.</li>
                	<li><strong>Impacts Scale:</strong> Global scale for all impact particles (sparks, dust clouds, etc.).</li>
               </ul>
 
@@ -499,43 +576,69 @@
                	<li><strong>Weapon Sound Enable:</strong> Enables firing sound.</li>
                	<li><strong>Impact Sound Enable:</strong> Enables impact sounds (based on surface physical material).</li>
                	<li><strong>Shells Sound Enable:</strong> Enables shell casing sounds.</li>
-               	<li><strong>Weapon Sounds:</strong> List of firing sounds. One is selected randomly.</li>
+               	<li><strong>Weapon Sounds:</strong> List of firing sounds. One is selected using the seeded sound stream.</li>
                	<li><strong>Volume:</strong> Volume settings for each sound type.</li>
               </ul>
+              <h6>Seed</h6>
+              <ul>
+                <li><strong>Effects Seed:</strong> Base random seed for this WeaponSystem instance. Determines the overall variation pattern of effects so they look consistent across playbacks and renders.</li>
+                <li><strong>Shot Event Seed:</strong> Per-shot seed exposed to Sequencer, allowing you to tweak the look of a specific shot. Leave at <code>-1</code> to automatically vary each shot based on the shot counter.</li></ul>
+              <hr />
             </div>
           </div>
         </div>
         
         <div class="accordion-item">
-          <button class="accordion-header" onclick="toggleAccordion(this)">
+          <button class="accordion-header" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span class="lang-en">Repeatable Effects in Sequencer</span><span class="lang-ru">Повторяемость эффектов в Sequencer</span><span class="chevron">&#9654;</span>
+          </button>
+          <div class="accordion-body">
+            <div class="lang-en"><p>Use <strong>Effects Seed</strong> as your base random seed, and key <strong>Shot Event Seed</strong> on individual firing events when you want the exact same effect variations to play—even if you start playback or render from the middle of a sequence.</p>
+              <ol>
+                <li>Add the <strong>Shot Event Seed</strong> property track to your WeaponSystem binding in Sequencer.</li>
+                <li>Key a fixed integer for each shot event and make sure that exact value is active at the frame the shot triggers. Keep your base seed and weapon settings unchanged between renders for consistent results.</li>
+                <li>Set the value to <code>-1</code> whenever you want the system to fall back to the automatic shot counter.</li></ol>
+              <p>Sounds, decals, impact variations, and shell ejection each use separate random variations, while tracer frequency and dual-muzzle switching also follow per-shot behavior. Keep in mind that seeds only control which variation is picked—they won't recreate effects from earlier in the timeline or make Niagara particles and physics 100% identical every time. For full frame-to-frame determinism, use preroll frames or bake your simulation.</p></div>
+            <div class="lang-ru"><p>Используйте <strong>Effects Seed</strong> как базовое значение случайности, а <strong>Shot Event Seed</strong> ставьте ключами на конкретные выстрелы, если нужно, чтобы эффекты повторялись один в один — даже при запуске сцены или рендере с середины секвенции.</p>
+              <ol>
+                <li>Добавьте трек свойства <strong>Shot Event Seed</strong> к объекту WeaponSystem в Sequencer.</li>
+                <li>Поставьте ключ с фиксированным целым числом для каждого выстрела и проверьте, что в кадре срабатывания события активно именно это значение. Не меняйте базовый seed и настройки оружия между рендерами, чтобы результат оставался стабильным.</li>
+                <li>Верните значение <code>-1</code>, если хотите, чтобы система снова опиралась на автоматический счётчик выстрелов.</li></ol>
+              <p>Для звуков, декалей, вариаций попаданий и выброса гильз используются независимые случайные выборки, а частота трассеров и чередование стволов в парном режиме также привязаны к конкретному событию. Учитывайте, что seed отвечает только за выбор варианта эффекта — он не восстановит частицы, вылетевшие до точки старта, и не гарантирует стопроцентно одинаковую симуляцию физики или Niagara. Если нужна полная точность от дубля к дублю, используйте preroll-кадры или запекайте симуляцию.</p></div>
+            <div class="section-img"><img src="img/image-15.png" alt="" /></div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false" onclick="toggleAccordion(this)">
             <span class="lang-en">FX Baking</span><span class="lang-ru">Запечка эффектов</span>
             <span class="chevron">&#9654;</span>
           </button>
           <div class="accordion-body">
             <div class="section-img"><img src="img/image-14.png" alt=""></div>
             <div class="lang-ru">
-              <span>В папке с блюпринтом WeaponSystem также находится Editor Utility Widget. Он записывает все эффекты системы в Level Sequence покадрово. Делать это необязательно — система работает и без запечки. Но если нужно чтобы результат рендера был одинаковым при каждом запуске, без неё не обойтись: WeaponSystem рандомизирует эффекты при каждом воспроизведении.</span>
+              <span>В папке с блюпринтом WeaponSystem также находится Editor Utility Widget. Он записывает все эффекты системы в Level Sequence покадрово. Запечка необязательна — система работает и процедурно. В версии 3.0 seed позволяет повторять выбор эффектов для событий, а запечка фиксирует собранные данные в секвенции. Симуляции Niagara и физики не гарантированно идентичны между запусками.</span>
               <ul>
-               	<li><strong>Weapon Systems</strong><span> — Список акторов WeaponSystem, которые нужно запечь.</span></li>
+               	<li><strong>Weapon Systems:</strong><span> Список акторов WeaponSystem, которые нужно запечь.</span></li>
               </ul>
               <h6><span>Кнопки</span></h6>
               <ul>
                	<li><strong>Analyze:</strong> Анализирует все кадры секвенсера и собирает данные о партиклах, декалях и звуках. Показывает статистику: количество партиклов, декалей и звуков по кадрам.</li>
                	<li><strong>Bake:</strong> Запекает собранные данные в Level Sequence.</li>
-               	<li><strong>Load Active Sequence </strong>— Загружает данные из открытого секвенсера и ищет там все <span>WeaponSystem акторы</span>.</li>
+               	<li><strong>Load Active Sequence: </strong> Загружает данные из открытого секвенсера и ищет там все <span>WeaponSystem акторы</span>.</li>
                	<li><strong>Reset:</strong> Сбрасывает данные виджета в начальное состояние.</li>
               </ul>
             </div>
             <div class="lang-en">
-              <span>The WeaponSystem Blueprint folder also includes an Editor Utility Widget. It records all system effects into a Level Sequence frame by frame. This step is optional — the system works without baking. However, if you need consistent render results across multiple runs, baking is required: WeaponSystem randomizes effects on each playback.</span>
+              <span>The WeaponSystem Blueprint folder also includes an Editor Utility Widget. It records all system effects into a Level Sequence frame by frame. Baking is optional: the system also works procedurally. In 3.0, seeds allow repeatable effect selection for individual events, while baking stores collected data in the sequence. Niagara and physics simulations are not guaranteed to be identical across runs.</span>
               <ul>
-               	<li><strong>Weapon Systems</strong><span> — List of WeaponSystem actors to be baked.</span></li>
+               	<li><strong>Weapon Systems:</strong><span> List of WeaponSystem actors to be baked.</span></li>
               </ul>
               <h6><span>Buttons</span></h6>
               <ul>
                	<li><strong>Analyze:</strong> Scans all frames in the sequence and collects data on particles, decals, and sounds. Displays statistics such as the number of particles, decals, and sounds per frame.</li>
                	<li><strong>Bake:</strong> Bakes the collected data into a Level Sequence.</li>
-               	<li><strong>Load Active Sequence </strong>— Loads data from the currently open Sequencer and searches for all <span>WeaponSystem actors</span>.</li>
+               	<li><strong>Load Active Sequence: </strong> Loads data from the currently open Sequencer and searches for all <span>WeaponSystem actors</span>.</li>
                	<li><strong>Reset:</strong> Resets the widget data to its initial state.</li>
               </ul>
             </div>
@@ -550,7 +653,9 @@
   <footer>adenexvfx &mdash; <a href="../">adenexvfx.github.io/adenex-tools</a></footer>
   <script>
     function setLang(lang) {
-      document.body.className = 'lang-' + lang;
+      document.body.classList.remove('lang-en', 'lang-ru');
+      document.body.classList.add('lang-' + lang);
+      document.documentElement.lang = lang;
       document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.classList.toggle('active', btn.textContent === lang.toUpperCase());
       });
@@ -590,6 +695,7 @@
       const isOpen = body.classList.contains('open');
       body.classList.toggle('open', !isOpen);
       btn.classList.toggle('open', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
     }
   </script>
   <script src="../shared/docs.js"></script>
