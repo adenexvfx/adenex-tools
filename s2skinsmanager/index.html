@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>S2 Skins Manager &#8212; Adenex</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
     <link rel="stylesheet" href="../shared/docs.css" />
 </head>
 <body class="lang-en" data-update-slug="s2skinsmanager">
@@ -249,36 +250,6 @@
 
         <div class="group-label"><span class="lang-ru">Описание настроек для редактирования скина оружия</span><span class="lang-en">Weapon skin editing settings overview</span></div>
         <div class="accordion">
-          <!-- ── Custom Skins ─────────────────────────────────────────────────── -->
-          <div class="accordion-item">
-            <button class="accordion-header" onclick="toggleAccordion(this)">
-              <span class="lang-en">Custom Skins</span><span class="lang-ru">Свои скины (Custom Skins)</span>
-              <span class="chevron">&#9654;</span>
-            </button>
-            <div class="accordion-body">
-              <p><span class="lang-ru">Создайте скин для оружия на основе готового скина из игры или своей текстуры. В библиотеке выберите нужное оружие и нажмите <strong>Custom Skin</strong>. Так можно работать с пистолетами, винтовками, пистолетами-пулемётами, тяжёлым оружием и ножами.</span><span class="lang-en">Create a weapon skin from an existing game skin or your own texture. Choose a weapon in the library and click <strong>Custom Skin</strong>. You can use pistols, rifles, SMGs, heavy weapons, and knives.</span></p>
-              <!-- Add an up-to-date screenshot of the Custom Skin button here. -->
-
-              <h6><span class="lang-ru">На основе скина из игры</span><span class="lang-en">Start with a game skin</span></h6>
-              <ol>
-                <li><span class="lang-ru">Выберите <strong>Paint Style</strong>, который подходит для скина.</span><span class="lang-en">Choose the <strong>Paint Style</strong> that fits the skin.</span></li>
-                <li><span class="lang-ru">Введите название скина в поле <strong>System Skin Name</strong> и нажмите <strong>Set Skin</strong>.</span><span class="lang-en">Enter the skin name in <strong>System Skin Name</strong> and click <strong>Set Skin</strong>.</span></li>
-                <li><span class="lang-ru">Настройте положение и масштаб узора на вкладке <strong>UVs</strong>, затем подберите цвета, шероховатость и металличность.</span><span class="lang-en">Adjust the pattern position and scale in <strong>UVs</strong>, then tune the colors, roughness, and metalness.</span></li>
-              </ol>
-              <!-- Add an up-to-date screenshot of the game skin settings here. -->
-
-              <h6><span class="lang-ru">Со своей текстурой</span><span class="lang-en">Use your own texture</span></h6>
-              <ol>
-                <li><span class="lang-ru">Импортируйте текстуру в Unreal Engine. Для текстуры узора установите <strong>Compression Settings → Masks (no sRGB)</strong>.</span><span class="lang-en">Import your texture into Unreal Engine. For a pattern texture, set <strong>Compression Settings → Masks (no sRGB)</strong>.</span></li>
-                <li><span class="lang-ru">На вкладке <strong>Textures</strong> добавьте текстуру в слот <strong>Pattern Texture</strong> и выберите подходящий <strong>Paint Style</strong>.</span><span class="lang-en">In <strong>Textures</strong>, assign it to <strong>Pattern Texture</strong> and choose a suitable <strong>Paint Style</strong>.</span></li>
-                <li><span class="lang-ru">Настройте UV, цвета, шероховатость и металличность. Следите за результатом в окне предпросмотра.</span><span class="lang-en">Adjust the UVs, colors, roughness, and metalness. Check the result in the preview window.</span></li>
-              </ol>
-              <!-- Add an up-to-date screenshot of the Pattern Texture slot here. -->
-              <p><span class="lang-ru">Когда результат вас устроит, нажмите <strong>Save</strong>, чтобы сохранить Material Instance, или <strong>Bake</strong>, чтобы запечь текстуры.</span><span class="lang-en">When the skin looks right, click <strong>Save</strong> to keep it as a Material Instance, or <strong>Bake</strong> to bake its textures.</span></p>
-            </div>
-          </div>
-
-          
           <!-- ── General interface structure ─────────────────────────────────────────────────── -->
           <div class="accordion-item">
             <button class="accordion-header" onclick="toggleAccordion(this)">
@@ -790,6 +761,63 @@
               <div class="lang-en"><p><strong>Baked Texture Size:</strong> the quality of the final textures after baking.</p></div>
               <div class="lang-ru"><p><strong>Destination Directory:</strong> папка, в которую будут сохранены все запечённые текстуры.</p></div>
               <div class="lang-en"><p><strong>Destination Directory:</strong> the folder where all baked textures will be saved.</p></div>
+            </div>
+          </div>
+
+          <!-- ── Custom Skins ─────────────────────────────────────────────────── -->
+          <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(this)">
+              <span class="lang-en">Custom Skins</span><span class="lang-ru">Свои скины (Custom Skins)</span>
+              <span class="chevron">▶</span>
+            </button>
+            <div class="accordion-body">
+              <p><span class="lang-ru">Редактор позволяет гибко настраивать внешний вид оружия: вы можете взять за основу готовый скин из игры, загрузить собственный паттерн или заменить только текстуру потёртостей. Выберите нужное оружие в библиотеке и нажмите <strong>Custom Skin</strong>.</span><span class="lang-en">The editor gives you full flexibility over weapon finishes: you can load an existing in-game skin, apply your own pattern texture, or swap out just the wear texture. Select a weapon in the library and click <strong>Custom Skin</strong>.</span></p>
+              <div class="section-img"><img alt="" src="img/custom-skins-button.png"/></div>
+
+              <h6><span class="lang-ru">Загрузка готового скина из игры</span><span class="lang-en">Load an in-game skin</span></h6>
+              <p>
+                <span class="lang-ru">Если нужно быстро перенести или слегка подправить существующий скин: выберите его из выпадающего списка в правом нижнем углу окна и нажмите <strong>Set Skin</strong>.</span>
+                <span class="lang-en">If you want to quickly apply or tweak an existing finish, pick a skin from the dropdown in the bottom-right corner and click <strong>Set Skin</strong>.</span>
+              </p>
+              <div class="section-img"><img alt="" src="img/custom-skins-game-skin.png"/></div>
+
+              <h6><span class="lang-ru">Использование своей текстуры паттерна</span><span class="lang-en">Use your own pattern texture</span></h6>
+              <ol>
+                <li>
+                  <span class="lang-ru">Импортируйте текстуру паттерна в Unreal Engine и в параметре <strong>Compression Settings</strong> выберите <strong>BC7 Compressed (BC7)</strong>. Настройте галочку <strong>sRGB</strong> в зависимости от того, как выбранный стиль покраски использует эту текстуру:</span>
+                  <span class="lang-en">Import your pattern texture into Unreal Engine and set <strong>Compression Settings</strong> to <strong>BC7 Compressed (BC7)</strong>. Toggle <strong>sRGB</strong> depending on how your chosen paint style reads the texture:</span>
+                  <ul>
+                    <li>
+                      <span class="lang-ru"><strong>sRGB включён</strong> — если текстура задаёт сам рисунок и цвета, например в режимах <strong>Custom Texture</strong>, <strong>Patina</strong> или <strong>Gunsmith</strong>.</span>
+                      <span class="lang-en"><strong>sRGB on</strong> — when the texture provides direct color artwork, such as in <strong>Custom Texture</strong>, <strong>Patina</strong>, or <strong>Gunsmith</strong>.</span>
+                    </li>
+                    <li>
+                      <span class="lang-ru"><strong>sRGB выключен</strong> — если каналы текстуры работают как маски распределения краски, например в режимах <strong>Hydrographic</strong>, <strong>Spraypaint</strong> или <strong>Anodized Multicolored</strong>.</span>
+                      <span class="lang-en"><strong>sRGB off</strong> — when the texture channels act as color masks, such as in <strong>Hydrographic</strong>, <strong>Spraypaint</strong>, or <strong>Anodized Multicolored</strong>.</span>
+                    </li>
+                  </ul>
+                  <div class="section-img"><img alt="" src="img/custom-skins-pattern-texture.png"/></div>
+                </li>
+                <li><span class="lang-ru">Выберите подходящий <strong>Paint Style</strong> на вкладке <strong>Main</strong>, а затем на вкладке <strong>Textures</strong> укажите вашу текстуру в слоте <strong>Pattern Texture</strong>.</span><span class="lang-en">Select your <strong>Paint Style</strong> in the <strong>Main</strong> tab, then assign your texture to <strong>Pattern Texture</strong> in the <strong>Textures</strong> tab.</span></li>
+                <li><span class="lang-ru">Настройте масштаб и сдвиг UV, палитру цветов, шероховатость (Roughness) и металличность, контролируя все изменения прямо в окне предпросмотра.</span><span class="lang-en">Fine-tune the UV scale and offset, colors, roughness, and metalness while checking the look in real time in the preview window.</span></li>
+              </ol>
+              <div class="pov-image-row">
+                <div class="section-img"><img src="img/apply-custom-skins-pattern-texture-main.png" alt="" /></div>
+                <div class="section-img"><img src="img/apply-custom-skins-pattern-texture-texture.png" alt="" /></div>
+              </div>
+
+              <h6><span class="lang-ru">Замена текстуры износа (Wear)</span><span class="lang-en">Use your own wear texture</span></h6>
+              <p>
+                <span class="lang-ru">Вы можете загрузить собственную текстуру износа для любого скина. Выберите <strong>BC7 Compressed (BC7)</strong> в <strong>Compression Settings</strong> и обязательно выключите <strong>sRGB</strong>. Назначьте текстуру в слот <strong>Wear Texture</strong> на вкладке <strong>Textures</strong> — шейдер считывает только красный канал текстуры. Подогнать расположение царапин на модели можно на вкладке <strong>UVs</strong>.</span>
+                <span class="lang-en">You can load a custom wear map for any finish. Set <strong>Compression Settings</strong> to <strong>BC7 Compressed (BC7)</strong> and make sure <strong>sRGB</strong> is turned off. Assign the texture to <strong>Wear Texture</strong> in the <strong>Textures</strong> tab — the shader reads only the red channel. You can adjust how the scratches sit on the weapon in the <strong>UVs</strong> tab.</span>
+              </p>
+              <div class="section-img"><img alt="" src="img/custom-skins-wear-texture.png"/></div>
+              <div class="pov-image-row">
+                <div class="section-img"><img src="img/custom-skins-default-wear.png" alt="" /></div>
+                <div class="section-img"><img src="img/custom-skins-custom-wear.png" alt="" /></div>
+              </div>
+
+              <p><span class="lang-ru">Когда скин готов, нажмите <strong>Save</strong>, чтобы сохранить его как обычный Material Instance (удобно для дальнейших правок), или <strong>Bake</strong>, чтобы запечь готовый набор текстур для сцены.</span><span class="lang-en">Once you are happy with the look, click <strong>Save</strong> to keep it as an editable Material Instance, or <strong>Bake</strong> to bake out a finished texture set for your scene.</span></p>
             </div>
           </div>
         </div>
